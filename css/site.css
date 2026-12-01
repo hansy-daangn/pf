@@ -951,3 +951,75 @@ body[data-navhide="2"]:has(.nav.hide:not(:focus-within)) .cvw > .cv > .idc{top:v
 
 /* ===== 85-sound.css ===== */
 /* 소리 상태(sound) — 1 따로(지금) · 2 피처드·상영관 공유 · 3 확장 카드까지. 동작만 다름(site.js Snd) — 화면 규칙 없음 */
+
+/* ===== 86-covers.css ===== */
+/* 표지(covers) — 회차마다 직접 만든 썸네일(표지)을 영상 옆에. 자리·크기는 site.js P49가 영상 크기에 맞춰 계산
+   1 없음 · 2 옆 격자(2열) · 3 지금 회차 표지 크게(영상과 같은 높이) · 4 옆 세로 줄(1열) */
+.theater .stage{position:relative}
+.theater .cvs{--g:var(--s1);position:absolute;z-index:2;display:grid;grid-template-columns:repeat(var(--cols,1),var(--cw,0));grid-auto-rows:var(--ch,0);gap:var(--g);align-content:start}
+.theater .cvs[hidden],.theater .cvs.off,.theater .stage:fullscreen .cvs,.theater.mini .cvs{display:none}
+.theater .cvs button{position:relative;display:block;padding:0;border-radius:var(--r);overflow:hidden;background:var(--ink-4);opacity:.45;transition:opacity var(--d-micro) var(--ease)}
+.theater .cvs button:hover,.theater .cvs button:focus-visible,.theater .cvs button[aria-pressed="true"]{opacity:1}
+.theater .cvs img{display:block;width:100%;height:100%;object-fit:cover}
+.theater .cvs span{position:absolute;left:0;right:0;bottom:0;padding:var(--s3) var(--s1) var(--s1);font-size:var(--t-micro);font-weight:600;line-height:1.3;text-align:left;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.55));opacity:0;transition:opacity var(--d-micro) var(--ease)}
+.theater .cvs button:hover span,.theater .cvs button:focus-visible span{opacity:1}
+.theater .cvs[data-v="3"] button{opacity:1}
+.theater .cvs[data-v="3"] button[aria-pressed="false"]{display:none}
+
+/* ===== 86-story.css ===== */
+/* 작업 노트(story) — 정보 아래: 콘셉트 · 숫자 · 직접 한 일 · 제작 과정 · 회차 · 만든 도구 (상자·선 없이 여백·글자 크기로 구분)
+   1 없음 · 2 한 흐름(단계 제목 왼쪽, 할 일 오른쪽) · 3 단계 탭(한 번에 한 단계) · 4 날짜 줄(단계를 날짜 순서로) */
+.theater .story{--sw:calc(var(--u) * 22);display:flex;flex-direction:column;gap:var(--s3);margin-top:var(--s5)}
+.theater .story h3{margin:var(--s3) 0 0}
+.theater .story h5{margin:0;font-size:var(--t-sm);font-weight:600;color:var(--ink-2)}
+.theater .story .scon{font-size:var(--t-h);line-height:1.55;letter-spacing:-.01em;max-width:40em;text-wrap:pretty}
+.theater .story .sstat{display:grid;grid-template-columns:repeat(auto-fit,minmax(calc(var(--u) * 15),1fr));gap:var(--s3) var(--s2)}
+.theater .story .sstat div{display:flex;flex-direction:column;gap:var(--s05)}
+.theater .story .sstat b{font-size:var(--t-title);font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.theater .story .sstat span{font-size:var(--t-sm);color:var(--ink-2)}
+.theater .story .srow{display:grid;grid-template-columns:var(--sw) 1fr;gap:var(--s2);align-items:baseline}
+.theater .story .srow p{display:flex;flex-wrap:wrap;gap:var(--s05) var(--s1)}
+.theater .story .sc{font-size:var(--t-sm);padding:var(--s05) var(--s1);border-radius:999px;background:var(--ink-3);color:var(--ink)}
+.theater .story .sc.o{background:var(--ink-4);color:var(--ink-2)}
+.theater .story .ssteps{display:flex;flex-direction:column;gap:var(--s3)}
+.theater .story .sst{display:grid;grid-template-columns:var(--sw) 1fr;gap:var(--s2)}
+.theater .story .sst[hidden]{display:none}
+.theater .story .sst h4{font-size:var(--t-body);font-weight:700;line-height:1.45;display:flex;flex-direction:column;gap:var(--s05)}
+.theater .story .sst h4 small{font-size:var(--t-micro);font-weight:500;color:var(--ink-2)}
+.theater .story ul{list-style:none;margin:0;padding:0}
+.theater .story .sst ul{display:flex;flex-direction:column;gap:var(--s1);font-size:var(--t-body);line-height:1.6}
+.theater .story .sst li{position:relative;padding-left:var(--s2);color:color-mix(in oklab,var(--ink) 88%,transparent)}
+.theater .story .sst li:before{content:'';position:absolute;left:2px;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--ink-2)}
+.theater .story .stabs{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.theater .story .stabs button{font-size:var(--t-sm);padding:var(--s05) var(--s2);border-radius:999px;background:var(--ink-4);color:var(--ink-2);transition:background var(--d-micro) var(--ease),color var(--d-micro) var(--ease)}
+.theater .story .stabs button[aria-selected="true"]{background:var(--ink-3);color:var(--ink);font-weight:600}
+.theater .story[data-v="3"] .sst{grid-template-columns:1fr}
+.theater .story[data-v="3"] .sst h4{display:none}
+.theater .story[data-v="4"] .sst h4{flex-direction:column-reverse}
+.theater .story[data-v="4"] .sst h4 small{font-size:var(--t-h);font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.theater .story[data-v="4"] .sst h4{color:var(--ink-2);font-weight:600}
+.theater .story .seps{display:flex;flex-direction:column;gap:var(--s1)}
+.theater .story .sep{display:grid;grid-template-columns:calc(var(--u) * 9) 1fr;gap:var(--s2);align-items:start;text-align:left;padding:var(--s1);margin:0 calc(var(--s1) * -1);border-radius:var(--r);transition:background var(--d-micro) var(--ease)}
+.theater .story .sep:hover,.theater .story .sep:focus-visible{background:var(--ink-4)}
+.theater .story .sep[aria-pressed="true"]{background:var(--ink-4)}
+.theater .story .sep .th{aspect-ratio:9/16;border-radius:calc(var(--r) * .6);overflow:hidden;background:var(--ink-4)}
+.theater .story .sep .th img{width:100%;height:100%;object-fit:cover;display:block}
+.theater .story .sep .tx{display:flex;flex-direction:column;gap:var(--s05);min-width:0;padding-top:2px}
+.theater .story .sep b{font-size:var(--t-body);font-weight:700}
+.theater .story .sep small{font-size:var(--t-sm);color:var(--ink-2)}
+.theater .story .sep .wh{font-size:var(--t-body);line-height:1.55}
+.theater .story .sep q{font-size:var(--t-body);line-height:1.55;color:var(--ink)}
+.theater .story .sep q:before{content:'“'}.theater .story .sep q:after{content:'”'}
+.theater .story .sep .mt{margin-top:var(--s05)}
+.theater .story .stools{display:flex;flex-direction:column;gap:var(--s2)}
+.theater .story .stools li{display:grid;grid-template-columns:var(--sw) 1fr;gap:var(--s2);font-size:var(--t-body);line-height:1.55}
+.theater .story .stools span{color:color-mix(in oklab,var(--ink) 80%,transparent)}
+/* 넓은 화면의 오른쪽 좁은 패널에서는 한 줄로(제목 위, 내용 아래) */
+.theater .panel{container-type:inline-size}
+@container (max-width:600px){
+  .theater .story .srow,.theater .story .sst,.theater .story .stools li{grid-template-columns:1fr;gap:var(--s1)}
+  .theater .story .scon{font-size:var(--t-body)}
+  .theater .story .sstat{grid-template-columns:repeat(3,1fr)}
+  .theater .story .sstat b{font-size:var(--t-h)}
+  .theater .story[data-v="4"] .sst h4{flex-direction:row-reverse;justify-content:flex-end;align-items:baseline;gap:var(--s1)}
+}

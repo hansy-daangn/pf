@@ -685,6 +685,56 @@
     document.body.appendChild(T);
     const V = document.createElement('video'); V.playsInline = true; V.preload = 'metadata'; V.setAttribute('controlslist', 'nodownload');
     const el = { lay: $('.lay', T), vw: $('.vw', T), next: $('.next', T), h1: $('.meta h1', T), s: $('.meta .s', T), crumb: $('.crumb', T), pos: $('.pos', T), pg: $('.pg', T), pgi: $('.pg i', T), cur: $('.cur', T), durE: $('.dur', T), pp: $('.pp', T), mute: $('.mute', T), fmts: $('.fmts', T), desc: $('.desc', T), gal: $('.gal', T), sim: $('.sim', T), bg: $('.bgart', T), ctl: $('.ctl', T), panel: $('.panel', T) };
+
+    /* ===== P49 표지(covers) — 회차마다 직접 만든 썸네일(표지)을 영상 옆에. 1 없음 · 2 옆 격자 · 3 지금 회차 표지 크게 · 4 옆 세로 줄
+       모든 영상에 thumb가 있을 때만 · 누르면 그 회차로(규격 버튼과 같은 길) · 자리는 영상 크기를 따라 계산 ===== */
+    const CV = document.createElement('aside'); CV.className = 'cvs'; CV.hidden = true; CV.setAttribute('aria-label', '썸네일'); $('.stage', T).appendChild(CV);
+    const cvPlace = () => {
+      if (CV.hidden) return;
+      const m = modN('covers'), n = CV.children.length, st = CV.parentElement, vw = el.vw;
+      const H = vw.offsetHeight, L = vw.offsetLeft + vw.offsetWidth, G = parseFloat(getComputedStyle(CV).getPropertyValue('--g')) || 12, ar = +CV.dataset.ar || .5625;
+      const room = st.clientWidth - L - G * 2;
+      const cols = m === 2 && n > 1 ? 2 : 1, rows = m === 3 ? 1 : Math.ceil(n / cols);
+      let ch = (H - G * (rows - 1)) / rows, cw = ch * ar;
+      if (cols * cw + G * (cols - 1) > room) { cw = Math.max(0, (room - G * (cols - 1)) / cols); ch = cw / ar; }
+      CV.style.cssText = `top:${vw.offsetTop}px;left:${L + G * 2}px;--cw:${cw.toFixed(1)}px;--ch:${ch.toFixed(1)}px;--cols:${cols}`;
+      CV.classList.toggle('off', cw < 56 || !H);
+    };
+    if ('ResizeObserver' in window) new ResizeObserver(cvPlace).observe(el.vw); addEventListener('resize', cvPlace);
+    const coversX = (w, kind, vs, embs) => {
+      const m = modN('covers'), has = kind === 'video' ? vs.map((v, i) => [v, i]).filter(x => x[0].thumb) : [];   // 표지가 있는 회차만(새 회차에 표지가 없어도 나머지는 보임)
+      CV.hidden = m === 1 || !has.length; CV.dataset.v = m;
+      if (CV.hidden) { CV.innerHTML = ''; return; }
+      const f0 = has[0][0], t0 = f0.thumb_w && f0.thumb_h ? f0.thumb_w / f0.thumb_h : .5625; CV.dataset.ar = t0.toFixed(4);
+      CV.innerHTML = has.map(([v, i]) => { const l = chip(v.label || ''); return `<button type="button" data-fi="${i}" aria-pressed="${i === 0}" aria-label="${esc(l)} 썸네일"><img src="${esc(url(v.thumb))}" alt="" decoding="async"><span>${esc(l)}</span></button>`; }).join('');
+      $$('button', CV).forEach(b => b.addEventListener('click', () => setFmt(kind, vs, embs, +b.dataset.fi)));
+      requestAnimationFrame(cvPlace); setTimeout(cvPlace, 400);
+    };
+
+    /* ===== P50 작업 노트(story) — works.json의 story(콘셉트·숫자·직접 한 일·제작 과정·회차·만든 도구)를 정보 아래에.
+       1 없음 · 2 한 흐름(단계마다 제목 + 할 일) · 3 단계 탭(한 번에 한 단계) · 4 날짜 줄(단계를 날짜 순서로) ===== */
+    const storyH = (w, vs) => {
+      const s = w.story, m = modN('story'); if (!s || m === 1) return '';
+      const num = x => x === '@videos' ? `${vs.length}편` : x;
+      const stat = (s.stats || []).map(x => `<div><b class="num">${esc(num(x[0]))}</b><span>${esc(x[1])}</span></div>`).join('');
+      const R = s.roles || {}, roleRow = (h, a, o) => a && a.length ? `<div class="srow"><h5>${h}</h5><p>${a.map(x => `<span class="sc${o ? ' o' : ''}">${esc(x)}</span>`).join('')}</p></div>` : '';
+      const steps = s.steps || [];
+      const stepH = (st, i) => `<section class="sst" data-si="${i}"${m === 3 && i ? ' hidden' : ''}><h4>${m === 4 && st.d ? `<small class="num">${esc(st.d)}</small>` : ''}${esc(st.h)}${m !== 4 && st.d ? `<small class="num">${esc(st.d)}</small>` : ''}</h4><ul>${(st.li || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>`;
+      const tabs = m === 3 ? `<div class="stabs" role="tablist" aria-label="제작 과정">${steps.map((st, i) => `<button type="button" role="tab" data-st="${i}" aria-selected="${!i}">${esc(st.h)}</button>`).join('')}</div>` : '';
+      const E = s.eps || {}, eps = vs.map((v, i) => { const e = E[v.vid] || {}; const l = chip(v.label || ''); const vv = (v.ig && VW && VW.ig && VW.ig[v.ig]) || (v.yt && VW && VW.yt && VW.yt[v.yt]);
+        return `<button type="button" class="sep" data-fi="${i}" aria-pressed="${i === 0}">${v.thumb ? `<span class="th"><img src="${esc(url(v.thumb))}" alt="" loading="lazy" decoding="async"></span>` : ''}<span class="tx"><b>${esc(l)}</b>${e.who ? `<small>${esc(e.who)}</small>` : ''}${e.what ? `<span class="wh">${esc(e.what)}</span>` : ''}${e.q ? `<q>${esc(e.q)}</q>` : ''}<small class="num mt" data-vc="${esc(v.ig || v.yt || '')}">${[v.posted ? `${+v.posted.slice(5, 7)}월 ${+v.posted.slice(8, 10)}일 공개` : '', v.dur ? fmtT(v.dur) : '', vv ? `조회수 ${fmtViews(vv.v)}회` : ''].filter(Boolean).join(' · ')}</small></span></button>`; }).join('');
+      const tools = (s.tools || []).map(t => `<li><b>${esc(t.name)}</b><span>${esc(t.what)}</span></li>`).join('');
+      return `<div class="story" data-v="${m}">${s.concept ? `<p class="scon">${esc(s.concept)}</p>` : ''}${stat ? `<div class="sstat">${stat}</div>` : ''}${roleRow('직접 한 일', R.mine)}${roleRow('함께한 일', R.with, 1)}`
+        + (steps.length ? `<h3>제작 과정</h3>${tabs}<div class="ssteps">${steps.map(stepH).join('')}</div>` : '')
+        + (eps ? `<h3>회차</h3><div class="seps">${eps}</div>` : '')
+        + (tools ? `<h3>이 작업을 위해 만든 도구</h3><ul class="stools">${tools}</ul>` : '') + '</div>';
+    };
+    const storyWire = (w, kind, vs, embs) => {
+      const box = $('.story', el.desc); if (!box) return;
+      $$('[data-st]', box).forEach(b => b.addEventListener('click', () => { $$('[data-st]', box).forEach(x => x.setAttribute('aria-selected', x === b)); $$('.sst', box).forEach(x => x.hidden = x.dataset.si !== b.dataset.st); }));
+      $$('.sep', box).forEach(b => b.addEventListener('click', () => { setFmt(kind, vs, embs, +b.dataset.fi); el.lay.scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' }); }));
+      if (!VW) vwReady.then(() => { if (!cur || cur.id !== w.id || !VW) return; $$('[data-vc]', box).forEach(n => { const c = n.dataset.vc, x = c && ((VW.ig && VW.ig[c]) || (VW.yt && VW.yt[c])); if (x && !/조회수/.test(n.textContent)) n.textContent += `${n.textContent ? ' · ' : ''}조회수 ${fmtViews(x.v)}회`; }); });
+    };
     let cur = null, queue = [], idx = 0, idleT = null, cdT = null, lastFocus = null, autoplay = true, frame = null, vi = 0, pushed = false;
     let MUTED = (() => { try { return sessionStorage.getItem('pf.muted') === '1'; } catch (e) { return false; } })();
     const kindOf = w => vidsOf(w).length ? 'video' : (w.media && w.media.youtube) ? 'youtube' : (w.links && w.links.embed) ? 'iframe' : 'image';
@@ -715,14 +765,15 @@
       el.vw.classList.toggle('paused', kind === 'video' && !autoplay);
       el.ctl.hidden = !(kind === 'video' || embs.length > 1);
       $$('.pg,.tm,.tr', el.ctl).forEach(n => n.hidden = kind !== 'video');
-      const merged = fmtPick(w, kind, vs, embs);   // 규격 고르기(fmtpick: 1 글자 칩 · 2 모양 썸네일 · 3 패널 맨 위 목록 — 3이면 이미지 소재도 목록에 합침)
+      const merged = fmtPick(w, kind, vs, embs); coversX(w, kind, vs, embs);   // 규격 고르기(fmtpick: 1 글자 칩 · 2 모양 썸네일 · 3 패널 맨 위 목록 — 3이면 이미지 소재도 목록에 합침)
       // 정보: 영상 제작자가 보는 항목
       const c = w.copy || {}, L = w.links || {};
       const spec = [['종류', w.type || (w.kinds || []).map(k => KINDS[k]).filter(Boolean).join(' · ')], ['툴', (w.tools || []).join(' · ')], ['매체', (w.channels || []).join(' · ')], ['길이', w.dur], ['규격', (w.formats || []).join(' · ')], ['시기', w.period || w.year], ['기여도', w.contrib || w.role]].filter(x => x[1]);
       el.desc.innerHTML = (c.one ? `<p class="lead">${esc(c.one)}</p>` : '') + (w.highlight ? `<div class="hl">${esc(w.highlight)}</div>` : '') + viewsLine(w) +
         `<div class="spec">${spec.map(x => `<span>${x[0]}</span><b>${esc(x[1])}</b>`).join('')}</div>` +
-        (w.group === 'tools' && c.what ? `<ul class="what">${c.what.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '') +
+        (w.group === 'tools' && c.what ? `<ul class="what">${c.what.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '') + storyH(w, vs) +
         `<div class="ext">${L.live ? `<a class="btn ghost sm" href="${esc(L.live)}" target="_blank" rel="noopener">라이브 ↗</a>` : ''}${L.github ? `<a class="btn ghost sm" href="${esc(L.github)}" target="_blank" rel="noopener">GitHub ↗</a>` : ''}${L.artifact ? `<a class="btn ghost sm" href="${esc(L.artifact)}" target="_blank" rel="noopener">원본 ↗</a>` : ''}</div>`;
+      storyWire(w, kind, vs, embs);
       const imgs = (w.media && w.media.images) || [];
       el.gal.innerHTML = imgs.length && !merged ? `<h3>이미지 소재 <small>${imgs.length}</small></h3><div class="gg">${imgs.map((im, i) => `<button type="button" data-gi="${i}" style="--r:${(im.w / im.h).toFixed(3)}" aria-label="${esc(chip(im.label))} 크게 보기"><img src="${esc(url(im.src))}" alt="" loading="lazy" width="${im.w}" height="${im.h}"><span>${esc(chip(im.label))}</span></button>`).join('')}</div>` : '';
       $$('[data-gi]', el.gal).forEach(b => b.addEventListener('click', () => Lightbox.open(imgs, +b.dataset.gi, b)));   // 새 탭 대신 라이트박스
