@@ -62,7 +62,8 @@
     v.addEventListener('playing', () => v.classList.add('on'), { once: true });
     if (loopTo !== null) v.addEventListener('ended', () => { v.currentTime = loopTo; v.play().catch(() => { }); });
     if (!muted) { const p0 = v.play.bind(v); v.play = () => p0().catch(e => { if (e && e.name === 'NotAllowedError' && !v.muted) { v.muted = true; v.dispatchEvent(new CustomEvent('pf:automute', { bubbles: true })); return p0(); } throw e; }); }   // 소리 재생이 막히면 무음으로 이어 재생(P40)
-    v.src = url(src);
+    const u = url(src); if (/^https:\/\/pf-media\./.test(u)) v.crossOrigin = 'anonymous';   // pf-media는 CORS 허용 → 음량 맞춤(Web Audio) 유지
+    v.src = u;
     return v;
   };
   const killVideo = v => { if (!v) return; try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) { } v.remove(); };
@@ -152,7 +153,7 @@
       if (map && mapX === S.X) return map; map = {}; mapX = S.X;
       const abs = p => { try { return new URL(url(p), document.baseURI).href; } catch (e) { return p; } };
       S.all.forEach(w => { const lu = (S.X[w.id] || {}).lu; if (lu) vidsOf(w).forEach(v => { const m = lu[v.hd]; if (m) [v.hd, v.sd].forEach(p => { if (p) map[abs(p)] = m; }); }); });
-      xo = S.all.some(w => vidsOf(w).some(v => [v.hd, v.sd].some(p => p && /^https?:/i.test(p) && !p.startsWith(location.origin))));   // 영상을 다른 출처(R2 등)로 옮기면 Web Audio를 끔(CORS 없이 연결하면 무음) → 줄이기만
+      xo = S.all.some(w => vidsOf(w).some(v => [v.hd, v.sd].some(p => p && /^https?:/i.test(p) && !p.startsWith(location.origin) && !/^https:\/\/pf-media\./.test(p))));   // 영상을 다른 출처(R2 등)로 옮기면 Web Audio를 끔(CORS 없이 연결하면 무음) → 줄이기만
       return map;
     };
     const dbOf = el => { const m = table()[el.currentSrc || el.src]; if (!m) return 0; const want = TARGET - m[0]; return want <= 0 ? want : Math.max(0, Math.min(want, CEIL - m[1], MAXB)); };
@@ -692,7 +693,7 @@
     const chip = s => String(s).split(' — ')[0];
     const loadVideo = (v, keepTime) => {
       const t = keepTime ? (V.readyState ? V.currentTime : wantT) : pendingAt, playing = !V.paused; pendingAt = 0; wantT = t; played = false; stalls = [];   // pendingAt: 이어 보기·지정 시작 초(P02) · wantT: 아직 못 간 시작 초(바로 이어 규격을 바꿔도 유지)
-      setAspect(v.w || 16, v.h || 9); V.dataset.hd = url(v.hd); V.src = url(srcFor(v)); V.defaultPlaybackRate = V.playbackRate = rate; V.loop = tmod('ended') === 3;
+      setAspect(v.w || 16, v.h || 9); V.dataset.hd = url(v.hd); { const u = url(srcFor(v)); if (/^https:\/\/pf-media\./.test(u)) V.crossOrigin = 'anonymous'; V.src = u; } V.defaultPlaybackRate = V.playbackRate = rate; V.loop = tmod('ended') === 3;
       if (t) V.addEventListener('loadedmetadata', () => { if (t < V.duration) V.currentTime = t; }, { once: true });
       if (playing || autoplay) V.play().catch(() => { V.muted = true; V.play().catch(() => { }); });
     };
@@ -728,7 +729,7 @@
       const ks = w.kinds || []; const sim = MDATA.filter(x => x.id !== w.id && posterOf(x) && (x.kinds || []).some(k => ks.includes(k))).sort((a, b) => (a.priority ?? 999) - (b.priority ?? 999)).slice(0, 8);
       el.sim.innerHTML = sim.length ? `<h3>비슷한 작업</h3><div class="sg">${sim.map(x => { const t = thumbOf(x, 'wide'), s = esc(url(t.src)); return `<button data-id="${esc(x.id)}">${t.fill ? `<span class="sgf"><img class="bg" src="${s}" alt="" loading="lazy"><img src="${s}" alt="" loading="lazy"></span>` : `<img src="${s}" alt="" loading="lazy">`}<b>${esc(x.title)}</b></button>`; }).join('')}</div>` : '';   // 16:9 썸네일이 없으면 원비율 + 흐림 채움(자르지 않음)
       $$('.sg button', el.sim).forEach(b => b.addEventListener('click', () => { const q = sim.map(x => x.id); queue = q; jump(q.indexOf(b.dataset.id)); }));
-      if (!VW) vwReady.then(() => { if (cur && cur.id === w.id && !$('.hlv', el.desc)) { const l = viewsLine(w); if (l) { const lead = $('.lead', el.desc); lead ? lead.insertAdjacentHTML('afterend', l) : el.desc.insertAdjacentHTML('afterbegin', l); } } });
+      if (!VW) vwReady.then(() => { if (cur && cur.id === w.id && !$('.hlv', el.desc)) { const l = viewsLine(w); if (l) { const sp = $('.spec', el.desc); sp ? sp.insertAdjacentHTML('beforebegin', l) : el.desc.insertAdjacentHTML('beforeend', l); } } });
       document.title = `${w.title} — HANSY`;
       panelX(w);
     };
@@ -749,7 +750,7 @@
         v.addEventListener('loadedmetadata', () => { v.currentTime = Math.max(0, Math.min(t, v.duration - .2)); }, { once: true });
         v.addEventListener('seeked', () => { try { const c = document.createElement('canvas'); c.height = 144; c.width = Math.round(144 * v.videoWidth / v.videoHeight); c.getContext('2d').drawImage(v, 0, 0, c.width, c.height); done(c.toDataURL('image/jpeg', .74)); } catch (e) { done(''); } }, { once: true });
         v.addEventListener('error', () => done(''), { once: true }); to = setTimeout(() => done(''), 6000);
-        v.src = url(src);
+        { const u = url(src); if (/^https:\/\/pf-media\./.test(u)) v.crossOrigin = 'anonymous'; v.src = u; }
       }));
       FRM.set(k, p); return p;
     };
@@ -1219,7 +1220,7 @@
         else f.playbackRate = Math.abs(d) > .04 ? m.playbackRate * (d > 0 ? .94 : 1.06) : m.playbackRate;
       });
     };
-    const reSrc = s => { const t = V.currentTime, pl = !V.paused || autoplay; wantT = t; V.src = s; V.defaultPlaybackRate = V.playbackRate = rate; V.addEventListener('loadedmetadata', () => { if (t < V.duration) V.currentTime = t; }, { once: true }); if (pl) V.play().catch(() => { }); };
+    const reSrc = s => { const t = V.currentTime, pl = !V.paused || autoplay; wantT = t; if (/^https:\/\/pf-media\./.test(s)) V.crossOrigin = 'anonymous'; V.src = s; V.defaultPlaybackRate = V.playbackRate = rate; V.addEventListener('loadedmetadata', () => { if (t < V.duration) V.currentTime = t; }, { once: true }); if (pl) V.play().catch(() => { }); };
     ['play', 'pause', 'seeked', 'ratechange'].forEach(ev => V.addEventListener(ev, () => { if (MV) mvSync(); }));
     const mvStart = () => {
       if (MV || !mvOK(cur) || !el.vw.contains(V)) return;
