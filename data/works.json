@@ -4439,5 +4439,115 @@
     }
    ]
   }
+ },
+ {
+  "id": "biz-interview",
+  "grade": 1,
+  "group": "performance",
+  "kinds": [
+   "owned"
+  ],
+  "title": "장사, 처음엔 다 그래 — 개업 사장님 인터뷰",
+  "subtitle": "온드 · 촬영 · 편집 · 색보정 · 2026-11",
+  "year": 2026,
+  "period": "2026-10 ~ 2026-12",
+  "role": "영상 메인 — 촬영 준비·촬영·편집·색보정·자막·BGM·썸네일 — 기획·운영은 캠페인 팀",
+  "tools": [
+   "Sony FX3 (멀티캠)",
+   "DaVinci Resolve",
+   "Premiere Pro",
+   "컷편 보드 (직접 만든 편집 도구)"
+  ],
+  "channels": [
+   "Instagram",
+   "앱 내"
+  ],
+  "formats": [
+   "9:16"
+  ],
+  "type": "온드 인터뷰 시리즈 (티징 + 본편)",
+  "contrib": "영상 메인 제작 · 촬영 보조 1명 · 기획·운영은 캠페인 팀",
+  "dur": "39초 · 41초 · 53초 · 62초",
+  "highlight": "EP1 당근 앱 피처드 숏폼 노출 · 사내 리더 미팅에서 '외부 제작보다 퀄리티가 좋다'는 평가",
+  "media": {
+   "poster": "assets/poster/biz-interview.jpg",
+   "videos": [
+    {
+     "label": "티징 — 장사는 OO의 연속이다 · 39초",
+     "hd": "https://pf-media.hansy-dawn.workers.dev/biz-interview/biz-teaser.47ad78ce.mp4",
+     "sd": "https://pf-media.hansy-dawn.workers.dev/biz-interview/biz-teaser.47ad78ce.sd.mp4",
+     "w": 1080,
+     "h": 1920,
+     "dur": 39.21,
+     "vid": "biz-teaser",
+     "order": 0,
+     "posted": "2026-11-19",
+     "ig": "Df61lynTHMO",
+     "src": "https://www.instagram.com/reel/Df61lynTHMO/"
+    },
+    {
+     "label": "EP1 로컬타코야끼 — 3년차 타코야키 사장님 · 41초",
+     "hd": "https://pf-media.hansy-dawn.workers.dev/biz-interview/biz-ep1.47ce1648.mp4",
+     "sd": "https://pf-media.hansy-dawn.workers.dev/biz-interview/biz-ep1.47ce1648.sd.mp4",
+     "w": 1080,
+     "h": 1920,
+     "dur": 40.68,
+     "vid": "biz-ep1",
+     "order": 1,
+     "posted": "2026-11-24",
+     "ig": "DgHhC0sTq38",
+     "src": "https://www.instagram.com/reel/DgHhC0sTq38/"
+    },
+    {
+     "label": "EP2 닦통령 — 2년차 청소업체 사장님 · 53초",
+     "hd": "https://pf-media.hansy-dawn.workers.dev/biz-interview/biz-ep2.7f17e8ff.mp4",
+     "sd": "https://pf-media.hansy-dawn.workers.dev/biz-interview/biz-ep2.7f17e8ff.sd.mp4",
+     "w": 1080,
+     "h": 1920,
+     "dur": 53.01,
+     "vid": "biz-ep2",
+     "order": 2,
+     "posted": "2026-11-27",
+     "ig": "DgPYdDhTL4k",
+     "src": "https://www.instagram.com/reel/DgPYdDhTL4k/"
+    },
+    {
+     "label": "EP3 필라테스 바이브 — 6년차 필라테스 사장님 · 62초",
+     "hd": "https://pf-media.hansy-dawn.workers.dev/biz-interview/biz-ep3.d8739ef6.mp4",
+     "sd": "https://pf-media.hansy-dawn.workers.dev/biz-interview/biz-ep3.d8739ef6.sd.mp4",
+     "w": 1080,
+     "h": 1920,
+     "dur": 61.57,
+     "vid": "biz-ep3",
+     "order": 3,
+     "posted": "2026-12-01",
+     "ig": "DgZi9eWBjtq",
+     "src": "https://www.instagram.com/reel/DgZi9eWBjtq/"
+    }
+   ],
+   "start": 0
+  },
+  "links": {
+   "live": null,
+   "github": null,
+   "artifact": null,
+   "embed": null
+  },
+  "copy": {
+   "one": "자리 잡은 사장님이 처음 장사하던 나에게 거는 전화 한 통",
+   "problem": null,
+   "decision": null,
+   "result": null
+  },
+  "metrics": [],
+  "auto": true,
+  "tags": [
+   "온드",
+   "인터뷰",
+   "사장님",
+   "촬영"
+  ],
+  "featured": false,
+  "sort": 1
  }
 ]

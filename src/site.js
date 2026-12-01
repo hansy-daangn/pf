@@ -11,7 +11,12 @@
   const EDIT = document.body.dataset.edit === '1';
   const KINDS = { '3d': '3D 영상', ai: 'AI 영상', motion: '모션 영상', owned: '온드 콘텐츠', image: '이미지 소재', personal: '개인 작업', tools: '도구 · 자동화' };
   const BASE = document.body.dataset.base || './';
-  const url = p => (!p ? '' : S.blob[p] ? S.blob[p] : /^(https?:|data:|blob:)/.test(p) ? p : BASE + p);   // S.blob: 편집기에서 아직 올리지 않은 새 이미지
+  const url = p => (!p ? '' : S.blob[p] ? S.blob[p] : /^(https?:|data:|blob:)/.test(p) ? p : BASE + p);
+  // 공개 조회수 — 허브가 하루 한 번 인스타 릴스 조회수를 기록해 pf-media/views.json 으로 내보냄(숫자·날짜만). 못 받으면 조용히 생략
+  let VW = null; const vwReady = fetch('https://pf-media.hansy-dawn.workers.dev/views.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => (VW = j)).catch(() => null);
+  const viewsOf = w => { if (!VW) return null; let n = 0, c = 0, d = ''; (((w || {}).media || {}).videos || []).forEach(v => { const x = (v.ig && VW.ig && VW.ig[v.ig]) || (v.yt && VW.yt && VW.yt[v.yt]); if (x) { n += x.v; c++; if (x.d > d) d = x.d; } }); return c ? { n, c, d } : null; };
+  const fmtViews = n => n >= 1e4 ? (n / 1e4).toFixed(n >= 1e5 ? 0 : 1).replace(/\.0$/, '') + '만' : n.toLocaleString('ko-KR');
+  const viewsLine = w => { const x = viewsOf(w); return x ? `<div class="hl hlv">인스타그램 조회수 ${fmtViews(x.n)}회${x.c > 1 ? ` · ${x.c}편 합계` : ''} · ${+x.d.slice(5, 7)}월 ${+x.d.slice(8, 10)}일 기준</div>` : ''; };   // S.blob: 편집기에서 아직 올리지 않은 새 이미지
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const nb = s => esc(s).split(' ').map(x => `<span class="nb">${x}</span>`).join(' ');
   const ico = (n, cls = '') => `<svg class="ic ${cls}" aria-hidden="true"><use href="#i-${n}"></use></svg>`;
@@ -713,7 +718,7 @@
       // 정보: 영상 제작자가 보는 항목
       const c = w.copy || {}, L = w.links || {};
       const spec = [['종류', w.type || (w.kinds || []).map(k => KINDS[k]).filter(Boolean).join(' · ')], ['툴', (w.tools || []).join(' · ')], ['매체', (w.channels || []).join(' · ')], ['길이', w.dur], ['규격', (w.formats || []).join(' · ')], ['시기', w.period || w.year], ['기여도', w.contrib || w.role]].filter(x => x[1]);
-      el.desc.innerHTML = (c.one ? `<p class="lead">${esc(c.one)}</p>` : '') + (w.highlight ? `<div class="hl">${esc(w.highlight)}</div>` : '') +
+      el.desc.innerHTML = (c.one ? `<p class="lead">${esc(c.one)}</p>` : '') + (w.highlight ? `<div class="hl">${esc(w.highlight)}</div>` : '') + viewsLine(w) +
         `<div class="spec">${spec.map(x => `<span>${x[0]}</span><b>${esc(x[1])}</b>`).join('')}</div>` +
         (w.group === 'tools' && c.what ? `<ul class="what">${c.what.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '') +
         `<div class="ext">${L.live ? `<a class="btn ghost sm" href="${esc(L.live)}" target="_blank" rel="noopener">라이브 ↗</a>` : ''}${L.github ? `<a class="btn ghost sm" href="${esc(L.github)}" target="_blank" rel="noopener">GitHub ↗</a>` : ''}${L.artifact ? `<a class="btn ghost sm" href="${esc(L.artifact)}" target="_blank" rel="noopener">원본 ↗</a>` : ''}</div>`;
@@ -723,6 +728,7 @@
       const ks = w.kinds || []; const sim = MDATA.filter(x => x.id !== w.id && posterOf(x) && (x.kinds || []).some(k => ks.includes(k))).sort((a, b) => (a.priority ?? 999) - (b.priority ?? 999)).slice(0, 8);
       el.sim.innerHTML = sim.length ? `<h3>비슷한 작업</h3><div class="sg">${sim.map(x => { const t = thumbOf(x, 'wide'), s = esc(url(t.src)); return `<button data-id="${esc(x.id)}">${t.fill ? `<span class="sgf"><img class="bg" src="${s}" alt="" loading="lazy"><img src="${s}" alt="" loading="lazy"></span>` : `<img src="${s}" alt="" loading="lazy">`}<b>${esc(x.title)}</b></button>`; }).join('')}</div>` : '';   // 16:9 썸네일이 없으면 원비율 + 흐림 채움(자르지 않음)
       $$('.sg button', el.sim).forEach(b => b.addEventListener('click', () => { const q = sim.map(x => x.id); queue = q; jump(q.indexOf(b.dataset.id)); }));
+      if (!VW) vwReady.then(() => { if (cur && cur.id === w.id && !$('.hlv', el.desc)) { const l = viewsLine(w); if (l) { const lead = $('.lead', el.desc); lead ? lead.insertAdjacentHTML('afterend', l) : el.desc.insertAdjacentHTML('afterbegin', l); } } });
       document.title = `${w.title} — HANSY`;
       panelX(w);
     };

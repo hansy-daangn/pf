@@ -1829,5 +1829,81 @@
     "from": "assets/v/sf_bogum-3.mp4"
    }
   ]
+ },
+ "biz-interview": {
+  "pw": 1080,
+  "ph": 1920,
+  "wide": {
+   "src": "assets/poster16/biz-interview.jpg",
+   "srcset": "assets/thumb/fd135d8d7f-640.webp 640w, assets/thumb/fd135d8d7f-1280.webp 1280w",
+   "from": "|assets/poster/biz-interview.jpg|",
+   "c": "#764e2b"
+  },
+  "tall": {
+   "src": "assets/poster/biz-interview.jpg",
+   "srcset": "assets/thumb/471c135d2e-640.webp 640w, assets/thumb/471c135d2e-1280.webp 1280w",
+   "from": "assets/poster/biz-interview.jpg",
+   "c": "#6c4a2d"
+  },
+  "lu": {
+   "https://pf-media.hansy-dawn.workers.dev/biz-interview/biz-teaser.47ad78ce.mp4": [
+    -23.6,
+    -9.3,
+    22935666
+   ],
+   "https://pf-media.hansy-dawn.workers.dev/biz-interview/biz-ep1.47ce1648.mp4": [
+    -14.7,
+    -0.1,
+    22871746
+   ],
+   "https://pf-media.hansy-dawn.workers.dev/biz-interview/biz-ep2.7f17e8ff.mp4": [
+    -13.3,
+    -0.7,
+    22975725
+   ],
+   "https://pf-media.hansy-dawn.workers.dev/biz-interview/biz-ep3.d8739ef6.mp4": [
+    -17.0,
+    -0.9,
+    22897938
+   ]
+  },
+  "hv": {
+   "src": "assets/poster/hv/biz-interview_0.jpg",
+   "from": "https://pf-media.hansy-dawn.workers.dev/biz-interview/biz-teaser.47ad78ce.sd.mp4@0"
+  },
+  "bb": {
+   "src": "assets/poster/bb/biz-interview_0.jpg",
+   "from": "https://pf-media.hansy-dawn.workers.dev/biz-interview/biz-teaser.47ad78ce.mp4@0.0"
+  },
+  "film": [
+   {
+    "src": "assets/film/biz-interview_0.jpg",
+    "n": 30,
+    "fw": 40,
+    "fh": 72,
+    "from": "https://pf-media.hansy-dawn.workers.dev/biz-interview/biz-teaser.47ad78ce.mp4"
+   },
+   {
+    "src": "assets/film/biz-interview_1.jpg",
+    "n": 30,
+    "fw": 40,
+    "fh": 72,
+    "from": "https://pf-media.hansy-dawn.workers.dev/biz-interview/biz-ep1.47ce1648.mp4"
+   },
+   {
+    "src": "assets/film/biz-interview_2.jpg",
+    "n": 30,
+    "fw": 40,
+    "fh": 72,
+    "from": "https://pf-media.hansy-dawn.workers.dev/biz-interview/biz-ep2.7f17e8ff.mp4"
+   },
+   {
+    "src": "assets/film/biz-interview_3.jpg",
+    "n": 30,
+    "fw": 40,
+    "fh": 72,
+    "from": "https://pf-media.hansy-dawn.workers.dev/biz-interview/biz-ep3.d8739ef6.mp4"
+   }
+  ]
  }
 }

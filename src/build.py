@@ -16,6 +16,17 @@ GROUPS = {'performance': '퍼포먼스 소재', 'tools': '도구 · 자동화', 
 KINDS = {'3d': '3D 영상', 'ai': 'AI 영상', 'motion': '모션 영상', 'owned': '온드 콘텐츠', 'image': '이미지 소재', 'personal': '개인 작업', 'tools': '도구 · 자동화'}
 SITE = 'https://hansy-daangn.github.io/pf/'
 EMAIL = R.get('email', '')
+# 원격 영상(pf-media 등 https://…)도 파생 이미지·음량 측정을 하도록 한 번 받아 .cache/remote 에 둔다(깃 제외)
+_RC = REPO / '.cache' / 'remote'
+def local(p):
+    p = str(p or '')
+    if not p.startswith('http'): return REPO / p
+    _RC.mkdir(parents=True, exist_ok=True)
+    out = _RC / (hashlib.sha1(p.encode()).hexdigest()[:16] + pathlib.Path(p.split('?')[0]).suffix)
+    if not out.exists():
+        r = subprocess.run(['curl', '-sSfL', '-A', 'curl', '--max-time', '300', '-o', str(out), p], capture_output=True, text=True)
+        if r.returncode: print('remote fail', p, r.stderr[-120:]); out.unlink(missing_ok=True)
+    return out
 def poster(w): m = w.get('media') or {}; return m.get('poster') or m.get('shot') or ''
 def small(p):
     if p and p.startswith('assets/shots/') and p.endswith('.jpg'):
@@ -62,7 +73,7 @@ def make_poster16(w):
         if not op.exists() or op.stat().st_mtime < (REPO / v['hd']).stat().st_mtime:
             op.parent.mkdir(parents=True, exist_ok=True)
             for old in op.parent.glob(f"{w['id']}_*.jpg"): old.unlink()
-            r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{t}', '-i', str(REPO / v['hd']), '-frames:v', '1', '-vf', "scale='min(1280,iw)':-2", '-q:v', '3', str(op)], capture_output=True, text=True)
+            r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{t}', '-i', str(local(v['hd'])), '-frames:v', '1', '-vf', "scale='min(1280,iw)':-2", '-q:v', '3', str(op)], capture_output=True, text=True)
             if r.returncode or not op.exists(): print('16:9 frame fail', w['id']); return None
         return str(out)
     try: return blurfill(src, pathlib.Path('assets/poster16') / f"{w['id']}.jpg")
@@ -99,7 +110,9 @@ def bb_poster(w):
     """피처드 첫 화면 = 재생 구간 시작 프레임(영상이 시작될 때 장면이 튀지 않게). assets/poster/bb/<id>_<시작초>.jpg"""
     v = feat_video(w)
     if not v: return poster(w)
-    a, _ = bb_range(w); src = REPO / v['hd']; out = pathlib.Path('assets/poster/bb') / f"{w['id']}_{a:g}.jpg".replace('.', 'p', 1 if '.' in f'{a:g}' else 0); op = REPO / out
+    a, _ = bb_range(w); src = local(v['hd']);
+    if not src.exists(): return poster(w)
+    out = pathlib.Path('assets/poster/bb') / f"{w['id']}_{a:g}.jpg".replace('.', 'p', 1 if '.' in f'{a:g}' else 0); op = REPO / out
     if not op.exists() or op.stat().st_mtime < src.stat().st_mtime:
         op.parent.mkdir(parents=True, exist_ok=True)
         for old in op.parent.glob(f"{w['id']}_*.jpg"): old.unlink()
@@ -110,7 +123,7 @@ def hv_frame(w):
     """확장 카드 첫 화면 = 호버 시작 초의 프레임(포스터와 장면이 달라 보이는 문제 방지). assets/poster/hv/<id>_<초>.jpg"""
     vs = videos(w)
     if not vs: return None
-    v = vs[0]; src = REPO / (v.get('sd') or v['hd']); t = float((w.get('media') or {}).get('start') or 0)
+    v = vs[0]; src = local(v.get('sd') or v['hd']); t = float((w.get('media') or {}).get('start') or 0)
     if not src.exists(): return None
     out = pathlib.Path('assets/poster/hv') / (f"{w['id']}_{t:g}".replace('.', 'p') + '.jpg'); op = REPO / out
     if not op.exists() or op.stat().st_mtime < src.stat().st_mtime:
@@ -124,7 +137,7 @@ def film(w):
     """편집기 타임라인용 필름스트립: 영상마다 30장면을 가로로 이어 붙인 한 장. assets/film/<id>_<k>.jpg"""
     out = []
     for k, v in enumerate(videos(w)):
-        src = REPO / (v.get('sd') or v['hd']); dur = float(v.get('dur') or 0)
+        src = local(v.get('sd') or v['hd']); dur = float(v.get('dur') or 0)
         if not src.exists() or dur <= 0 or not v.get('w') or not v.get('h'): out.append(None); continue
         fw = max(2, round(FILM_H * v['w'] / v['h'] / 2) * 2)
         rel = pathlib.Path('assets/film') / f"{w['id']}_{k}.jpg"; op = REPO / rel
@@ -154,7 +167,7 @@ def loud(w):
     {hd 경로: [LUFS, dBTP, 파일 크기]} · 크기가 같으면 이전 측정값 재사용(빌드마다 다시 재지 않음) · 소리 없는 영상은 빠짐"""
     old = (_OLDX.get(w['id']) or {}).get('lu') or {}; out = {}
     for v in videos(w):
-        p = REPO / (v.get('hd') or '')
+        p = local(v.get('hd') or '')
         if not v.get('hd') or not p.is_file(): continue
         sz = p.stat().st_size; o = old.get(v['hd'])
         if o and len(o) == 3 and o[2] == sz: out[v['hd']] = o; continue
