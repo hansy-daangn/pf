@@ -719,6 +719,7 @@
 
     /* ===== P50 작업 노트(story) — works.json의 story(콘셉트·숫자·직접 한 일·제작 과정·회차·만든 도구)를 정보 아래에.
        1 없음 · 2 한 흐름(단계마다 제목 + 할 일) · 3 단계 탭(한 번에 한 단계) · 4 날짜 줄(단계를 날짜 순서로) ===== */
+    // 회차 줄: 원장 영상(vid)은 늘, 옛 영상은 설명(eps[순번])이 있을 때만 — 같은 영상의 규격 변형엔 줄을 만들지 않음 · 제목은 eps_h(기본 '회차')
     const storyH = (w, vs) => {
       const s = w.story, m = modN('story'); if (!s || m === 1) return '';
       const num = x => x === '@videos' ? `${vs.length}편` : x;
@@ -727,12 +728,12 @@
       const steps = s.steps || [];
       const stepH = (st, i) => `<section class="sst" data-si="${i}"${m === 3 && i ? ' hidden' : ''}><h4>${m === 4 && st.d ? `<small class="num">${esc(st.d)}</small>` : ''}${esc(st.h)}${m !== 4 && st.d ? `<small class="num">${esc(st.d)}</small>` : ''}</h4><ul>${(st.li || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>`;
       const tabs = m === 3 ? `<div class="stabs" role="tablist" aria-label="제작 과정">${steps.map((st, i) => `<button type="button" role="tab" data-st="${i}" aria-selected="${!i}">${esc(st.h)}</button>`).join('')}</div>` : '';
-      const E = s.eps || {}, eps = vs.map((v, i) => { const e = E[v.vid] || {}; const l = chip(v.label || ''); const vv = (v.ig && VW && VW.ig && VW.ig[v.ig]) || (v.yt && VW && VW.yt && VW.yt[v.yt]);
+      const E = s.eps || {}, eps = vs.map((v, i) => [v, i]).filter(([v, i]) => v.vid || E[i]).map(([v, i]) => { const e = E[v.vid || i] || {}; const l = chip(v.label || ''); const vv = (v.ig && VW && VW.ig && VW.ig[v.ig]) || (v.yt && VW && VW.yt && VW.yt[v.yt]);
         return `<button type="button" class="sep" data-fi="${i}" aria-pressed="${i === 0}">${v.thumb ? `<span class="th"><img src="${esc(url(v.thumb))}" alt="" loading="lazy" decoding="async">${vcH(v)}</span>` : ''}<span class="tx"><b>${esc(l)}</b>${e.who ? `<small>${esc(e.who)}</small>` : ''}${e.what ? `<span class="wh">${esc(e.what)}</span>` : ''}${e.q ? `<q>${esc(e.q)}</q>` : ''}<small class="num mt" data-vc="${esc(v.ig || v.yt || '')}">${[v.posted ? `${+v.posted.slice(5, 7)}월 ${+v.posted.slice(8, 10)}일 공개` : '', v.dur ? fmtT(v.dur) : '', !v.thumb && vv ? `조회수 ${fmtViews(vv.v)}회` : ''].filter(Boolean).join(' · ')}</small></span></button>`; }).join('');
       const tools = (s.tools || []).map(t => `<li><b>${esc(t.name)}</b><span>${esc(t.what)}</span></li>`).join('');
       return `<div class="story" data-v="${m}">${s.concept ? `<p class="scon">${esc(s.concept)}</p>` : ''}${stat ? `<div class="sstat">${stat}</div>` : ''}${roleRow('직접 한 일', R.mine)}${roleRow('함께한 일', R.with, 1)}`
         + (steps.length ? `<h3>제작 과정</h3>${tabs}<div class="ssteps">${steps.map(stepH).join('')}</div>` : '')
-        + (eps ? `<h3>회차</h3><div class="seps">${eps}</div>` : '')
+        + (eps ? `<h3>${esc(s.eps_h || '회차')}</h3><div class="seps">${eps}</div>` : '')
         + (tools ? `<h3>이 작업을 위해 만든 도구</h3><ul class="stools">${tools}</ul>` : '') + '</div>';
     };
     const storyWire = (w, kind, vs, embs) => {
