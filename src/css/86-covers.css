@@ -3,10 +3,17 @@
 .theater .stage{position:relative}
 .theater .cvs{--g:var(--s1);position:absolute;z-index:2;display:grid;grid-template-columns:repeat(var(--cols,1),var(--cw,0));grid-auto-rows:var(--ch,0);gap:var(--g);align-content:start}
 .theater .cvs[hidden],.theater .cvs.off,.theater .stage:fullscreen .cvs,.theater.mini .cvs{display:none}
-.theater .cvs button{position:relative;display:block;padding:0;border-radius:var(--r);overflow:hidden;background:var(--ink-4);opacity:.45;transition:opacity var(--d-micro) var(--ease)}
+.theater .cvs button{position:relative;display:block;padding:0;border-radius:var(--r);overflow:hidden;background:var(--ink-4);opacity:.72;transition:opacity var(--d-micro) var(--ease)}
 .theater .cvs button:hover,.theater .cvs button:focus-visible,.theater .cvs button[aria-pressed="true"]{opacity:1}
 .theater .cvs img{display:block;width:100%;height:100%;object-fit:cover}
-.theater .cvs span{position:absolute;left:0;right:0;bottom:0;padding:var(--s3) var(--s1) var(--s1);font-size:var(--t-micro);font-weight:600;line-height:1.3;text-align:left;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.55));opacity:0;transition:opacity var(--d-micro) var(--ease)}
+.theater .cvs span{position:absolute;left:0;right:0;top:0;padding:var(--s1) var(--s1) var(--s3);font-size:var(--t-micro);font-weight:600;line-height:1.3;text-align:left;color:#fff;background:linear-gradient(rgba(0,0,0,.55),transparent);opacity:0;transition:opacity var(--d-micro) var(--ease)}
 .theater .cvs button:hover span,.theater .cvs button:focus-visible span{opacity:1}
 .theater .cvs[data-v="3"] button{opacity:1}
 .theater .cvs[data-v="3"] button[aria-pressed="false"]{display:none}
+/* 왼쪽 아래 ▶ 조회수 — 인스타 릴스 탭처럼(상자 없이 그림자만, 늘 보임) */
+.theater .vc{position:absolute;left:var(--s1);bottom:var(--s1);display:flex;align-items:center;gap:3px;font-style:normal;font-size:var(--t-sm);font-weight:600;line-height:1;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6);pointer-events:none}
+.theater .vc[hidden]{display:none}
+.theater .vc svg{width:1.1em;height:1.1em;fill:currentColor;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.55))}
+.theater .cvs[data-v="3"] .vc{font-size:var(--t-body);left:var(--s2);bottom:var(--s2)}
+.theater .story .sep .th{position:relative}
+.theater .story .sep .vc{left:5px;bottom:5px;gap:2px;font-size:var(--t-micro)}

@@ -688,6 +688,11 @@
 
     /* ===== P49 표지(covers) — 회차마다 직접 만든 썸네일(표지)을 영상 옆에. 1 없음 · 2 옆 격자 · 3 지금 회차 표지 크게 · 4 옆 세로 줄
        모든 영상에 thumb가 있을 때만 · 누르면 그 회차로(규격 버튼과 같은 길) · 자리는 영상 크기를 따라 계산 ===== */
+    /* 썸네일 왼쪽 아래 조회수(인스타 릴스 탭처럼 ▶ 숫자) — views.json이 늦게 오면 도착할 때 채움 */
+    const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.2v13.6a1.2 1.2 0 0 0 1.8 1l11-6.8a1.2 1.2 0 0 0 0-2L8.8 4.2A1.2 1.2 0 0 0 7 5.2z"/></svg>';
+    const vcOf = c => c && VW && ((VW.ig && VW.ig[c]) || (VW.yt && VW.yt[c]));
+    const vcH = v => { const c = v.ig || v.yt || '', x = vcOf(c); return c ? `<i class="vc" data-vc="${esc(c)}"${x ? ` aria-label="조회수 ${fmtViews(x.v)}회"` : ' hidden'}>${x ? PLAY + `<b class="num">${fmtViews(x.v)}</b>` : ''}</i>` : ''; };
+    const vcFill = root => $$('.vc[data-vc]', root).forEach(n => { const x = vcOf(n.dataset.vc); if (!x) return; n.innerHTML = PLAY + `<b class="num">${fmtViews(x.v)}</b>`; n.setAttribute('aria-label', `조회수 ${fmtViews(x.v)}회`); n.hidden = false; });
     const CV = document.createElement('aside'); CV.className = 'cvs'; CV.hidden = true; CV.setAttribute('aria-label', '썸네일'); $('.stage', T).appendChild(CV);
     const cvPlace = () => {
       if (CV.hidden) return;
@@ -706,7 +711,8 @@
       CV.hidden = m === 1 || !has.length; CV.dataset.v = m;
       if (CV.hidden) { CV.innerHTML = ''; return; }
       const f0 = has[0][0], t0 = f0.thumb_w && f0.thumb_h ? f0.thumb_w / f0.thumb_h : .5625; CV.dataset.ar = t0.toFixed(4);
-      CV.innerHTML = has.map(([v, i]) => { const l = chip(v.label || ''); return `<button type="button" data-fi="${i}" aria-pressed="${i === 0}" aria-label="${esc(l)} 썸네일"><img src="${esc(url(v.thumb))}" alt="" decoding="async"><span>${esc(l)}</span></button>`; }).join('');
+      CV.innerHTML = has.map(([v, i]) => { const l = chip(v.label || ''); return `<button type="button" data-fi="${i}" aria-pressed="${i === 0}" aria-label="${esc(l)} 썸네일"><img src="${esc(url(v.thumb))}" alt="" decoding="async"><span>${esc(l)}</span>${vcH(v)}</button>`; }).join('');
+      if (!VW) vwReady.then(() => vcFill(CV));
       $$('button', CV).forEach(b => b.addEventListener('click', () => setFmt(kind, vs, embs, +b.dataset.fi)));
       requestAnimationFrame(cvPlace); setTimeout(cvPlace, 400);
     };
@@ -722,7 +728,7 @@
       const stepH = (st, i) => `<section class="sst" data-si="${i}"${m === 3 && i ? ' hidden' : ''}><h4>${m === 4 && st.d ? `<small class="num">${esc(st.d)}</small>` : ''}${esc(st.h)}${m !== 4 && st.d ? `<small class="num">${esc(st.d)}</small>` : ''}</h4><ul>${(st.li || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>`;
       const tabs = m === 3 ? `<div class="stabs" role="tablist" aria-label="제작 과정">${steps.map((st, i) => `<button type="button" role="tab" data-st="${i}" aria-selected="${!i}">${esc(st.h)}</button>`).join('')}</div>` : '';
       const E = s.eps || {}, eps = vs.map((v, i) => { const e = E[v.vid] || {}; const l = chip(v.label || ''); const vv = (v.ig && VW && VW.ig && VW.ig[v.ig]) || (v.yt && VW && VW.yt && VW.yt[v.yt]);
-        return `<button type="button" class="sep" data-fi="${i}" aria-pressed="${i === 0}">${v.thumb ? `<span class="th"><img src="${esc(url(v.thumb))}" alt="" loading="lazy" decoding="async"></span>` : ''}<span class="tx"><b>${esc(l)}</b>${e.who ? `<small>${esc(e.who)}</small>` : ''}${e.what ? `<span class="wh">${esc(e.what)}</span>` : ''}${e.q ? `<q>${esc(e.q)}</q>` : ''}<small class="num mt" data-vc="${esc(v.ig || v.yt || '')}">${[v.posted ? `${+v.posted.slice(5, 7)}월 ${+v.posted.slice(8, 10)}일 공개` : '', v.dur ? fmtT(v.dur) : '', vv ? `조회수 ${fmtViews(vv.v)}회` : ''].filter(Boolean).join(' · ')}</small></span></button>`; }).join('');
+        return `<button type="button" class="sep" data-fi="${i}" aria-pressed="${i === 0}">${v.thumb ? `<span class="th"><img src="${esc(url(v.thumb))}" alt="" loading="lazy" decoding="async">${vcH(v)}</span>` : ''}<span class="tx"><b>${esc(l)}</b>${e.who ? `<small>${esc(e.who)}</small>` : ''}${e.what ? `<span class="wh">${esc(e.what)}</span>` : ''}${e.q ? `<q>${esc(e.q)}</q>` : ''}<small class="num mt" data-vc="${esc(v.ig || v.yt || '')}">${[v.posted ? `${+v.posted.slice(5, 7)}월 ${+v.posted.slice(8, 10)}일 공개` : '', v.dur ? fmtT(v.dur) : '', !v.thumb && vv ? `조회수 ${fmtViews(vv.v)}회` : ''].filter(Boolean).join(' · ')}</small></span></button>`; }).join('');
       const tools = (s.tools || []).map(t => `<li><b>${esc(t.name)}</b><span>${esc(t.what)}</span></li>`).join('');
       return `<div class="story" data-v="${m}">${s.concept ? `<p class="scon">${esc(s.concept)}</p>` : ''}${stat ? `<div class="sstat">${stat}</div>` : ''}${roleRow('직접 한 일', R.mine)}${roleRow('함께한 일', R.with, 1)}`
         + (steps.length ? `<h3>제작 과정</h3>${tabs}<div class="ssteps">${steps.map(stepH).join('')}</div>` : '')
@@ -733,7 +739,7 @@
       const box = $('.story', el.desc); if (!box) return;
       $$('[data-st]', box).forEach(b => b.addEventListener('click', () => { $$('[data-st]', box).forEach(x => x.setAttribute('aria-selected', x === b)); $$('.sst', box).forEach(x => x.hidden = x.dataset.si !== b.dataset.st); }));
       $$('.sep', box).forEach(b => b.addEventListener('click', () => { setFmt(kind, vs, embs, +b.dataset.fi); el.lay.scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' }); }));
-      if (!VW) vwReady.then(() => { if (!cur || cur.id !== w.id || !VW) return; $$('[data-vc]', box).forEach(n => { const c = n.dataset.vc, x = c && ((VW.ig && VW.ig[c]) || (VW.yt && VW.yt[c])); if (x && !/조회수/.test(n.textContent)) n.textContent += `${n.textContent ? ' · ' : ''}조회수 ${fmtViews(x.v)}회`; }); });
+      if (!VW) vwReady.then(() => { if (!cur || cur.id !== w.id || !VW) return; vcFill(box); $$('small[data-vc]', box).forEach(n => { const x = vcOf(n.dataset.vc); if (x && !n.closest('.sep').querySelector('.th') && !/조회수/.test(n.textContent)) n.textContent += `${n.textContent ? ' · ' : ''}조회수 ${fmtViews(x.v)}회`; }); });
     };
     let cur = null, queue = [], idx = 0, idleT = null, cdT = null, lastFocus = null, autoplay = true, frame = null, vi = 0, pushed = false;
     let MUTED = (() => { try { return sessionStorage.getItem('pf.muted') === '1'; } catch (e) { return false; } })();
