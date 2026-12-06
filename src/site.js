@@ -40,8 +40,9 @@
 
   /* ---------- 디자인 모듈: 선택지는 body data-<키>="번호" · 슬라이더는 --<키> 변수 ---------- */
   const applyDesign = pick => {
-    const M = S.D.modules || {};
+    const M = S.D.modules || {}, e0 = document.body.dataset.eps;
     Object.entries(pick || {}).forEach(([k, v]) => { if (!M[k]) return; if (M[k].type === 'range') document.body.style.setProperty(`--${k}`, v + (M[k].unit || '')); else document.body.dataset[k] = v; });
+    if (!EDIT && document.body.dataset.eps !== e0) { try { renderRows(); renderWorks(); } catch (e) { } }   // eps: 카드 모양이 바뀌므로 줄·그리드를 다시 그림
     const P = { ...(S.D.pick || {}), ...(pick || {}) }, vm = document.querySelector('meta[name="viewport"]');   // 모바일: 데스크톱 화면을 비율 그대로 축소(편집 화면만 폰 폭)
     if (vm && !EDIT) vm.content = `width=${P.mvw || 1200}`;
     Auto.ui(); onSc();   // apswitch 스위치 보이기 · navhide 바뀌면 내비 바로 반영
@@ -233,13 +234,28 @@
     if (x.tall && x.tall.from === posterOf(w)) return { src: x.tall.src, srcset: x.tall.srcset, c: x.tall.c };
     return { src: posterOf(w) };
   };
+  const epsOf = w => {   // eps: 회차 — 한 작품 안에 이름(뒤 규격 표시를 뗀 것)이 서로 다른 영상 3편 이상. 「1차 · 9:16」·「1차 · 16:9」 같은 규격 변형은 회차가 아님 · 시리즈 블록도 같은 기준
+    const vs = vidsOf(w || {}), hd = vs.map(v => String(v.label || '').split(' — ')[0].replace(/\s*·\s*(\d+(\.\d+)?\s*[:×x]\s*\d+|배너|가로|세로|정방)\s*$/, '').trim());
+    if (vs.length < 3 || !hd.every(h => h && !/^(\d+(\.\d+)?\s*[:×x]\s*\d+|배너|가로|세로|정방|영상)/.test(h)) || new Set(hd).size !== vs.length) return null;
+    return vs.map((v, k) => ({ k, v, t: hd[k], s: String(v.label).split(' — ').slice(1).join(' — ').replace(/\s*·?\s*\d+초$/, ''), c: v.thumb || posterOf(w) }));
+  };
+  const coversOf = E => !!E && E.every(e => e.v.thumb);   // 회차마다 표지가 있어야 회차별 카드(eps 3)로 나눔 — 없으면 같은 그림이 반복되므로 겹친 카드
+  const I_STK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.5A2.5 2.5 0 0 1 9.5 3h9A2.5 2.5 0 0 1 21 5.5v9a2.5 2.5 0 0 1-2.5 2.5h-1V5.5z"/><rect x="3" y="7" width="13" height="13" rx="2.5"/></svg>';   // 겹친 장(채움)
+  const epCardHTML = (x, cls) => {   // eps 3: 회차마다 카드 한 장 — 그 회차 표지 · 회차 이름 · 작품 이름, 누르면 그 회차부터
+    const w = x.w, e = x.e, tw = e.v.thumb_w || e.v.w || 9, th = e.v.thumb_h || e.v.h || 16, fill = (th / tw > 1.2) !== (cls === 'tall');   // 칸과 표지 비율이 다르면 블러 채움
+    return `<a class="card ${cls} ep" href="?w=${esc(w.id)}&amp;v=${e.k}" data-id="${esc(w.id)}" data-vi="${e.k}"><div class="art${fill ? ' fill' : ''}">${fill ? `<img class="bg" src="${esc(url(e.c))}" alt="" loading="lazy">` : ''}<img src="${esc(url(e.c))}" alt="" loading="lazy"></div><div class="t">${esc(e.t)}</div><div class="s">${esc(String(w.title).split(' — ')[0])}</div></a>`;
+  };
   const cardHTML = (w, cls = 'wide') => {   // 16:9(세로 줄은 9:16) 칸 — 맞는 썸네일이 없으면 원본 + CSS 블러 채움
+    if (w.__ep) return epCardHTML(w, cls);
     const t = thumbOf(w, cls); const sizes = cls === 'wide' ? '(max-width:760px) 264px, 360px' : '(max-width:760px) 132px, 210px';
     const img = `<img src="${esc(url(t.src))}"${t.srcset ? ` srcset="${esc(t.srcset.split(', ').map(s => url(s.split(' ')[0]) + ' ' + s.split(' ')[1]).join(', '))}" sizes="${sizes}"` : ''} alt="" loading="lazy">`;
-    return `<a class="card ${cls}${(w.group === 'tools' || w.group === 'research') ? ' ui' : ''}" href="?w=${esc(w.id)}" data-id="${esc(w.id)}"><div class="art${t.fill ? ' fill' : ''}"${/^#[0-9a-f]{6}$/i.test(t.c || '') ? ` style="--c:${t.c}"` : ''}>${t.fill ? `<img class="bg" src="${esc(url(t.src))}" alt="" loading="lazy">` : ''}${img}</div><div class="t">${esc(w.title)}</div><div class="s">${esc(w.type || w.subtitle || '')}</div></a>`;
+    const E = dm('eps') > 1 ? epsOf(w) : null, stk = E && (dm('eps') === 2 || (dm('eps') === 3 && !coversOf(E)));   // eps 2(3에서 표지 없는 묶음도): 뒤에 다음 회차 표지 2장이 겹침 + 편수 · 4: 오른쪽 위 겹침 표시
+    const lay = stk ? `<span class="lay" aria-hidden="true">${E.slice(1, 3).map(e => `<i style="background-image:url('${esc(url(e.c))}')"></i>`).join('')}</span>` : '';
+    const mk = !E ? '' : stk ? `<span class="epn">${I_STK}${E.length}편</span>` : dm('eps') === 4 ? `<span class="epc">${I_STK}</span>` : '';
+    return `<a class="card ${cls}${(w.group === 'tools' || w.group === 'research') ? ' ui' : ''}${stk ? ' stk' : ''}" href="?w=${esc(w.id)}" data-id="${esc(w.id)}"${E ? ` aria-label="${esc(w.title)} · ${E.length}편"` : ''}>${lay}<div class="art${t.fill ? ' fill' : ''}"${/^#[0-9a-f]{6}$/i.test(t.c || '') ? ` style="--c:${t.c}"` : ''}>${t.fill ? `<img class="bg" src="${esc(url(t.src))}" alt="" loading="lazy">` : ''}${img}${mk}</div><div class="t">${esc(w.title)}</div><div class="s">${esc(w.type || w.subtitle || '')}${E && dm('eps') === 4 ? ` · ${E.length}편` : ''}</div></a>`;
   };
   const dm = k => EDIT ? 1 : +(document.body.dataset[k] || 1);   // 디자인 모듈 번호(편집 화면은 늘 1)
-  const playable = w => !!(w && (vidsOf(w).length || (w.media && w.media.youtube)));
+  const playable = w => !!(w && (w.__ep || vidsOf(w).length || (w.media && w.media.youtube)));
   const short = w => String(w.title).split(' — ')[0];
   const josa = s => { const c = String(s).trim().slice(-1), h = c.charCodeAt(0) - 0xAC00; return (h >= 0 && h < 11172) ? (h % 28 ? '과' : '와') : /[013678lmnLMN]/.test(c) ? '과' : '와'; };
   const becauseRow = () => {   // because: 방금 상영관에서 본 작품과 같은 분류·툴(세션 동안만)
@@ -251,9 +267,8 @@
     return items.length >= 3 ? { key: 'because', of: w.id, title: `「${short(w)}」${josa(short(w))} 비슷한 작업`, items, cls: items.every(x => orientOf(x) === 'tall') ? 'tall' : 'wide', more: '' } : null;
   };
   const seriesOf = () => {   // series: 근거 있는 묶음만 — ① 한 작품 안에 이름이 서로 다른 영상 3편 이상(회차) ② 제목 「 — 」 앞이 같은 작품 2편 이상
-    const isFmt = s => /^(\d+(\.\d+)?\s*[:×x]\s*\d+|배너|가로|세로|정방|영상)/.test(s), out = [];
-    MDATA.forEach(w => { const vs = vidsOf(w), hd = vs.map(v => String(v.label || '').split(' — ')[0].trim());
-      if (vs.length >= 3 && hd.every(h => h && !isFmt(h)) && new Set(hd).size === vs.length) out.push({ title: short(w), id: w.id, eps: vs.map((v, k) => ({ k, id: w.id, t: hd[k], s: String(v.label).split(' — ').slice(1).join(' — ').replace(/\s*·?\s*\d+초$/, ''), dur: v.dur, v, w })) }); });
+    const out = [];
+    MDATA.forEach(w => { const E = epsOf(w); if (E) out.push({ title: short(w), id: w.id, eps: E.map(e => ({ k: e.k, id: w.id, t: e.t, s: e.s, dur: e.v.dur, v: e.v, w })) }); });
     const g = {}; MDATA.forEach(w => { const p = String(w.title).split(' — '); if (p.length > 1 && feVideo(w)) (g[p[0]] = g[p[0]] || []).push(w); });
     Object.entries(g).filter(([, ws]) => ws.length >= 2).sort((a, b) => b[1].length - a[1].length).forEach(([t, ws]) => out.push({ title: t, eps: ws.map(w => { const v = feVideo(w); return { id: w.id, t: String(w.title).split(' — ').slice(1).join(' — '), s: w.type || '', dur: v.dur, v, w }; }) }));
     return out;
@@ -272,6 +287,7 @@
       rows.push({ key: `rows.${i}`, title: r.title || KINDS[r.kind] || '', items, cls: items.every(w => orientOf(w) === 'tall') ? 'tall' : 'wide', more: r.more || (r.kind ? `works.html#${r.kind}` : 'works.html') });
     });
     if (EDIT) return rows;
+    if (dm('eps') === 3) rows.forEach(r => { if (r.key !== 'rep') r.items = r.items.flatMap(w => { const E = epsOf(w); return coversOf(E) ? E.map(e => ({ __ep: 1, id: w.id, title: w.title, w, e })) : [w]; }); });   // eps 3: 회차 표지가 있는 작품은 줄에서 회차마다 한 장(대표 작업 줄은 작품 하나 그대로)
     const top = [], sr = dm('series') > 1 ? seriesOf()[0] : null, bc = dm('because') > 1 ? becauseRow() : null;
     if (dm('hubs') > 1) top.push({ key: 'hubs', type: 'hubs' });   // 피처드 아래: 분류 바로가기 → 방금 본 작품 → 시리즈 → 대표 작업
     if (bc && dm('because') === 3) top.push(bc);
@@ -339,8 +355,8 @@
     document.body.appendChild(P);
     const ART = $('.art', P), BD = $('.bd', P), FM = $('.fm', P), XI = $('.x', P); let cur = null, card = null, hideT = null, clrT = null, moT = null, V = null, pre = null, shut = -1e9, rc = null, vi = 0;
     const clear = () => { clearTimeout(clrT); killVideo(V); V = null; ART.innerHTML = ''; };
-    const unwarm = id => { if (pre && (!id || pre.id === id)) { killVideo(pre.v); pre = null; } };
-    const prewarm = w => { const v0 = vidsOf(w)[0]; if (RM || SAVE || !Auto.on() || !v0 || (pre && pre.id === w.id) || (cur && cur.id === w.id)) return; unwarm(); pre = { id: w.id, v: freshVideo(pickSmall(v0), startOf(w), { loopTo: startOf(w), muted: Snd.pop() }) }; };
+    const unwarm = id => { if (pre && (!id || pre.id.split('#')[0] === id)) { killVideo(pre.v); pre = null; } };
+    const prewarm = (w, k = 0) => { const v0 = vidsOf(w)[k], key = `${w.id}#${k}`, st = k ? 0 : startOf(w); if (RM || SAVE || !Auto.on() || !v0 || (pre && pre.id === key) || (cur && cur.id === w.id && vi === k)) return; unwarm(); pre = { id: key, v: freshVideo(pickSmall(v0), st, { loopTo: st, muted: Snd.pop() }) }; };   // k: 회차 카드(eps 3)는 그 회차 영상
     const warm = () => P.classList.contains('on') || performance.now() - shut < 300;
     const size = (r, aw, ah) => { const tall = ah / aw > 1.2, capH = innerHeight * (tall ? .5 : .46); let pw = Math.min(Math.max(r.width * 1.45, tall ? 0 : 320), innerWidth - 32); if (pw * ah / aw > capH) pw = capH * aw / ah; return Math.max(pw, tall ? 200 : 280); };
     let pg = null;   // 지금 놓인 자리(왼쪽·위·폭·영상 높이) — 규격 바꿀 때 기준
@@ -359,25 +375,31 @@
       FM.innerHTML = dm('popfmt') > 1 && vs.length > 1 ? vs.map(([v, k]) => { const r = v.w / v.h, W = r >= 1 ? 16 : Math.round(16 * r), H = r >= 1 ? Math.round(16 / r) : 16; return `<button data-k="${k}" aria-pressed="${!k}" aria-label="${esc(String(v.label || '').split(' — ')[0])} 규격" style="--fw:${W}px;--fh:${H}px"><i></i></button>`; }).join('') : '';
     };
     const mark = () => $$('button', FM).forEach(b => b.setAttribute('aria-pressed', +b.dataset.k === vi));
+    const epl = (w, E) => {   // eps 4: 확장 카드 회차 줄 — 올리면 그 회차 미리보기, 누르면 그 회차부터
+      if (!E || dm('eps') !== 4) return;
+      XI.insertAdjacentHTML('beforeend', `<div class="epl" role="group" aria-label="회차">${E.map(e => `<button data-k="${e.k}"${e.k === vi ? ' aria-current="true"' : ''} aria-label="${esc(e.t)}" title="${esc(e.t)}" style="aspect-ratio:${e.v.thumb_w || e.v.w || 9}/${e.v.thumb_h || e.v.h || 16}"><img src="${esc(url(e.c))}" alt="" loading="lazy"></button>`).join('')}</div>`);
+    };
+    const markE = () => $$('.epl button', XI).forEach(b => +b.dataset.k === vi ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
     const play = v => {   // 영상 붙이고 진행 막대
       V = v; ART.appendChild(v); const bar = document.createElement('i'); bar.className = 'pb'; ART.appendChild(bar);
       v.addEventListener('timeupdate', () => { if (v.duration) bar.style.transform = `scaleX(${v.currentTime / v.duration})`; });
       v.play().catch(() => { });
     };
     const show = (c, w) => {
-      clearTimeout(hideT); const again = P.classList.contains('on') || performance.now() - shut < 300; clear(); cur = w; card = c; vi = 0;
-      const r = rc = ($('.art', c) || c).getBoundingClientRect(); const v0 = vidsOf(w)[0];
+      clearTimeout(hideT); const again = P.classList.contains('on') || performance.now() - shut < 300; clear(); cur = w; card = c; vi = +(c.dataset.vi || 0);
+      const r = rc = ($('.art', c) || c).getBoundingClientRect(); const v0 = vidsOf(w)[vi] || vidsOf(w)[0], st = vi ? 0 : startOf(w);
+      const ep = c.dataset.vi != null ? (epsOf(w) || [])[vi] : null, E = !ep && dm('eps') > 1 ? epsOf(w) : null;   // ep: 회차 카드(eps 3) · E: 회차 작품(편수 표시·eps 4 회차 줄)
       const [aw, ah] = (v0 && v0.w && v0.h) ? [v0.w, v0.h] : c.classList.contains('tall') ? [9, 16] : [16, 9];
-      const x = S.X[w.id]; const p = (x && x.hv && v0 && x.hv.from === `${v0.sd || v0.hd}@${startOf(w)}`) ? x.hv.src : posterOf(w);   // 호버 시작 초의 프레임 → 영상이 시작돼도 장면이 안 바뀜
+      const x = S.X[w.id]; const p = ep ? ep.c : (x && x.hv && v0 && x.hv.from === `${v0.sd || v0.hd}@${startOf(w)}`) ? x.hv.src : posterOf(w);   // 호버 시작 초의 프레임 → 영상이 시작돼도 장면이 안 바뀜
       ART.innerHTML = `<div class="bgb" style="background-image:url('${esc(url(p))}')"></div><img alt="" src="${esc(url(p))}">`;
-      $('.t', P).textContent = w.title; $('.s', P).textContent = [w.type, w.dur].filter(Boolean).join(' · '); info(w); fmts(w);
+      $('.t', P).textContent = ep ? ep.t : w.title; $('.s', P).textContent = ep ? [String(w.title).split(' — ')[0], v0 && v0.dur ? `${Math.round(v0.dur)}초` : ''].filter(Boolean).join(' · ') : [w.type, E ? `${E.length}편` : w.dur].filter(Boolean).join(' · '); info(w); fmts(w); epl(w, E);
       if (again) P.classList.add('re'), P.classList.remove('on');   // 옆 카드로 바로 옮김: 새 카드 자리에서 다시 커짐(이전 카드 모양이 끌려오지 않게)
       const pw = size(r, aw, ah); P.style.setProperty('--s0', Math.min(1, r.width / pw).toFixed(3));   // 카드 크기 그대로에서 커지기 시작
       const { left, top } = place(r, pw, aw, ah); P.style.transformOrigin = `${r.left + r.width / 2 - left}px ${r.top + r.height / 2 - top}px`;
       if (again) { void P.offsetWidth; P.classList.remove('re'); }
       P.classList.add('on'); P.inert = false; P.removeAttribute('aria-hidden');
       if (RM || SAVE || !Auto.on()) return;   // apswitch: 미리보기 자동 재생을 끄면 그림만
-      if (v0) { let v = null; if (pre && pre.id === w.id) { v = pre.v; pre = null; } else { unwarm(); v = freshVideo(pickSmall(v0), startOf(w), { loopTo: startOf(w), muted: Snd.pop() }); } play(v); }
+      if (v0) { let v = null; if (pre && pre.id === `${w.id}#${vi}`) { v = pre.v; pre = null; } else { unwarm(); v = freshVideo(pickSmall(v0), st, { loopTo: st, muted: Snd.pop() }); } play(v); }
       else if (w.media && w.media.youtube) {
         const f = document.createElement('iframe'); f.className = 'yt'; f.tabIndex = -1; f.allow = 'autoplay';
         f.src = `https://www.youtube-nocookie.com/embed/${w.media.youtube}?autoplay=1&mute=1&controls=0&rel=0&playsinline=1&loop=1&playlist=${w.media.youtube}`;
@@ -388,7 +410,7 @@
       if (!P.classList.contains('on')) return; P.classList.remove('on'); P.inert = true; P.setAttribute('aria-hidden', 'true'); V && V.pause(); cur = null; if (why !== 'scroll') shut = performance.now();
       clearTimeout(clrT); clrT = setTimeout(() => { if (!P.classList.contains('on')) clear(); }, RM ? 0 : 260); }, now ? 0 : 140); };
     const swap = n => {   // popfmt 2: 그 규격 영상으로 바꾸고 틀도 그 비율로 부드럽게 변형
-      const vs = cur ? vidsOf(cur) : [], v = vs[n]; if (!v || n === vi || !rc) return; const prev = vs[vi], t = V ? V.currentTime : 0; vi = n; mark();
+      const vs = cur ? vidsOf(cur) : [], v = vs[n]; if (!v || n === vi || !rc) return; const prev = vs[vi], t = V ? V.currentTime : 0; vi = n; mark(); markE();
       // 오른쪽 끝·영상 아래 끝을 고정(아이콘이 포인터 밑에 그대로) — 위가 모자라면 아래로 자람(포인터는 영상 위에 남아 닫히지 않음) · 버튼이 잘리지 않는 최소 폭
       const aw = v.w || 16, ah = v.h || 9, R = pg.left + pg.pw, B = pg.top + pg.h, bh = BD.offsetHeight, pw = Math.max(220, Math.min(size(rc, aw, ah), R - 16)), h = pw * ah / aw;
       let top = Math.max(64, B - h); if (top + h + bh > innerHeight - 16) top = Math.max(64, innerHeight - 16 - bh - h);
@@ -401,8 +423,10 @@
     $('.btn.acc', P).addEventListener('click', () => open(true, vi)); $('.btn.ghost', P).addEventListener('click', () => open(false, vi)); ART.addEventListener('click', () => open(true, vi));
     FM.addEventListener('pointerover', e => { const b = e.target.closest('button'); if (b && dm('popfmt') === 2) swap(+b.dataset.k); });
     FM.addEventListener('click', e => { const b = e.target.closest('button'); if (b) open(true, +b.dataset.k); });
+    XI.addEventListener('pointerover', e => { const b = e.target.closest('.epl button'); if (b) swap(+b.dataset.k); });
+    XI.addEventListener('click', e => { const b = e.target.closest('.epl button'); if (b) open(true, +b.dataset.k); });
     addEventListener('scroll', () => { if (P.classList.contains('on')) hide(true, 'scroll'); }, { passive: true });
-    return { show, hide, prewarm, unwarm, warm, is: id => !!(cur && cur.id === id && P.classList.contains('on')), keep: () => clearTimeout(hideT) };
+    return { show, hide, prewarm, unwarm, warm, is: (id, c) => !!(cur && cur.id === id && (!c || card === c) && P.classList.contains('on')), keep: () => clearTimeout(hideT) };   // c: 같은 작품의 회차 카드끼리 구분(eps 3)
   })();
   const HI = { v: 0, x: 0, y: 0, t: -1e9, sc: -1e9, cc: -1e9 };   // 포인터 속도(px/ms, 평활) · 마지막 스크롤 시각(가로 줄 포함) · 마지막으로 화면 내용이 바뀐 시각(갤러리·다시 그리기·상영관 닫힘)
   if (HOVER && !EDIT) {
@@ -412,17 +436,17 @@
   const speed = () => performance.now() - HI.t > 80 ? 0 : HI.v;   // 멈추면 이벤트가 없으니 시간으로 0
   let hovT = null, preT = null, hovC = null;
   const arm = (card, w) => {   // 멈춘 뒤 0.5초(옆 카드 전환은 0.15초) · 기다리는 동안 영상 미리 받기 · 스크롤 직후엔 조금 더 기다림
-    if (Pop.is(w.id)) return Pop.keep();
+    if (Pop.is(w.id, card)) return Pop.keep();
     hovC = card; clearTimeout(hovT); clearTimeout(preT); const d = Pop.warm() ? 150 : 500;
-    preT = setTimeout(() => Pop.prewarm(w), d > 150 ? 150 : 0);
+    preT = setTimeout(() => Pop.prewarm(w, +(card.dataset.vi || 0)), d > 150 ? 150 : 0);
     hovT = setTimeout(function fire() { if (speed() > .3 || performance.now() - HI.sc < 250) { hovT = setTimeout(fire, 100); return; } Pop.show(card, w); }, d);
   };
   const bindCard = card => {
-    const w = BY[card.dataset.id]; if (!w) return;
-    card.addEventListener('click', e => { e.preventDefault(); clearTimeout(hovT); clearTimeout(preT); Pop.hide(true); Theater.open(w.id, { queue: queueOf(card) }); });
+    const w = BY[card.dataset.id]; if (!w) return; const vi = +(card.dataset.vi || 0);   // vi: 회차 카드(eps 3)는 그 회차부터
+    card.addEventListener('click', e => { e.preventDefault(); clearTimeout(hovT); clearTimeout(preT); Pop.hide(true); Theater.open(w.id, { queue: queueOf(card), ...(vi ? { vi } : {}) }); });
     if (!HOVER || EDIT) return;
     card.addEventListener('pointerenter', () => { hovC = null; if (HI.t > HI.cc && performance.now() - HI.t < 100) arm(card, w); });   // 포인터는 가만있고 내용이 밑으로 온 것(갤러리 열림·다시 그리기)은 움직일 때까지 안 셈
-    card.addEventListener('pointermove', () => { if (!Pop.is(w.id) && (hovC !== card || speed() > .3)) arm(card, w); }, { passive: true });   // 스치는 중이면 처음부터 다시 셈
+    card.addEventListener('pointermove', () => { if (!Pop.is(w.id, card) && (hovC !== card || speed() > .3)) arm(card, w); }, { passive: true });   // 스치는 중이면 처음부터 다시 셈
     card.addEventListener('pointerleave', () => { hovC = null; clearTimeout(hovT); clearTimeout(preT); Pop.unwarm(w.id); Pop.hide(); });
   };
   const rowsAC = new WeakMap();   // 다시 그릴 때 이전 창 크기 리스너 정리
@@ -1778,7 +1802,7 @@
   if (!EDIT && ((performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {}).type === 'back_forward') { try { rowsRestore(JSON.parse(sessionStorage.getItem(ROWK) || 'null'), false); } catch (e) { } }   // P19 뒤로 오면 줄 가로 위치 그대로(세로는 브라우저가 복원)
   document.body.dataset.title = document.title;
   const qs = new URLSearchParams(location.search); const q = qs.get('w');
-  if (q && BY[q]) Theater.open(q, { replace: true, queue: (isTool(BY[q]) ? DATA : MDATA).map(w => w.id), autoplay: true });
+  if (q && BY[q]) Theater.open(q, { replace: true, queue: (isTool(BY[q]) ? DATA : MDATA).map(w => w.id), autoplay: true, ...(+qs.get('v') > 0 ? { vi: +qs.get('v') } : {}) });   // ?v=회차 번호(회차 카드 주소)
   if (q && BY[q] && +qs.get('t') > 0) Theater.seekOnce(+qs.get('t'));   // 공유 링크 「지금 장면부터」(?t=초)
   if (qs.has('reel')) { const b = $('[data-reel]'); b && b.click(); }
   if (!EDIT) {

@@ -973,6 +973,35 @@ body[data-navhide="2"]:has(.nav.hide:not(:focus-within)) .cvw > .cv > .idc{top:v
 .theater .story .sep .th{position:relative}
 .theater .story .sep .vc{left:5px;bottom:5px;gap:2px;font-size:var(--t-micro)}
 
+/* ===== 86-eps.css ===== */
+/* eps — 회차 작품 카드: 한 작품 안에 이름이 다른 영상 3편 이상(회차)을 줄에서 놓치지 않게 (site.js epsOf·cardHTML·epCardHTML·Pop epl)
+   1 한 장(지금) · 2 겹친 카드(유튜브 재생목록) · 3 회차별 카드(인스타 릴스 그리드, 회차 표지가 없는 묶음은 겹친 카드) · 4 모서리 표시 + 확장 카드 회차 줄(인스타 캐러셀 · 넷플릭스) */
+
+/* 2 겹친 카드 — 다음 회차 표지 2장이 카드 위로 살짝 겹쳐 보임(뒤로 갈수록 좁고 어둡게) */
+.card.stk{position:relative}
+.card.stk .art{z-index:1}
+.card.stk .lay{position:absolute;left:0;right:0;top:0;z-index:0;pointer-events:none}
+.card.stk .lay i{position:absolute;left:0;right:0;top:0;aspect-ratio:16/9;border-radius:var(--r);background:var(--ink-3) center/cover no-repeat}
+.card.tall.stk .lay i{aspect-ratio:9/16}
+.card.stk .lay i:nth-child(1){transform:translateY(-6px) scaleX(.92);filter:brightness(.78)}
+.card.stk .lay i:nth-child(2){transform:translateY(-12px) scaleX(.84);filter:brightness(.6)}
+.row .sc:has(.card.stk){padding-top:calc(var(--s05) + 12px)}   /* 겹친 장이 줄 위로 잘리지 않게 */
+:is(.grid,.rgg):has(.card.stk){padding-top:12px}
+
+/* 편수(2)·겹침 표시(4) — 상영관 ▶ 조회수처럼 상자 없이 그림자만 */
+.card :is(.epn,.epc){position:absolute;z-index:2;display:flex;align-items:center;gap:3px;font-size:var(--t-micro);font-weight:600;line-height:1;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6);pointer-events:none}
+.card .epn{right:var(--s1);bottom:var(--s1)}
+.card .epc{right:var(--s1);top:var(--s1)}
+.card :is(.epn,.epc) svg{width:1.3em;height:1.3em;fill:currentColor;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.55))}
+.card .epc svg{width:18px;height:18px}
+
+/* 4 확장 카드 회차 줄 — 올리면 그 회차 미리보기, 누르면 그 회차부터 */
+.pop .epl{display:flex;gap:6px;margin-top:var(--s1);overflow-x:auto;scrollbar-width:none}
+.pop .epl::-webkit-scrollbar{display:none}
+.pop .epl button{flex:none;width:36px;border-radius:calc(var(--r) * .4);overflow:hidden;opacity:.5;transition:opacity var(--d-micro) var(--ease)}
+.pop .epl button:is([aria-current="true"],:hover,:focus-visible){opacity:1}
+.pop .epl img{display:block;width:100%;height:100%;object-fit:cover}
+
 /* ===== 86-story.css ===== */
 /* 작업 노트(story) — 정보 아래: 콘셉트 · 숫자 · 직접 한 일 · 제작 과정 · 회차 · 만든 도구 (상자·선 없이 여백·글자 크기로 구분)
    1 없음 · 2 한 흐름(단계 제목 왼쪽, 할 일 오른쪽) · 3 단계 탭(한 번에 한 단계) · 4 날짜 줄(단계를 날짜 순서로) */

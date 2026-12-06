@@ -7761,7 +7761,7 @@
   ],
   "type": "온드 인터뷰 시리즈 (티징 + 본편)",
   "contrib": "영상 메인 제작 · 서포트 1명 · 기획·운영은 캠페인 팀",
-  "dur": "39초 · 41초 · 53초 · 62초",
+  "dur": "39초 · 41초 · 53초 · 62초 · 55초",
   "highlight": "EP1 당근 앱 피처드 숏폼 노출",
   "media": {
    "poster": "assets/poster/biz-interview.jpg",
@@ -7827,6 +7827,22 @@
      "ig": "DgZi9eWBjtq",
      "src": "https://www.instagram.com/reel/DgZi9eWBjtq/",
      "thumb": "https://pf-media.hansy-dawn.workers.dev/biz-interview/biz-ep3.d8739ef6.jpg",
+     "thumb_w": 1080,
+     "thumb_h": 1920
+    },
+    {
+     "label": "EP4 일석삼조 — 25년차 샤브샤브집 사장님 · 55초",
+     "hd": "https://pf-media.hansy-dawn.workers.dev/biz-interview/biz-ep4.68c85129.mp4",
+     "sd": "https://pf-media.hansy-dawn.workers.dev/biz-interview/biz-ep4.68c85129.sd.mp4",
+     "w": 1080,
+     "h": 1920,
+     "dur": 54.98,
+     "vid": "biz-ep4",
+     "order": 4,
+     "posted": "2026-12-04",
+     "ig": "DggmZSpBkHa",
+     "src": "https://www.instagram.com/reel/DggmZSpBkHa/",
+     "thumb": "https://pf-media.hansy-dawn.workers.dev/biz-interview/biz-ep4.68c85129.jpg",
      "thumb_w": 1080,
      "thumb_h": 1920
     }
@@ -7985,6 +8001,11 @@
      "who": "6년 차 필라테스 원장님",
      "what": "‘하루 대박에 자만하지 마라’로 열고, 손님 한 분 한 분을 진심으로 대하면 찐팬이 된다는 운영 팁과 ‘네 건강도 중요하다’는 당부로 닫는다",
      "q": "그게 사실 가장 오래 버틸 수 있는 원동력이거든."
+    },
+    "biz-ep4": {
+     "who": "25년 차 샤브샤브집 사장님",
+     "what": "골목 안 매장이라 사람도 못 쓰고 재료값이 올라도 값을 쉽게 못 올리던 시절을 꺼내고, 2016년쯤 ‘가성비 짱’이라는 손님 말에 힘을 얻은 기억으로 ‘그때 네가 고생해 줘서 지금의 내가 있다’고 과거의 나에게 고마움을 전한다",
+     "q": "견디고 견디다 보면 그런 좋은 날도 있더라."
     }
    },
    "tools": [

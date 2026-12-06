@@ -1865,6 +1865,11 @@
     -17.0,
     -0.9,
     22897938
+   ],
+   "https://pf-media.hansy-dawn.workers.dev/biz-interview/biz-ep4.68c85129.mp4": [
+    -14.5,
+    0.0,
+    22999323
    ]
   },
   "hv": {
@@ -1903,6 +1908,13 @@
     "fw": 40,
     "fh": 72,
     "from": "https://pf-media.hansy-dawn.workers.dev/biz-interview/biz-ep3.d8739ef6.mp4"
+   },
+   {
+    "src": "assets/film/biz-interview_4.jpg",
+    "n": 30,
+    "fw": 40,
+    "fh": 72,
+    "from": "https://pf-media.hansy-dawn.workers.dev/biz-interview/biz-ep4.68c85129.mp4"
    }
   ]
  }
