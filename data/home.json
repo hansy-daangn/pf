@@ -43,7 +43,7 @@
    "id": "r-personal"
   }
  ],
- "_help": "billboard=피처드 순서, rep=대표 작업 순서(repTitle=줄 이름, repHidden=숨김), rows=홈 재생목록(title·ids 또는 kind, hidden=숨김). 도구(group tools)는 홈·작업 탭에 안 나옴. 편집은 /edit/에서. decks=홈 캠페인 묶음(v2, 순서대로 · size l=맨 위 크게 · cards: w 작품 id, v 영상 번호, t 이름, at 표지로 쓸 초, sx 표지를 오른쪽으로 미는 %). 3편 이상일 때만 묶음(찐당근만 예외). 묶음에 안 든 billboard 작품은 「대표 작업」에 크게 나옴.",
+ "_help": "billboard=피처드 순서, rep=대표 작업 순서(repTitle=줄 이름, repHidden=숨김), rows=홈 재생목록(title·ids 또는 kind, hidden=숨김). 도구(group tools)는 홈·작업 탭에 안 나옴. 편집은 /edit/에서. decks=홈 캠페인 묶음(v2, 순서대로 · size l=맨 위 크게 · cards: w 작품 id, v 영상 번호, t 이름, at 표지로 쓸 초, sx 표지를 오른쪽으로 미는 %). 3편 이상일 때만 묶음(찐당근만 예외). 묶음에 안 든 billboard 작품은 「대표 작업」에 크게 나옴. ch=작업·도구 탭 「넘겨 보기」의 순서([묶음 이름, 작품 id들]). 빠진 새 작품은 맨 뒤 「더 보기」에 자동으로 붙음.",
  "decks": [
   {
    "id": "jjin",
@@ -64,6 +64,10 @@
      "at": 15.8,
      "sx": 24
     }
+   ],
+   "win": [
+    "약 1/3",
+    "같은 캠페인 다른 소재 평균과 비교한 후기 작성 1건당 비용. Google 5·6월 합산"
    ]
   },
   {
@@ -222,5 +226,91 @@
     }
    ]
   }
- ]
+ ],
+ "ch": {
+  "works": [
+   [
+    "대표 작업",
+    [
+     "td_review2605",
+     "biz-interview",
+     "bakery-vlog",
+     "td_declutter",
+     "mg_bizreview",
+     "local-runners-teaser",
+     "top3_subliminal",
+     "mg_keyword_spring"
+    ]
+   ],
+   [
+    "3D",
+    [
+     "td_raffle_v",
+     "td_pickup",
+     "td_nintendo",
+     "td_mapwalk"
+    ]
+   ],
+   [
+    "모션",
+    [
+     "cr_10y",
+     "cr_instantbuy",
+     "mg_keyword_chuseok",
+     "td_godaangn",
+     "mg_rent1",
+     "ai_closet1",
+     "sf_10000walk",
+     "ai_article",
+     "mg_ahnabada",
+     "mg_simbatdan",
+     "mg_jobs_spring"
+    ]
+   ],
+   [
+    "온드 · AI",
+    [
+     "nayeon-campaign",
+     "sf_bogum",
+     "local-runners-boosting",
+     "mg_ars",
+     "sf_bizjul"
+    ]
+   ],
+   [
+    "이미지",
+    [
+     "mg_laptop",
+     "cr_keyword_images",
+     "mg_group_community"
+    ]
+   ],
+   [
+    "개인 작업",
+    [
+     "top3_eyetrace",
+     "top3_metaphor",
+     "mg_charge",
+     "fusion_paper",
+     "fusion_datagarden"
+    ]
+   ]
+  ],
+  "tools": [
+   "previz-studio",
+   "creativereporter",
+   "karrotfield",
+   "hf-unlimited-runner",
+   "creativenamer",
+   "runner-prompt-studio",
+   "eff_ae_c4d",
+   "itempalette",
+   "promptlibrary"
+  ]
+ },
+ "make": {
+  "w": "bakery-vlog",
+  "title": "빵집을 3D로 먼저 짓고, 그 구도대로 AI 영상을 뽑았습니다",
+  "one": "사장님 셀프캠 광고. 좌우로 움직이면 13장면의 3D 구도와 완성 컷이 비교됩니다"
+ }
 }

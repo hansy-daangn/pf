@@ -1,0 +1,43 @@
+/* 무대(stage 2)와 함께 바뀌는 홈 첫 줄 · 작은 묶음 · 상영관 바탕 · 이력서 성과. stage 1이면 모두 예전 모습 */
+body[data-stage="2"] .intro{display:block;padding-top:calc(var(--nav-h) + var(--s5))}
+body[data-stage="2"] .intro h1{font-size:var(--t-hero);letter-spacing:-.045em;line-height:1.12}
+body[data-stage="2"] .intro p{font-size:var(--t-body);margin-top:var(--s1)}
+body[data-stage="2"] .dkg .fan .in{--rest:min(calc(var(--open) * .7),calc(var(--cw) * .62))}
+body[data-stage="2"] .theater .bgart{display:none}
+body:not([data-stage="2"]) .cv :is(.pf3,.cvt){display:none}
+.cv .pf3{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2);margin-top:var(--s5)}
+.cv .pf3 a{display:block}
+.cv .pf3 .vz{position:relative;display:block;aspect-ratio:16/10;border-radius:var(--r);overflow:hidden;background:var(--frame)}
+.cv .pf3 .vz :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cv .pf3 .vz video{opacity:0;transition:opacity var(--d-half) linear}.cv .pf3 .vz video.on{opacity:1}
+.cv .pf3 b{display:block;font-size:var(--t-disp);font-weight:700;letter-spacing:-.04em;line-height:1.1;margin-top:var(--s2)}
+.cv .pf3 .t{display:block;font-weight:600;margin-top:var(--s05);line-height:1.45}
+.cv .pf3 .s{display:block;font-size:var(--t-sm);color:var(--ink-2);margin-top:2px;line-height:1.5}
+.cv .cvt{float:right;width:calc(var(--u)*13);margin-left:var(--s2)}
+.cv .cvt img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--s05);transition:opacity var(--d-micro)}
+.cv .cvt:hover img{opacity:.8}
+.cv .pz{margin-left:var(--s05)}
+
+/* 상영관 제목: 이름 크게, 설명은 아랫줄 */
+.theater .meta h1 small{display:block;margin-top:4px;font-size:var(--t-h);font-weight:500;letter-spacing:-.01em;line-height:1.35;color:inherit;opacity:.72}
+
+/* 홈: 성과 한 줄(묶음 목록 아래) */
+.dk .wn{margin-top:var(--s3);display:flex;align-items:baseline;gap:var(--s2)}
+.dk .wn b{font-size:var(--t-title);font-weight:750;letter-spacing:-.03em;line-height:1.1;white-space:nowrap;color:var(--acc)}
+.dk .wn span{font-size:var(--t-sm);line-height:1.5;color:var(--ink-2);text-wrap:pretty;word-break:keep-all}
+/* 홈: 3D 구도 ↔ 완성 컷(site.js sweep) */
+.mkw{padding-top:var(--s13)}
+.mkw .mh{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s5);margin-bottom:var(--s3)}
+.mkw h2{font-size:var(--t-disp);font-weight:700;letter-spacing:-.03em;line-height:1.2;text-wrap:balance}
+.mkw .one{margin-top:var(--s1);color:var(--ink-2);line-height:1.5}
+.mkw .mt{display:flex;align-items:center;gap:var(--s2);white-space:nowrap;font-size:var(--t-sm);color:var(--ink-2);font-variant-numeric:tabular-nums}
+.swb{display:block;position:relative;aspect-ratio:2/1;overflow:hidden;border-radius:var(--r);background:var(--ink-4);touch-action:pan-y;user-select:none}
+.swb .swp{position:absolute;inset:0;overflow:hidden}
+.swb .pn,.swb :is(.g,.f){position:absolute;top:0;bottom:0;left:0;overflow:hidden}
+.swb :is(img,video){position:absolute;top:0;left:50%;height:100%;width:var(--iw);margin-left:calc(var(--iw)/-2);max-width:none;object-fit:cover}
+.swb video{opacity:0;transition:opacity .2s linear}.swb video.on{opacity:1}
+.swb .cl{position:absolute;top:0;bottom:0;left:50%;width:3px;margin-left:-1.5px;background:var(--acc);pointer-events:none;z-index:2}
+.swb .cl svg{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;padding:10px;background:var(--acc);border-radius:50%;max-width:none}
+.swb :is(.tagl,.tagr){position:absolute;top:14px;font-size:var(--t-sm);font-weight:650;line-height:20px;padding:6px 11px;background:var(--bg);color:var(--ink);border-radius:6px;white-space:nowrap;transition:opacity .2s}
+.swb .tagl{right:14px}.swb .tagr{left:14px}.swb .lt .tagl,.swb .rt .tagr{opacity:0}
+.swb:focus-visible{outline:2px solid var(--acc);outline-offset:3px}

@@ -49,10 +49,10 @@
 
   /* ---------- 디자인 모듈: 선택지는 body data-<키>="번호" · 슬라이더는 --<키> 변수 ---------- */
   const applyDesign = pick => {
-    const M = S.D.modules || {}, e0 = document.body.dataset.eps, k0 = document.body.dataset.deck;
+    const M = S.D.modules || {}, e0 = document.body.dataset.eps, k0 = document.body.dataset.deck, g0 = document.body.dataset.stage;
     Object.entries(pick || {}).forEach(([k, v]) => { if (!M[k]) return; if (M[k].type === 'range') document.body.style.setProperty(`--${k}`, v + (M[k].unit || '')); else document.body.dataset[k] = v; });
     if (!EDIT && document.body.dataset.eps !== e0) { try { renderRows(); renderWorks(); } catch (e) { } }   // eps: 카드 모양이 바뀌므로 줄·그리드를 다시 그림
-    if (!EDIT && document.body.dataset.deck !== k0) { try { renderAll(); } catch (e) { } }
+    if (!EDIT && (document.body.dataset.deck !== k0 || document.body.dataset.stage !== g0)) { try { renderAll(); } catch (e) { } }
     const P = { ...(S.D.pick || {}), ...(pick || {}) }, vm = document.querySelector('meta[name="viewport"]');   // 모바일: 데스크톱 화면을 비율 그대로 축소(편집 화면만 폰 폭)
     if (vm && !EDIT) vm.content = `width=${P.mvw || 1200}`;
     Auto.ui(); onSc();   // apswitch 스위치 보이기 · navhide 바뀌면 내비 바로 반영
@@ -236,7 +236,7 @@
   /* ---------- 그리기: 파생 이미지는 지금 데이터와 같을 때만, 아니면 원본 + CSS 블러 채움 ---------- */
   const sigWide = w => { const m = w.media || {}; return `${m.poster_w || ''}|${posterOf(w)}|${m.poster_w_t ?? ''}`; };
   const feVideo = w => { const vs = vidsOf(w).filter(v => v.w && v.h); return vs.length ? vs.reduce((a, b) => (b.w / b.h > a.w / a.h ? b : a)) : null; };
-  const segOf = w => { const v = feVideo(w), m = w.media || {}, dur = (v && v.dur) || 8; let [a, b] = m.billboard || [m.start || 0, (m.start || 0) + 8]; a = Math.max(0, Math.min(+a, dur - 1)); b = Math.min(+b, dur); if (b - a < 3 - 1e-6) b = Math.min(dur, a + 6); return [+a.toFixed(2), +b.toFixed(2)]; };
+  const segOf = w => { const v = feVideo(w), m = w.media || {}, dur = (v && v.dur) || 8, s2 = dm('stage') === 2, s0 = s2 ? (((S.X[w.id] || {}).st || {})[0] || {}).at || 0 : m.start || 0; let [a, b] = m.billboard || [s0, s0 + (s2 ? 6 : 8)]; a = Math.max(0, Math.min(+a, dur - 1)); b = Math.min(+b, dur); if (b - a < 3 - 1e-6) b = Math.min(dur, a + 6); return [+a.toFixed(2), +b.toFixed(2)]; };
   const orientOf = w => { const x = S.X[w.id]; if (x && x.pw && x.ph && x.tall && x.tall.from === posterOf(w)) return x.ph / x.pw > 1.2 ? 'tall' : 'wide'; const v = vidsOf(w)[0]; return v && v.h / v.w > 1.2 ? 'tall' : 'wide'; };
   const arOf = w => { const x = S.X[w.id], v = vidsOf(w)[0]; const r = x && x.pw && x.ph ? x.pw / x.ph : v && v.w && v.h ? v.w / v.h : 16 / 9; return +Math.max(.5, Math.min(2.2, r)).toFixed(4); };   // 표지 원비율(폭/높이)
   const thumbOf = (w, cls) => {
@@ -359,6 +359,40 @@
   };
   const renderRows = () => { const R = $('.rows'); if (!R) return; R.innerHTML = rowList().map(rowHTML).join(''); mountRows(R); };   // 편집기: 줄만 다시 그리기(피처드는 그대로 재생)
 
+  /* ---------- 빵집 비교: 3D 구도실에서 잡은 13장면 ↔ 완성 컷 (홈 · 작업 탭 채널 공용) ----------
+     처음엔 온전한 세 장면을 3D → 완성으로 한 번 쓸고, 그다음 13장면으로 펼쳐짐. 선에 가까운 장면이 넓어지고 멈추면 완성 영상이 그 장면부터 재생
+     o.ok() 지금 움직여도 되는지 · o.say(i, 장면) 글 바꾸기 · o.mini() 작은 칸인지 */
+  const SCN = [['S2s', 'S2_s1', '휘낭시에 틀 짜기'], ['K1', 'K1', '분할·계량', 5.42, 6.6], ['K2', 'K2', '둥글리기', 6.72, 7.62], ['K5', 'K5', '글레이즈'], ['K8', 'K8', '소금 뿌리기', 16.92, 17.95], ['K9', 'K9', '12구 틀 디저트 채우기', 19.58, 20.85], ['N5s', 'N5_s2', '밀대로 반죽 밀기'], ['M1', 'M1', '진열대 쟁반 옮기기'], ['M2', 'M2', 'POS 결제', 11.42, 13.55], ['M3', 'M3', '쟁반 진열'], ['S6', 'S6', '유리장에 빵 넣기'], ['N1', 'N1', '벽 진열대 소금빵'], ['N4', 'N4', '바게트 쟁반 정리']];
+  const sweep = (host, src, o = {}) => {
+    const cl = (v, a, b) => v < a ? a : v > b ? b : v, ez = t => t < .5 ? 4 * t * t * t : 1 - (2 - 2 * t) ** 3 / 2, calm = matchMedia('(prefers-reduced-motion:reduce)');
+    const B = 'demos/seedance-board-v4/', n = SCN.length, box = document.createElement('div'); box.className = 'swp'; box.innerHTML = SCN.map(s => `<div class="pn"><div class="g"><img alt="" src="${url(`${B}pv/${s[0]}.jpg`)}" draggable="false"${o.lazy ? ' loading="lazy"' : ''}></div><div class="f"><img alt="" src="${url(`${B}th/${s[1]}.jpg`)}" draggable="false"${o.lazy ? ' loading="lazy"' : ''}></div></div>`).join('') + `<div class="cl"><span class="tagl">완성 컷</span><span class="tagr">3D 구도</span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></div>`; host.append(box);
+    const P = $$('.pn', box).map(e => ({ e, g: $('.g', e), r: $('.f', e), gi: $('.g img', e), ri: $('.f img', e) })), l = $('.cl', box), vid = document.createElement('video'); vid.muted = true; vid.playsInline = true; vid.preload = 'none'; vid.setAttribute('aria-hidden', 'true');
+    const A0 = 1, A1 = 4, P0 = 2.5 / n;   // 처음에 보이는 세 장면(분할·계량, 둥글리기, 글레이즈)
+    let w = 0, h = 0, iw = 0, p = .5, tgt = null, on = false, auto = true, raf = 0, t0 = 0, vi = -1, dw = 0, ci = -1, q = 1, xs = 0, xw = 0, T = -1;   // q 0 세 장면 ↔ 1 열세 장면, xs·xw 처음 쓸고 지나가는 선
+    const k = x => .62 * Math.tanh(x / .62), dens = u => .27 * u + 1.75 * k(u);
+    const hush = () => { if (vi < 0) return; vid.pause(); vid.classList.remove('on'); vi = -1; };
+    const show = () => { const i = ci, s = SCN[i]; if (!s[3] || vi === i || !on || auto) return; hush(); vi = i; P[i].r.append(vid); vid.style.left = P[i].ri.style.left; const go = () => { if (vi === i) { vid.classList.add('on'); vid.play().catch(() => { }); } }, sk = () => { vid.addEventListener('seeked', go, { once: true }); vid.currentTime = s[3]; }; if (!vid.src) vid.src = url(src); vid.readyState ? sk() : (vid.addEventListener('loadedmetadata', sk, { once: true }), vid.load()); };
+    vid.addEventListener('timeupdate', () => { if (vi >= 0 && vid.currentTime > SCN[vi][4]) vid.currentTime = SCN[vi][3]; });
+    const lay = () => { if (!w) return; const c = p * n, X = p * w, L = dens(c) || 1, Rr = dens(n - c) || 1, at0 = i => i <= c ? X - X * dens(c - i) / L : X + (w - X) * dens(i - c) / Rr;
+      const at = i => { const v = at0(i); if (q === 1) return v; const f = i <= A0 ? 0 : i >= A1 ? w : w * (i - A0) / (A1 - A0); return f + (v - f) * q; }, x = X + (xs * w - X) * xw, sm = !!o.mini?.() || h < 200; let a = 0;
+      for (let i = 0; i < n; i++) { const e = i === n - 1 ? w : at(i + 1), g = P[i], pw = e - a, cut = cl(x - a, 0, pw), gap = sm ? .5 : Math.min(2, pw), ww = Math.max(0, pw - gap); g.e.style.width = ww + 'px'; g.e.style.setProperty('--iw', Math.max(iw, ww + 2) + 'px'); g.e.style.transform = `translateX(${a}px)`; g.r.style.width = Math.min(cut, ww) + 'px'; g.g.style.left = Math.min(cut, ww) + 'px'; g.g.style.width = Math.max(0, ww - cut) + 'px'; g.ri.style.left = ww / 2 + 'px'; g.gi.style.left = ww / 2 - Math.min(cut, ww) + 'px'; if (vi === i) vid.style.left = ww / 2 + 'px'; a = e; }
+      l.style.left = x + 'px'; box.classList.toggle('sm', sm); box.classList.toggle('lt', x < 96); box.classList.toggle('rt', x > w - 96); const i = cl(Math.floor(c), 0, n - 1); if (i !== ci) { ci = i; hush(); o.say?.(i, SCN[i]); } clearTimeout(dw); if (!auto && !calm.matches) dw = setTimeout(show, 260); };
+    const tick = t => { const dt = Math.min(.05, (t - t0) / 1000); t0 = t; raf = 0; if (!on) return; let go = false;
+      if (auto) { T += dt; xs = ez(cl((T - .35) / 1.25, 0, 1)); q = ez(cl((T - 1.95) / 1.1, 0, 1)); xw = 1 - q; p = P0 + (.5 - P0) * ez(cl((T - 2.1) / 2.2, 0, 1)); if (T > 4.4) auto = false; go = true; }
+      else { if (q < 1 || xw > 0) { const e = Math.exp(-dt * 9); q = 1 - (1 - q) * e; xw *= e; if (1 - q < .002) { q = 1; xw = 0; } go = true; } if (tgt != null) { const d = tgt - p; if (Math.abs(d) < .0004) { p = tgt; tgt = null; } else p += d * (1 - Math.exp(-dt * 20)); go = true; } }
+      if (go) { lay(); raf = requestAnimationFrame(tick); } };
+    const wake = () => { if (!raf) { t0 = performance.now(); raf = requestAnimationFrame(tick); } };
+    const aim = x => { const r = host.getBoundingClientRect(), u = cl((x.clientX - r.left) / r.width, .004, .996); auto = false; tgt = u; if (calm.matches) { p = u; tgt = null; q = 1; xw = 0; lay(); } else wake(); }, ok = () => on && (!o.ok || o.ok()); let d = 0;
+    host.addEventListener('pointermove', x => { if (ok() && (x.pointerType === 'mouse' ? x.movementX || x.movementY : d) && (!auto || T > .5)) aim(x); }); host.addEventListener('pointerdown', x => { if (!ok() || x.pointerType === 'mouse') return; d = 1; host.setPointerCapture(x.pointerId); aim(x); }); ['pointerup', 'pointercancel'].forEach(e => host.addEventListener(e, () => { d = 0; }));
+    new ResizeObserver(() => { w = host.clientWidth; h = host.clientHeight; iw = h * 9 / 16; lay(); }).observe(host);
+    return { say() { if (ci >= 0) o.say?.(ci, SCN[ci]); }, scene: () => SCN[Math.max(0, ci)], lay,
+      step(d) { auto = false; q = 1; xw = 0; tgt = null; p = cl((ci + d + .5) / n, .5 / n, 1 - .5 / n); lay(); },
+      run(v) { if (v === on) return; on = v; if (on) { if (T < 0 && !calm.matches) { T = 0; q = 0; xw = 1; xs = 0; p = P0; lay(); wake(); } else { auto = false; q = 1; xw = 0; lay(); } } else { hush(); auto = false; q = 1; xw = 0; clearTimeout(dw); lay(); } } }; };
+  /* 홈: 3D로 먼저 짓고 AI로 찍은 빵집 — home.json make(작품 id)가 있을 때만 */
+  const MAKE = S.H.make, makeHTML = () => { const w = MAKE && BY[MAKE.w]; if (!w) return ''; return `<section class="mkw" aria-labelledby="mk-h"><div class="wrap"><div class="mh"><div><h2 id="mk-h">${esc(MAKE.title)}</h2><p class="one">${esc(MAKE.one)}</p></div><p class="mt"><span class="sc" aria-live="off"></span><a class="btn ghost" href="${url('works.html')}#${esc(w.id)}:3:3d">3D 구도실 열기</a></p></div><a class="swb" href="${url('works.html')}#${esc(w.id)}" aria-label="${esc(w.title.split(' — ')[0])} 완성 영상 보기" draggable="false"></a></div></section>`; };
+  const makeMount = root => { const b = $('.swb', root); if (!b) return; const w = BY[MAKE.w], v = vidsOf(w)[0], sc = $('.sc', root), sw = sweep(b, v.sd || v.hd, { lazy: true, say: (i, s) => { sc.textContent = `${i + 1}/${SCN.length} ${s[2]}`; } });
+    new IntersectionObserver(es => es.forEach(e => sw.run(e.intersectionRatio > .55 && !EDIT)), { threshold: [0, .55, 1] }).observe(b); };
+
   /* ---------- 캠페인 묶음(deck 2) — data/home.json decks. 겹친 카드(.fan)에 올리거나 목록에서 고르면 옆으로 펼쳐지고, 고른 편이 무음으로 재생. 누르면 그 편부터 상영관 ---------- */
   const picksOf = () => (S.H.billboard || []).map(id => BY[id]).filter(w => w && posterOf(w) && !isTool(w) && (w.grade ?? 3) <= 2 && !Deck.used().has(w.id)).slice(0, 4);   // 대표 작업 = 피처드 목록에서 묶음에 없는 작품
   const Deck = (() => {
@@ -372,10 +406,10 @@
       const ch = l ? (mx > 1.2 ? 'clamp(230px,25vw,360px)' : 'clamp(300px,32.5vw,468px)') : mx > .9 ? 'clamp(220px,22.9vw,330px)' : 'clamp(260px,27.8vw,400px)';
       return `<div class="fan${c ? ' c' : ''}" data-deck="${esc(d.id)}" style="--n:${n};--ch:${ch};--cw:calc(var(--ch) * ${mx})"><div class="in">${d.cards.map((x, i) => `<a class="fc" href="?w=${esc(x.w.id)}${x.vi ? `&amp;v=${x.vi}` : ''}" draggable="false" data-i="${i}"${l ? ' tabindex="-1" aria-hidden="true"' : ` aria-label="${esc(x.t)} 재생"`} style="--i:${i};--k:${i - m};--a:${(i - m) ** 2};--ar:${x.ar}${x.sx ? ';--c:#fff' : ''}"><span class="fa"><img src="${esc(url(x.img))}" alt=""${x.sx ? ` style="--sx:${x.sx}%"` : ''}${l ? ' fetchpriority="high"' : ' loading="lazy"'}>${vbH(x.v)}</span></a>`).join('')}</div></div>`; };
     const large = (d, i) => `<section class="dk" aria-labelledby="dk-${esc(d.id)}"><div class="wrap bx"><div><h2 id="dk-${esc(d.id)}">${esc(d.title)}</h2><p class="one">${esc(d.one)}</p>
-<ol class="ls">${d.cards.map((x, k) => `<li><a href="?w=${esc(x.w.id)}${x.vi ? `&amp;v=${x.vi}` : ''}" data-i="${k}"><b>${esc(x.t)}${x.s ? `<small>${esc(x.s)}</small>` : ''}</b><span class="vw" data-ig="${esc(x.v.ig || '')}">${fmtT(x.v.dur)}</span></a></li>`).join('')}${[...new Set(d.cards.map(x => x.w))].flatMap(w => (w.media || {}).more || []).map(v => `<li><a class="ext" href="${esc(v.src)}" target="_blank" rel="noopener"><b>${esc(v.label)}<small>인스타그램에서 보기 ↗</small></b><span class="vw" data-ig="${esc(v.ig || '')}"></span></a></li>`).join('')}</ol><p class="src" hidden data-w="${esc([...new Set(d.cards.map(x => x.w.id))].join(' '))}"></p></div>${fan(d, true)}</div></section>`;
+<ol class="ls">${d.cards.map((x, k) => `<li><a href="?w=${esc(x.w.id)}${x.vi ? `&amp;v=${x.vi}` : ''}" data-i="${k}"><b>${esc(x.t)}${x.s ? `<small>${esc(x.s)}</small>` : ''}</b><span class="vw" data-ig="${esc(x.v.ig || '')}">${fmtT(x.v.dur)}</span></a></li>`).join('')}${[...new Set(d.cards.map(x => x.w))].flatMap(w => (w.media || {}).more || []).map(v => `<li><a class="ext" href="${esc(v.src)}" target="_blank" rel="noopener"><b>${esc(v.label)}<small>인스타그램에서 보기 ↗</small></b><span class="vw" data-ig="${esc(v.ig || '')}"></span></a></li>`).join('')}</ol>${d.win ? `<p class="wn"><b>${esc(d.win[0])}</b><span>${esc(d.win[1])}</span></p>` : ''}<p class="src" hidden data-w="${esc([...new Set(d.cards.map(x => x.w.id))].join(' '))}"></p></div>${fan(d, true)}</div></section>`;
     const small = d => `<article>${fan(d, false)}<h3>${esc(d.title)}<small>${d.cards.length}편</small></h3><p class="one" data-one="${esc(d.one)}">${esc(d.one)}</p></article>`;
     const pick = w => { const v = vidsOf(w)[0], x = (S.X[w.id] || {}).tall, src = x && x.from === posterOf(w) && x.srcset ? x.srcset.split(', ').map(s => url(s.split(' ')[0]) + ' ' + s.split(' ')[1]).join(', ') : '';
-      return `<a class="pc" href="?w=${esc(w.id)}" data-id="${esc(w.id)}" style="--ar:${arOf(w)}"><span class="fa"><img src="${esc(url(posterOf(w)))}"${src ? ` srcset="${esc(src)}" sizes="${Math.round(442 * arOf(w))}px"` : ''} alt="" loading="lazy"></span><b>${esc(w.title)}</b><small>${esc((w.copy || {}).one || w.type || '')}</small></a>`; };
+      return `<a class="pc" href="?w=${esc(w.id)}" data-id="${esc(w.id)}" style="--ar:${arOf(w)}"><span class="fa"><img src="${esc(url(posterOf(w)))}"${src ? ` srcset="${esc(src)}" sizes="${Math.round(442 * arOf(w))}px"` : ''} alt="" loading="lazy"></span><b>${esc(short(w))}</b><small>${esc((w.copy || {}).one || w.type || '')}</small></a>`; };
     let ac = null, io = null, live = null;   // live: 지금 재생 중인 {host, v}
     const stop = () => { if (!live) return; const v = live.v; live = null; v.classList.remove('on'); setTimeout(() => killVideo(v), 220); };
     const play = (host, x, at, end = 0) => {   // end: 그 초에서 처음으로(가만히 있을 때 대표 구간만 반복) — 올리면 풀려서 끝까지
@@ -386,12 +420,13 @@
       if (!root) return; ac && ac.abort(); io && io.disconnect(); stop(); if (!v2()) { root.innerHTML = ''; return; }
       ac = new AbortController(); const sig = { signal: ac.signal }, L = list(), P = picksOf(), order = [...new Set([...L.filter(d => d.size === 'l'), { cards: P.map(w => ({ w })) }, ...L.filter(d => d.size !== 'l')].flatMap(d => d.cards.map(c => c.w.id)))];
       const big = L.filter(d => d.size === 'l'), sm = L.filter(d => d.size !== 'l');
-      root.innerHTML = big.map(large).join('') + (P.length ? `<section class="pk" aria-labelledby="pk-h"><div class="wrap"><h2 id="pk-h">${esc(S.H.repTitle || '대표 작업')}</h2><div class="jr">${P.map(pick).join('')}</div></div></section>` : '') + (sm.length ? `<section class="dkg" aria-labelledby="dkg-h"><div class="wrap"><h2 id="dkg-h">캠페인</h2><div class="g">${sm.map(small).join('')}</div></div></section>` : '');
-      const inView = new Map(), ctl = [];
+      root.innerHTML = big.map(large).join('') + makeHTML() + (P.length ? `<section class="pk" aria-labelledby="pk-h"><div class="wrap"><h2 id="pk-h">${esc(S.H.repTitle || '대표 작업')}</h2><div class="jr">${P.map(pick).join('')}</div></div></section>` : '') + (sm.length ? `<section class="dkg" aria-labelledby="dkg-h"><div class="wrap"><h2 id="dkg-h">캠페인</h2><div class="g">${sm.map(small).join('')}</div></div></section>` : '');
+      makeMount(root); const inView = new Map(), ctl = [];
       $$('.fan', root).forEach(f => {
         const d = L.find(x => x.id === f.dataset.deck), box = f.closest('section.dk,article'), ls = $$('.ls a:not(.ext)', box), fc = $$('.fc', f), one = $('.one[data-one]', box), l = d.size === 'l'; let at = -1, want = -1, t = 0, front = 0;   // front: 맨 앞 카드 — 놓아도 마지막에 고른 카드가 앞에 남음(접히면서 겹 순서가 바뀌면 깜빡여 보임)
         const seg = c => c.vi === 0 && (c.w.media || {}).billboard ? segOf(c.w) : [0, 0], start = c => seg(c)[0];
-        const mark = i => { if (at === i) return; at = i; fc.forEach((c, k) => { c.classList.toggle('at', k === i); if (i < 0) return; c.classList.toggle('lf', i > k); c.style.setProperty('--z', 20 - Math.abs(k - i)); }); if (i >= 0) front = i;   // 고른 카드가 맨 앞, 멀어질수록 한 겹씩 뒤로
+        const mark = i => { if (at === i) return; at = i; fc.forEach((c, k) => { c.classList.toggle('at', k === i); if (i < 0) return; c.classList.toggle('lf', i > k); c.style.setProperty('--z', 20 - Math.abs(k - i)); }); if (i >= 0 && front !== i && !RM) { const A = fc[i], r = A.getBoundingClientRect(), q = fc[front].getBoundingClientRect(), left = q.x < r.x, ov = left ? q.right - r.x : r.right - q.x; if (ov > 0) A.animate([{ clipPath: left ? `inset(-60px -60px -60px ${ov}px)` : `inset(-60px ${ov}px -60px -60px)` }, { clipPath: 'inset(-60px)' }], { duration: 320, easing: 'cubic-bezier(.4,0,.2,1)' }); }   // 앞으로 나오는 카드는 가려져 있던 쪽부터 닦이듯 드러남
+          if (i >= 0) front = i;   // 고른 카드가 맨 앞, 멀어질수록 한 겹씩 뒤로
           ls.forEach((b, k) => b.classList.toggle('at', k === i)); if (one) one.textContent = i < 0 ? one.dataset.one : d.cards[i].t; };
         const on = i => { want = i; f.classList.add('on'); mark(i); play(fc[i], d.cards[i].v, start(d.cards[i])); };
         const rest = () => { clearTimeout(t); want = -1; f.classList.remove('on'); mark(-1); if (live && f.contains(live.host) && !(l && live.host === fc[front])) stop(); if (!live) idle(); };   // 큰 묶음은 보던 영상을 끊지 않고 이어서
@@ -753,7 +788,7 @@
 
   /* ---------- 쇼릴 — 대표(grade 1) 영상 작품. 구성(reelcut): 1 전체 · 2 하이라이트(피처드 구간) · 3 시작 때 고르기 ---------- */
   const modN = k => EDIT ? 1 : (+document.body.dataset[k] || 1);   // 디자인 모듈 번호(편집 화면은 늘 1)
-  const reelIds = () => MDATA.filter(w => w.grade === 1 && vidsOf(w).length).map(w => w.id);
+  const reelIds = () => { const o = ((S.H.ch || {}).works || []).flatMap(c => c[1]), at = id => { const i = o.indexOf(id); return i < 0 ? 1e3 : i; }; return MDATA.filter(w => w.grade === 1 && vidsOf(w).length).map(w => w.id).sort((a, b) => at(a) - at(b)); };   // 순서는 작업 탭과 같게(찐당근부터)
   let RP = null;
   const reelPopClose = () => { if (!RP) return false; const p = RP; RP = null; p.classList.remove('on'); setTimeout(() => p.remove(), RM ? 0 : 200); return true; };
   const playReel = anchor => {
@@ -828,7 +863,7 @@
     const storyH = (w, vs) => {
       const s = w.story, m = modN('story'); if (!s || m === 1) return '';
       const more = (w.media || {}).more || [], num = x => x === '@videos' ? `${vs.length + more.length}편` : x;
-      const stat = (s.stats || []).map(x => `<div><b class="num">${esc(num(x[0]))}</b><span>${esc(x[1])}</span></div>`).join('');
+      const stat = (s.stats || []).filter(x => dm('stage') !== 2 || w.group === 'tools' || !(/영상 길이|최종 길이/.test(x[1]) || /규격$/.test(x[0]))).map(x => `<div><b class="num">${esc(num(x[0]))}</b><span>${esc(x[1])}</span></div>`).join('');
       const R = s.roles || {}, roleRow = (h, a, o) => a && a.length ? `<div class="srow"><h5>${h}</h5><p>${a.map(x => `<span class="sc${o ? ' o' : ''}">${esc(x)}</span>`).join('')}</p></div>` : '';
       const steps = s.steps || [];
       const stepH = (st, i) => `<section class="sst" data-si="${i}"${m === 3 && i ? ' hidden' : ''}><h4>${m === 4 && st.d ? `<small class="num">${esc(st.d)}</small>` : ''}${esc(st.h)}${m !== 4 && st.d ? `<small class="num">${esc(st.d)}</small>` : ''}</h4><ul>${(st.li || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>`;
@@ -862,7 +897,7 @@
     };
     const render = w => {
       const kind = kindOf(w), vs = vidsOf(w), poster = posterOf(w); vi = 0;
-      el.h1.innerHTML = nb(w.title); el.s.textContent = [w.type, w.dur, w.period || w.year].filter(Boolean).join(' · ');
+      { const [a, ...b] = String(w.title).split(' — '); el.h1.innerHTML = nb(a) + (b.length ? `<small>${nb(b.join(' '))}</small>` : ''); } el.s.textContent = [w.type, w.dur, w.period || w.year].filter(Boolean).join(' · ');
       el.crumb.innerHTML = `<b>${esc((w.kinds || []).map(k => KINDS[k]).filter(Boolean).join(' · ') || '작업')}</b>`;
       el.pos.textContent = queue.length > 1 ? `${String(idx + 1).padStart(2, '0')} / ${String(queue.length).padStart(2, '0')}` : '';
       el.bg.style.backgroundImage = poster ? `url('${url(poster)}')` : 'none';
@@ -1529,6 +1564,15 @@
 
   /* ---------- 이력서: 목차(cvtoc 2 — 지금 읽는 절 진하게) · 프로필 쇼릴(cvreel 2 사진 아래 미니 · 3 사진 자리, 올렸을 때만) ---------- */
   const CV = $('.cv');
+  if (CV) {   // 이력서: 성과·수상 옆 작품은 그 자리에서 재생되고 누르면 상영관
+    const L = $$('.pf3 a,.cvt', CV), q = [...new Set(L.map(a => a.dataset.w))].filter(i => BY[i]);
+    L.forEach(a => a.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey || !BY[a.dataset.w]) return; e.preventDefault(); Theater.open(a.dataset.w, { queue: q, autoplay: true, ...(+a.dataset.k ? { vi: +a.dataset.k } : {}) }); }));
+    const run = () => {
+      const on = dm('stage') === 2 && !RM && !SAVE && Auto.on() && !document.hidden && !$('.theater.on');
+      $$('.vz', CV).forEach(z => { const w = BY[z.dataset.v], v0 = $('video', z); if (!on || !w) { if (v0) v0.pause(); return; } if (v0) { v0.play().catch(() => { }); return; } const k = +z.dataset.k || 0, at = S.X[w.id].st[k].at, v = freshVideo(pickSmall(vidsOf(w)[k]), at, { loopTo: at }); z.append(v); v.play().catch(() => { }); });
+    };
+    setTimeout(run, 300); setInterval(run, 1200);
+  }
   if (CV) {
     const hs = $$('h3[id]', CV), links = $$('.toc a', CV);
     const tocUpd = () => {
@@ -1791,6 +1835,7 @@
 
   /* ---------- 도구 런처(P41~P44): 목록에 0.2초 올리면(키보드는 포커스) 그 체험판을 미리 받음 · 새 체험판은 뒤에서 받아 다 되면 위로 페이드인(흰 화면 없음),
      1초 넘으면 가운데 작은 스피너만 · ↑↓ 이동(P49 Rove) · tfacade 2 = 화면 이미지 + 「체험하기」 · tbig 2 = 체험판만 전체 화면, 3 = 집중 모드 · tmade 2·3 = 이 도구로 만든 작업 ---------- */
+  const chOn = () => document.body.classList.contains('chv') && !document.body.classList.contains('cht');   // 넘겨 보는 채널(channel.js)이 화면을 쓰는 동안 뒤의 체험판은 안 받음
   const Tools = (() => {
     const TL = $('.tl'); if (!TL) return null;
     const stage = $('.tstage', TL), chips = $('.tbar .chips', TL), openA = $('.tbar .open', TL), bigB = $('.tbar .big', TL);
@@ -1827,7 +1872,7 @@
       el.innerHTML = `<div class="bg" style="background-image:url('${esc(s)}')"></div>${btn ? `<button class="btn tgo" type="button">${ico('play', 'sm')} 체험하기</button>` : ''}`;
       const im = new Image(); im.alt = ''; el.insertBefore(im, $('.tgo', el)); put(el, im); im.src = s; if (btn) bindGo(el);
     };
-    const show = w => { const s = srcOf(w); if (!s) facade(w, false); else if (dm('tfacade') === 2) facade(w, true); else frame(s, w.title); };
+    const show = w => { if (chOn()) return; const s = srcOf(w); if (!s) facade(w, false); else if (dm('tfacade') === 2) facade(w, true); else frame(s, w.title); };
     const madeOf = id => MDATA.filter(w => (w.made_with || []).includes(id));
     const made = w => {   // tmade 2: 설명 아래 홈 줄 그대로 · 3: 설명 오른쪽 썸네일 3개 + 「모두」(works.html#made=도구)
       $$('.tmade', TL).forEach(x => x.remove()); const m = dm('tmade'), items = w ? madeOf(w.id) : []; if (m < 2 || !items.length) return;
@@ -1879,7 +1924,7 @@
 
   /* ---------- 시작: 그리기 → 딥링크 → 최신 데이터 확인(바뀌었으면 다시 그리기) ---------- */
   const renderAll = () => { renderHome(); renderWorks(); };
-  window.PF = { S, setData, renderAll, renderHome, renderRows, renderWorks, applyDesign, Feat, cardHTML, segOf, feVideo, sigWide, posterOf, vidsOf, url, esc, ico, KINDS, get BY() { return BY; }, get DATA() { return DATA; }, get MDATA() { return MDATA; }, isTool, Theater: window.Theater, modal: Modal, rove: Rove, auto: Auto.on, snd: Snd, loud: Loud };
+  window.PF = { S, setData, renderAll, renderHome, renderRows, renderWorks, applyDesign, Feat, cardHTML, segOf, feVideo, sigWide, posterOf, vidsOf, url, esc, ico, KINDS, get BY() { return BY; }, get DATA() { return DATA; }, get MDATA() { return MDATA; }, isTool, Theater: window.Theater, tools: Tools, find: Find.run, sweep, vwReady, views: w => { const x = viewsOf(w); return x && x.n >= VB_MIN ? `인스타그램 조회수 ${fmtViews(x.n)}회${x.c > 1 ? `(${x.c}편 합계)` : ''}` : ''; }, modal: Modal, rove: Rove, auto: Auto.on, snd: Snd, loud: Loud };
   renderAll(); Auto.ui();
   if (!EDIT && ((performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {}).type === 'back_forward') { try { rowsRestore(JSON.parse(sessionStorage.getItem(ROWK) || 'null'), false); } catch (e) { } }   // P19 뒤로 오면 줄 가로 위치 그대로(세로는 브라우저가 복원)
   document.body.dataset.title = document.title;

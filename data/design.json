@@ -16,13 +16,13 @@
   "share": 1,
   "queue": 1,
   "reelui": 1,
-  "reelcut": 1,
-  "facet": 1,
+  "reelcut": 2,
+  "facet": 3,
   "gsearch": 1,
   "wfx": 1,
   "tfacade": 1,
   "tbig": 1,
-  "tmade": 1,
+  "tmade": 3,
   "fsnd": 1,
   "fstart": 1,
   "dedup": 1,
@@ -45,7 +45,8 @@
   "covers": 2,
   "story": 2,
   "eps": 3,
-  "deck": 2
+  "deck": 2,
+  "stage": 2
  },
  "modules": {
   "featw": {
@@ -447,6 +448,14 @@
    "options": {
     "1": "피처드 한 편 + 줄 — v1",
     "2": "캠페인 묶음 — 겹친 카드가 올리면 옆으로 펼쳐짐, 대표 작업은 원비율로 크게"
+   }
+  },
+  "stage": {
+   "name": "작업·도구 무대",
+   "file": "src/css/88-stage.css",
+   "options": {
+    "1": "목록 먼저 — v2(왼쪽 분류 + 격자, 도구는 목록 + 체험판)",
+    "2": "큰 무대 먼저 — 작품이 규격 그대로 이어서 재생되고, 아래 띠에 올리면 바로 바뀜. 도구는 실제 조작 시연이 재생되고 누르면 그 자리에서 체험판"
    }
   }
  }
