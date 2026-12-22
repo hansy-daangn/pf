@@ -7796,7 +7796,13 @@
      "src": "https://www.instagram.com/reel/DgHhC0sTq38/",
      "thumb": "https://pf-media.hansy-dawn.workers.dev/biz-interview/biz-ep1.47ce1648.jpg",
      "thumb_w": 1080,
-     "thumb_h": 1920
+     "thumb_h": 1920,
+     "st": {
+      "l": 5374,
+      "c": 28,
+      "s": 103,
+      "d": "2026-12-23"
+     }
     },
     {
      "label": "EP2 닦통령 — 2년차 청소업체 사장님 · 53초",
@@ -7812,7 +7818,13 @@
      "src": "https://www.instagram.com/reel/DgPYdDhTL4k/",
      "thumb": "https://pf-media.hansy-dawn.workers.dev/biz-interview/biz-ep2.7f17e8ff.jpg",
      "thumb_w": 1080,
-     "thumb_h": 1920
+     "thumb_h": 1920,
+     "st": {
+      "l": 4955,
+      "c": 13,
+      "s": 61,
+      "d": "2026-12-23"
+     }
     },
     {
      "label": "EP3 필라테스 바이브 — 6년차 필라테스 사장님 · 62초",
@@ -7828,7 +7840,13 @@
      "src": "https://www.instagram.com/reel/DgZi9eWBjtq/",
      "thumb": "https://pf-media.hansy-dawn.workers.dev/biz-interview/biz-ep3.d8739ef6.jpg",
      "thumb_w": 1080,
-     "thumb_h": 1920
+     "thumb_h": 1920,
+     "st": {
+      "l": 4576,
+      "c": 15,
+      "s": 87,
+      "d": "2026-12-23"
+     }
     },
     {
      "label": "EP4 일석삼조 — 25년차 샤브샤브집 사장님 · 55초",
@@ -7844,10 +7862,30 @@
      "src": "https://www.instagram.com/reel/DggmZSpBkHa/",
      "thumb": "https://pf-media.hansy-dawn.workers.dev/biz-interview/biz-ep4.68c85129.jpg",
      "thumb_w": 1080,
-     "thumb_h": 1920
+     "thumb_h": 1920,
+     "st": {
+      "l": 5450,
+      "c": 25,
+      "s": 33,
+      "d": "2026-12-23"
+     }
     }
    ],
-   "start": 0
+   "start": 0,
+   "more": [
+    {
+     "label": "EP5 뷰티더영",
+     "posted": "2026-12-08",
+     "ig": "Dgrw7oczuWv",
+     "src": "https://www.instagram.com/reel/Dgrw7oczuWv/",
+     "st": {
+      "l": 4076,
+      "c": 14,
+      "s": 55,
+      "d": "2026-12-23"
+     }
+    }
+   ]
   },
   "links": {
    "live": null,
