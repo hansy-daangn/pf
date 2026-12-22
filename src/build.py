@@ -257,10 +257,17 @@ def head(title, desc, canon, og=None, vp='width=device-width,initial-scale=1,vie
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "Person", "name": "김한결", "alternateName": "Hansy", "jobTitle": R.get("title", ""), "email": "mailto:" + EMAIL, "url": SITE, "sameAs": ["https://github.com/hansy-daangn"]}, ensure_ascii=False)}</script>
 <link rel="stylesheet" href="css/site.css"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%230e0e10%22/%3E%3Crect x=%228%22 y=%2213%22 width=%2216%22 height=%226%22 fill=%22%23cc1433%22/%3E%3C/svg%3E"></head>'''
+CHJS = '<script src="js/ch.js" defer></script>'
+VSEG = '<div class="vseg" role="group" aria-label="보기 방식"><button type="button" data-v="ch" aria-pressed="true">넘겨 보기</button><button type="button" data-v="list" aria-pressed="false">목록</button></div>'
+def channel(mode):
+    """넘겨 보는 채널(stage 2, src/channel.js) 자리 — 조건이 붙은 주소(#kind·#tool= …)가 아니면 첫 그림부터 채널만 보이게 함"""
+    ids = '|'.join(re.escape(w['id']) for w in W if (w['group'] == 'tools') == (mode == 'tool'))
+    on = f'''<script>(b=>{{if(b.dataset.stage==='2'&&(!location.hash||/^#({ids})(:\\d+)?$/.test(location.hash)))b.classList.add('chv',...(innerHeight>innerWidth*.95?['cht']:[]))}})(document.body)</script>'''
+    return f'{on}<section id="ch" data-mode="{mode}" aria-label="{"도구" if mode == "tool" else "작업"} 넘겨 보기"></section><noscript><style>#ch{{display:none}}</style></noscript>'
 def nav(cur):
     tabs = [('index.html', '홈'), ('works.html', '작업'), ('tools.html', '도구 · 자동화'), ('resume.html', '이력서')]
     t = ''.join(f'<a href="{h}"{" aria-current=\"page\"" if h == cur else ""}>{n}{"<i class=\"ul\" aria-hidden=\"true\"></i>" if h == cur else ""}</a>' for h, n in tabs)   # .ul = 현재 탭 밑줄(탭을 옮기면 새 탭으로 미끄러짐, P37)
-    return f'<a class="skip" href="#main">본문 바로가기</a><header class="nav"><div class="wrap in"><a class="lg" href="index.html">Hansy<small>Kim Hangyeol</small></a><nav class="tabs" aria-label="주요 메뉴">{t}</nav><div class="cta">{APS("n")}{SBTN}<a class="btn acc" href="index.html?reel" data-reel>{ico("play","sm")}<span>쇼릴</span></a></div></div></header>'
+    return f'<a class="skip" href="#main">본문 바로가기</a><header class="nav"><div class="wrap in"><a class="lg" href="index.html">Hansy<small>Kim Hangyeol</small><span class="jb">김한결, 마케팅 디자이너</span></a><nav class="tabs" aria-label="주요 메뉴">{t}</nav><div class="cta"><a class="ml" href="mailto:{e(EMAIL)}">{e(EMAIL)}</a>{APS("n")}{SBTN}{VSEG if cur in ("works.html", "tools.html") else ""}<a class="btn acc" href="index.html?reel" data-reel>{ico("play","sm")}<span>쇼릴</span></a></div></div></header>'
 def APS(where):
     """미리보기 자동 재생 스위치(P39 apswitch) — 2 = 푸터(f), 3 = 내비(n). 보이는 건 site.js가 고른 번호에 맞춰 hidden을 풂"""
     knob = f'<i class="kn" aria-hidden="true">{ico("play", "on")}{ico("pause", "off")}</i>'
@@ -291,8 +298,8 @@ def home(edit=False):
     return h + body
 
 def works():
-    body = f'''<body data-base="./">{nav('works.html')}<main><div class="wrap sec"><h1 class="pg-h">작업</h1>
-<div class="lib"><aside class="rail" aria-label="분류"></aside><div data-queue><div class="tb"><input class="q" type="search" placeholder="제목·툴·매체 검색" aria-label="작업 검색"><span class="cnt"></span></div><div class="grid"></div></div></div>{noscript(W)}</div></main>{foot()}{tail()}'''
+    body = f'''<body data-base="./">{nav('works.html')}<main>{channel('work')}<div class="wrap sec"><h1 class="pg-h">작업</h1>
+<div class="lib"><aside class="rail" aria-label="분류"></aside><div data-queue><div class="tb"><input class="q" type="search" placeholder="제목·툴·매체 검색" aria-label="작업 검색"><span class="cnt"></span></div><div class="grid"></div></div></div>{noscript(W)}</div></main>{foot()}{tail(CHJS)}'''
     return head('작업 — Hansy', '김한결의 전체 작업: 3D · AI · 모션 영상, 온드 콘텐츠, 도구, 개인 작업.', 'works.html', vp=VP()) + body
 
 SBTN = ('<button class="sbtn" type="button" data-gs hidden aria-label="검색" title="검색 (/)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'
@@ -317,11 +324,11 @@ def tools():
     rail = ''.join(f'<button class="ti" data-id="{e(w["id"])}" aria-pressed="{"true" if w is first else "false"}"><img src="{e(small(poster(w)))}" alt="" loading="lazy" width="128" height="80"><span><b>{e(w["title"].split(" — ")[0])}</b><small>{e(w.get("type",""))}</small></span></button>' for w in ts)
     embs = (first.get('links') or {}).get('embeds') or []
     chips = ''.join(f'<button class="chip" data-src="{e(x["src"])}" aria-pressed="{"true" if i == 0 else "false"}">{e(x["label"])}</button>' for i, x in enumerate(embs))
-    body = f'''<body data-base="./">{nav('tools.html')}<main><div class="wrap sec"><h1 class="pg-h">도구 · 자동화</h1>
+    body = f'''<body data-base="./">{nav('tools.html')}<main>{channel('tool')}<div class="wrap sec"><h1 class="pg-h">도구 · 자동화</h1>
 <div class="tl" data-queue><aside class="trail" aria-label="도구 목록">{rail}</aside>
 <div class="tmain"><div class="tbar"><span class="chips">{chips}</span><span class="r"><button class="btn ghost sm big" type="button">크게 보기</button><a class="btn ghost sm open" href="{e((first.get('links') or {}).get('embed') or '#')}" target="_blank" rel="noopener">새 창 ↗</a></span></div>
 <div class="tstage" data-id="{e(first['id'])}">{'' if D['pick'].get('stage') == 2 else tstage(first)}</div>
-{''.join(tdesc(w) for w in ts)}</div></div></div></main>{foot()}{tail()}'''
+{''.join(tdesc(w) for w in ts)}</div></div></div></main>{foot()}{tail(CHJS)}'''
     return head('도구 · 자동화 — Hansy', '김한결이 직접 만든 업무 도구: CreativeReporter, Renamer, KarrotField, 3D 구도실, HF Unlimited Runner 등 — 바로 써볼 수 있는 체험판.', 'tools.html', vp=VP()) + body
 
 def ym(s):
@@ -366,6 +373,7 @@ def resume():
 
 (OUT/'css').mkdir(exist_ok=True); (OUT/'js').mkdir(exist_ok=True)
 (OUT/'css/site.css').write_text('\n'.join(f'/* ===== {f.name} ===== */\n' + f.read_text(encoding='utf-8') for f in sorted((SRC/'css').glob('*.css'))), encoding='utf-8'); shutil.copy(SRC/'site.js', OUT/'js/site.js')
+(OUT/'js/ch.js').write_text((SRC/'channel.js').read_text(encoding='utf-8').replace('"__CSS__"', json.dumps((SRC/'channel.css').read_text(encoding='utf-8'), ensure_ascii=False)), encoding='utf-8')   # 채널 스타일은 섀도 DOM 안에 넣음
 json.dump(X, open(DATA/'derived.json', 'w'), ensure_ascii=False, indent=1)
 for f in ('edit.js',):
     if (SRC/f).exists(): shutil.copy(SRC/f, OUT/'js'/f)

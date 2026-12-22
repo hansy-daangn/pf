@@ -1,0 +1,21 @@
+/* 넘겨 보는 채널(stage 2, src/channel.js) 자리 · 보기 전환 단추. body.chv = 넘겨 보기, .cht = 세로로 긴 화면(채널 아래에 목록이 이어짐) */
+#ch,.vseg{display:none}
+body.chv #ch{display:block;position:fixed;left:0;right:0;top:var(--nav-h);height:calc(100dvh - var(--nav-h));z-index:1}
+body.chv:not(.cht){overflow:clip}
+body.chv main{animation:none}
+body.chv:not(.cht) :is(main>.wrap,footer){display:none}
+body.chv.cht #ch{position:relative;top:auto;margin-top:var(--nav-h);height:calc(100vw * 1.2)}
+body.chv.cht #ch[data-mode=tool]{height:calc(100vw * .92)}
+body.chv.cht main>.wrap.sec{padding-top:var(--s5)}
+body[data-stage="2"] .vseg{display:flex;background:var(--ink-4);border-radius:var(--s05);padding:3px}
+body[data-stage="2"] .vseg+.btn{display:none}
+.vseg button{height:calc(var(--u)*4.25);padding:0 var(--s1);font-size:var(--t-sm);font-weight:600;color:var(--ink-2);border-radius:calc(var(--s05) - 3px);white-space:nowrap;transition:color var(--d-micro) var(--ease),background var(--d-micro) var(--ease)}
+.vseg button:hover{color:var(--ink)}
+.vseg button[aria-pressed="true"]{background:var(--bg);color:var(--ink)}
+.nav .ml{display:none}
+body[data-stage="2"] .nav .ml{display:inline;font-size:var(--t-sm);color:var(--ink-2);white-space:nowrap}
+body[data-stage="2"] .nav .ml:hover{color:var(--ink)}
+.nav .lg .jb{display:none}
+body[data-stage="2"] .nav .lg small{display:none}
+body[data-stage="2"] .nav .lg .jb{display:inline;font-weight:400;font-size:var(--t-sm);letter-spacing:0;color:var(--ink-2);margin-left:var(--s1);text-transform:none}
+body[data-stage="2"] .nav .cta{display:flex;align-items:center;gap:var(--s2)}
