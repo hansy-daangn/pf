@@ -242,7 +242,8 @@
      ]
     }
    ]
-  }
+  },
+  "highlight": "시즌 한정이 아니라 상시 집행 소재로 채택"
  },
  {
   "id": "td_review2605",
@@ -269,7 +270,7 @@
    "1:1"
   ],
   "media": {
-   "poster": "assets/poster/td_review2605.jpg",
+   "poster": "assets/poster/td_review2605_h.jpg",
    "videos": [
     {
      "label": "16:9 — 가로 · 영상",
@@ -310,7 +311,7 @@
    "embed": null
   },
   "copy": {
-   "one": "단골·리뷰 기능을 아이소메트릭 3D 마을로",
+   "one": "국밥집 단골이 쓴 후기 한 줄이 지원금으로 돌아오는 3D 장면",
    "problem": "유저 대상 단골·후기 리워드 캠페인은 설명이 길어 짧은 광고 안에서 전달이 어려웠다.",
    "decision": "동네 가게가 모인 아이소메트릭 3D 마을을 세우고, 3D 캐릭터 얼굴에 2D 표정을 얹어 반응이 한눈에 읽히게 했다. 가로·세로·정방 3규격.",
    "result": "같은 캠페인의 다른 소재 평균과 비교해 전환 1건당 비용이 Google 기준 후기작성 약 1/3, 단골맺기 약 1/5이었다(5·6월 3D 세트 합산)."
@@ -422,7 +423,8 @@
      ]
     }
    ]
-  }
+  },
+  "highlight": "전환 1건당 비용, 같은 캠페인 다른 소재 평균의 약 1/3(후기작성)·1/5(단골맺기) — Google, 5·6월 3D 세트 합산"
  },
  {
   "id": "creativereporter",
@@ -458,7 +460,6 @@
    "live": null,
    "artifact": null,
    "embed": "demos/cr-live/index.html",
-   "internal": "https://dotori.karrot.work/artifacts/nhatgbo1yy",
    "embeds": [
     {
      "label": "체험판",
@@ -517,7 +518,7 @@
    "대시보드"
   ],
   "featured": false,
-  "sort": 1,
+  "sort": 2,
   "kinds": [
    "tools"
   ],
@@ -766,7 +767,8 @@
      ]
     }
    ]
-  }
+  },
+  "highlight": "제이코 영상 공모전 2등상"
  },
  {
   "id": "local-runners-teaser",
@@ -1022,7 +1024,7 @@
    "AI 워크플로우"
   ],
   "featured": false,
-  "sort": 2,
+  "sort": 1,
   "kinds": [
    "tools"
   ],
@@ -1936,7 +1938,8 @@
      "h": 720
     }
    ],
-   "start": 0
+   "start": 0,
+   "cut": 1.3
   },
   "links": {
    "live": null,
@@ -2087,7 +2090,6 @@
    "github": null,
    "artifact": "https://claude.ai/artifact/CeJW6oW78JzCtVgStbHnKQ",
    "embed": "demos/kf-live/index.html",
-   "internal": "https://dotori.karrot.work/artifacts/0o4ahilzoq",
    "embeds": [
     {
      "label": "체험판",
@@ -2631,7 +2633,8 @@
      "what": "컬러 팔레트 · Price 1~4 · 막대 최소 크기 값만 바꾸면 색 · 가격 · 막대가 자동으로 맞춰지는 시즌 공용 템플릿"
     }
    ]
-  }
+  },
+  "highlight": "봄 1:1 영상 완주율, 같은 매체·같은 기간 영상 평균의 약 2배"
  },
  {
   "id": "nayeon-campaign",
@@ -3121,7 +3124,8 @@
     }
    },
    "eps_h": "영상별"
-  }
+  },
+  "highlight": "영상 2종, 같은 기간 같은 매체 전체 영상 중 상위 약 1.5%"
  },
  {
   "id": "hf-unlimited-runner",
@@ -3386,7 +3390,8 @@
      "h": 628
     }
    ],
-   "start": 0
+   "start": 0,
+   "cut": 2.4
   },
   "links": {
    "live": null,
@@ -3649,7 +3654,8 @@
      ]
     }
    ]
-  }
+  },
+  "highlight": "당근 앱 피처드 숏폼 노출"
  },
  {
   "id": "td_nintendo",
@@ -3958,7 +3964,8 @@
      "h": 480
     }
    ],
-   "start": 0
+   "start": 0,
+   "cut": 3.5
   },
   "links": {
    "live": null,
@@ -4520,7 +4527,8 @@
      "h": 720
     }
    ],
-   "start": 0
+   "start": 0,
+   "cut": 1.2
   },
   "links": {
    "live": null,
@@ -5028,7 +5036,8 @@
      ]
     }
    ]
-  }
+  },
+  "highlight": "대학생 및 주니어 논문 경진대회 최우수"
  },
  {
   "id": "eff_ae_c4d",
@@ -5270,7 +5279,8 @@
      ]
     }
    ]
-  }
+  },
+  "highlight": "일라이자 — 졸업작품전 대상"
  },
  {
   "id": "mg_charge",
@@ -6032,7 +6042,8 @@
      "dur": 24.9
     }
    ],
-   "start": 0
+   "start": 0,
+   "cut": 4.3
   },
   "links": {
    "live": null,
@@ -6173,7 +6184,8 @@
      "dur": 15.85
     }
    ],
-   "start": 0
+   "start": 0,
+   "cut": 5.3
   },
   "links": {
    "live": null,
@@ -6275,7 +6287,8 @@
      "dur": 24.77
     }
    ],
-   "start": 0
+   "start": 0,
+   "cut": 10.2
   },
   "links": {
    "live": null,
@@ -6647,7 +6660,8 @@
      "w": 320,
      "h": 100
     }
-   ]
+   ],
+   "cut": 1.6
   },
   "links": {
    "live": null,
@@ -6807,7 +6821,8 @@
      "sd": "assets/v/cr_instantbuy-3.sd.mp4"
     }
    ],
-   "start": 0
+   "start": 0,
+   "cut": 1.7
   },
   "links": {
    "live": null,
@@ -7109,153 +7124,6 @@
       "'당근에선 반값!' 세트 먼저, 이어 '당근에서 만원득템' 세트 — 각 12규격",
       "반값 세트 세로형(720×1280)은 3가지 버전(분리 · 결합 · 굵게)으로 함께 전달"
      ]
-    }
-   ]
-  }
- },
- {
-  "id": "aipp",
-  "grade": 2,
-  "group": "ai",
-  "title": "aipp — 당근 2D 페르소나 → 3D 토이 피규어 양산 체계 (R1~R58)",
-  "subtitle": "기획 · 생성 · 검수 · 2026-07 ~ 2026-08",
-  "year": 2026,
-  "period": "2026-07 ~ 2026-08",
-  "role": "목표·판정 기준 정의 · 실험 설계 · 검수 — 실행·채점은 Claude 에이전트",
-  "tools": [
-   "Higgsfield (Seedream · GPT Image · Nano Banana)",
-   "ComfyUI",
-   "Claude Code",
-   "Obsidian 라운드 로그"
-  ],
-  "channels": [],
-  "formats": [],
-  "media": {
-   "poster": "assets/shots/aipp-board.jpg",
-   "shot": "assets/shots/aipp-board.jpg"
-  },
-  "links": {
-   "live": null,
-   "github": null,
-   "artifact": "https://claude.ai/artifact/SF1dkLETNHiWc7nBZJsDCu",
-   "embed": "demos/aipp-board/index.html",
-   "embeds": [
-    {
-     "label": "검토 보드 (읽기 전용)",
-     "src": "demos/aipp-board/index.html"
-    }
-   ]
-  },
-  "copy": {
-   "one": "당근 2D 페르소나를 3D 토이 피규어로 — 양산 체계 R1~R57",
-   "problem": "당근 2D 페르소나를 같은 품질의 3D 토이 피규어로 반복 생산해야 하는데, 생성 결과가 라운드마다 흔들렸다.",
-   "decision": "라운드(R1~R57) 단위로 목표·판정 기준·실험 설계를 고정하고, 실행과 채점은 Claude 에이전트에 맡겼다. 합/불·보류 판정은 검토 보드에 기록해 다음 라운드의 조건으로 넘겼다.",
-   "result": null
-  },
-  "metrics": [
-   {
-    "label": "정본",
-    "value": "8종 재시도 0회",
-    "visible": true
-   },
-   {
-    "label": "T포즈 의상 마스터",
-    "value": "40장",
-    "visible": true
-   }
-  ],
-  "tags": [
-   "AI 이미지",
-   "캐릭터",
-   "스타일 재현"
-  ],
-  "featured": false,
-  "sort": 530,
-  "kinds": [
-   "ai"
-  ],
-  "type": "AI 이미지 양산 체계",
-  "contrib": "1인 제작 · 실행·채점은 Claude 에이전트",
-  "story": {
-   "concept": "당근 2D 페르소나를 정답 피규어(goal)와 같은 품질의 3D 토이 피규어로 반복 생산하는 방법을 라운드 단위 실험으로 찾았다. 원래 피규어에서 머리카락과 의상만 바꾼다는 작업 개념과 판정 기준·금지 어휘를 상시 명령으로 고정하고, 생성·1차 채점은 Claude 에이전트가, 최종 판정은 검토 보드에서 직접 했다.",
-   "stats": [
-    [
-     "R1~R57",
-     "라운드 기록 — 7월 28일 ~ 8월 26일"
-    ],
-    [
-     "8종",
-     "2D 페르소나 전원 3D화 (R10~R13)"
-    ],
-    [
-     "60장",
-     "본생산 7라운드 누계 (R34~R40)"
-    ],
-    [
-     "40장",
-     "T포즈 한국 일상 의상 마스터 — 24 + 16"
-    ],
-    [
-     "48장",
-     "베리에이션 R56·R57 — 검토 보드에 올림 · 29장 직접 판정"
-    ]
-   ],
-   "roles": {
-    "mine": [
-     "목표 스타일 · 판정 기준 정의",
-     "라운드 실험 설계 · 방향 전환 결정",
-     "검수 — 검토 보드 합격·보류·폐기 판정",
-     "상시 명령 대장 고정"
-    ],
-    "with": [
-     "생성 실행 · 1차 채점 — Claude 에이전트"
-    ]
-   },
-   "steps": [
-    {
-     "h": "문제",
-     "d": "7월 말",
-     "li": [
-      "2D 페르소나 8종을 정답 피규어와 같은 3D 토이 스타일로 양산해야 했다",
-      "새로 그릴 때마다 얼굴·재질·비율이 흔들렸다"
-     ]
-    },
-    {
-     "h": "1차 실험",
-     "d": "7월 29일 ~ 8월 7일 · R1~R30",
-     "li": [
-      "눈·헤어를 전달하는 방식 4파전 끝에 도식 참조(M13) 채택",
-      "정답 영상을 분석해 재질을 니들펠트에서 스톱모션풍 3D 렌더로 전면 교체",
-      "얼굴은 새로 그리지 않고 정답 원본을 편집해 헤어·의상만 교체"
-     ]
-    },
-    {
-     "h": "0크레딧 양산",
-     "d": "8월 12~25일",
-     "li": [
-      "로컬 생성과 생성 → 채점 → 검증 자율 순환을 시도",
-      "웹 Unlimited 경로로 2D → goal 변환을 0크레딧으로 검증",
-      "본생산 7라운드 60장, T포즈 한국 일상 의상 마스터 40장"
-     ]
-    },
-    {
-     "h": "규칙 고정 · 검수",
-     "d": "8월 25~27일",
-     "li": [
-      "상시 명령 대장 v1~v7 — 주름·얼굴·재질·헤어 절대 규칙과 금지 어휘",
-      "베리에이션 48장 중 29장을 검토 보드에서 합격·보류·폐기로 직접 판정",
-      "Claude 판정과 갈린 8건을 다음 라운드 규칙으로 반영"
-     ]
-    }
-   ],
-   "tools": [
-    {
-     "name": "aipp 검토 보드",
-     "what": "컷마다 합격·보류·폐기·코멘트를 남기면 다음 라운드 조건으로 반영"
-    },
-    {
-     "name": "2D→goal 프롬프트 콘솔",
-     "what": "8개 페르소나 × 의상 완성 프롬프트 32종을 복사 버튼으로"
     }
    ]
   }

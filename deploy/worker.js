@@ -73,7 +73,8 @@ async function media(req, env, ctx, path) {
 }
 
 const TYPE = { json: 'application/json; charset=utf-8', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', gif: 'image/gif', svg: 'image/svg+xml', mp4: 'video/mp4', pdf: 'application/pdf' };
-const main = (env, path, headers) => fetch(env.LIVE + path, { headers, cf: { cacheTtl: 60, cacheEverything: true } });
+// GitHub이 5분간 옛 파일을 섞어 주므로 json은 1분 단위 주소로 요청 → 저장·병합하면 1분 안에 모두 새 값
+const main = (env, path, headers) => fetch(env.LIVE + path + (path.endsWith('.json') ? `?m=${Math.floor(Date.now() / 6e4)}` : ''), { headers, cf: { cacheTtl: 60, cacheEverything: true } });
 async function live(env, path, req) {
   if (!env.LIVE) return null;
   const ext = (path.split('.').pop() || '').toLowerCase();

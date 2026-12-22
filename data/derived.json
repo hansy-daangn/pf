@@ -61,22 +61,48 @@
     "fh": 72,
     "from": "assets/v/td_declutter-3.mp4"
    }
-  ]
+  ],
+  "st": {
+   "0": {
+    "src": "assets/stage/td_declutter_0_0p3.webp",
+    "s": "assets/stage/td_declutter_0_0p3.s.webp",
+    "at": 0.3,
+    "ar": 1.7778,
+    "c": "#ddbe9b",
+    "from": "assets/v/td_declutter.mp4"
+   },
+   "1": {
+    "src": "assets/stage/td_declutter_1_0p3.webp",
+    "s": "assets/stage/td_declutter_1_0p3.s.webp",
+    "at": 0.3,
+    "ar": 0.5639,
+    "c": "#e6c9a3",
+    "from": "assets/v/td_declutter-2.mp4"
+   },
+   "2": {
+    "src": "assets/stage/td_declutter_2_0p3.webp",
+    "s": "assets/stage/td_declutter_2_0p3.s.webp",
+    "at": 0.3,
+    "ar": 1.0,
+    "c": "#d9ba98",
+    "from": "assets/v/td_declutter-3.mp4"
+   }
+  }
  },
  "td_review2605": {
-  "pw": 720,
-  "ph": 720,
+  "pw": 1920,
+  "ph": 1080,
   "wide": {
    "src": "assets/poster/td_review2605_h.jpg",
    "srcset": "assets/thumb/df254aae4b-640.webp 640w, assets/thumb/df254aae4b-1280.webp 1280w",
-   "from": "assets/poster/td_review2605_h.jpg|assets/poster/td_review2605.jpg|",
+   "from": "assets/poster/td_review2605_h.jpg|assets/poster/td_review2605_h.jpg|",
    "c": "#9c9289"
   },
   "tall": {
-   "src": "assets/poster/td_review2605.jpg",
-   "srcset": "assets/thumb/0cb436e1a3-640.webp 640w, assets/thumb/0cb436e1a3-1280.webp 1280w",
-   "from": "assets/poster/td_review2605.jpg",
-   "c": "#e5cb96"
+   "src": "assets/poster/td_review2605_h.jpg",
+   "srcset": "assets/thumb/df254aae4b-640.webp 640w, assets/thumb/df254aae4b-1280.webp 1280w",
+   "from": "assets/poster/td_review2605_h.jpg",
+   "c": "#9c9289"
   },
   "lu": {
    "assets/v/td_review2605.mp4": [
@@ -131,6 +157,32 @@
     "src": "assets/deck/td_review2605_0_0p7.webp",
     "from": "assets/v/td_review2605.sd.mp4@0.7"
    }
+  },
+  "st": {
+   "0": {
+    "src": "assets/stage/td_review2605_0_0p7.webp",
+    "s": "assets/stage/td_review2605_0_0p7.s.webp",
+    "at": 0.7,
+    "ar": 1.7778,
+    "c": "#9c9289",
+    "from": "assets/v/td_review2605.mp4"
+   },
+   "1": {
+    "src": "assets/stage/td_review2605_1_0p7.webp",
+    "s": "assets/stage/td_review2605_1_0p7.s.webp",
+    "at": 0.7,
+    "ar": 0.5639,
+    "c": "#594b47",
+    "from": "assets/v/td_review2605-2.mp4"
+   },
+   "2": {
+    "src": "assets/stage/td_review2605_2_0p7.webp",
+    "s": "assets/stage/td_review2605_2_0p7.s.webp",
+    "at": 0.7,
+    "ar": 1.0,
+    "c": "#897c76",
+    "from": "assets/v/td_review2605-3.mp4"
+   }
   }
  },
  "creativereporter": {
@@ -147,6 +199,30 @@
    "srcset": "assets/thumb/04a6571579-640.webp 640w, assets/thumb/04a6571579-1280.webp 1280w",
    "from": "assets/shots/cr-live.jpg",
    "c": "#c7c6c1"
+  },
+  "tf": {
+   "src": "assets/tool/creativereporter.mp4",
+   "img": "assets/tool/creativereporter.jpg",
+   "data": "assets/tool/creativereporter.json",
+   "dur": 17.99,
+   "caps": [
+    [
+     0.004,
+     "효율 지도에서 튀는 소재 찾기"
+    ],
+    [
+     4.128,
+     "누르면 소재 상세"
+    ],
+    [
+     8.851,
+     "전체 소재를 등급으로"
+    ],
+    [
+     14.593,
+     "갤러리로 한눈에"
+    ]
+   ]
   }
  },
  "top3_subliminal": {
@@ -163,6 +239,16 @@
    "srcset": "assets/thumb/c19b4b63d0-640.webp 640w, assets/thumb/c19b4b63d0-1280.webp 1280w",
    "from": "assets/fig/top3_subliminal.jpg",
    "c": "#373f4c"
+  },
+  "st": {
+   "0": {
+    "src": "assets/stage/top3_subliminal_0_0.webp",
+    "s": "assets/stage/top3_subliminal_0_0.s.webp",
+    "at": 0,
+    "ar": 1.7778,
+    "c": "#373f4b",
+    "from": "assets/fig/top3_subliminal.jpg"
+   }
   }
  },
  "local-runners-teaser": {
@@ -203,7 +289,17 @@
     "fh": 72,
     "from": "assets/v/local-runners-teaser.mp4"
    }
-  ]
+  ],
+  "st": {
+   "0": {
+    "src": "assets/stage/local-runners-teaser_0_0.webp",
+    "s": "assets/stage/local-runners-teaser_0_0.s.webp",
+    "at": 0.0,
+    "ar": 0.5639,
+    "c": "#776f5f",
+    "from": "assets/v/local-runners-teaser.mp4"
+   }
+  }
  },
  "previz-studio": {
   "pw": 1280,
@@ -219,6 +315,30 @@
    "srcset": "assets/thumb/228063d65a-640.webp 640w, assets/thumb/228063d65a-1280.webp 1280w",
    "from": "assets/shots/bakery-previz.jpg",
    "c": "#cfcbc5"
+  },
+  "tf": {
+   "src": "assets/tool/previz-studio.mp4",
+   "img": "assets/tool/previz-studio.jpg",
+   "data": "assets/tool/previz-studio.json",
+   "dur": 21.62,
+   "caps": [
+    [
+     0.002,
+     "가게를 돌려 보며 자리 잡기"
+    ],
+    [
+     7.214,
+     "폰 카메라 시점으로"
+    ],
+    [
+     9.716,
+     "렌즈·높이 맞추기"
+    ],
+    [
+     15.853,
+     "장면마다 구도 저장"
+    ]
+   ]
   }
  },
  "top3_eyetrace": {
@@ -235,6 +355,16 @@
    "srcset": "assets/thumb/7040ab0f7c-640.webp 640w, assets/thumb/7040ab0f7c-1280.webp 1280w",
    "from": "assets/fig/top3_eyetrace.jpg",
    "c": "#112012"
+  },
+  "st": {
+   "0": {
+    "src": "assets/stage/top3_eyetrace_0_0.webp",
+    "s": "assets/stage/top3_eyetrace_0_0.s.webp",
+    "at": 0,
+    "ar": 1.7023,
+    "c": "#112112",
+    "from": "assets/fig/top3_eyetrace.jpg"
+   }
   }
  },
  "bakery-vlog": {
@@ -287,7 +417,25 @@
     "fh": 72,
     "from": "assets/v/bakery-vlog-2.mp4"
    }
-  ]
+  ],
+  "st": {
+   "0": {
+    "src": "assets/stage/bakery-vlog_0_0.webp",
+    "s": "assets/stage/bakery-vlog_0_0.s.webp",
+    "at": 0.0,
+    "ar": 0.5639,
+    "c": "#9d8781",
+    "from": "assets/v/bakery-vlog.mp4"
+   },
+   "1": {
+    "src": "assets/stage/bakery-vlog_1_0.webp",
+    "s": "assets/stage/bakery-vlog_1_0.s.webp",
+    "at": 0.0,
+    "ar": 1.7778,
+    "c": "#897472",
+    "from": "assets/v/bakery-vlog-2.mp4"
+   }
+  }
  },
  "td_godaangn": {
   "pw": 600,
@@ -327,7 +475,17 @@
     "fh": 72,
     "from": "assets/v/td_godaangn.mp4"
    }
-  ]
+  ],
+  "st": {
+   "0": {
+    "src": "assets/stage/td_godaangn_0_0.webp",
+    "s": "assets/stage/td_godaangn_0_0.s.webp",
+    "at": 0.0,
+    "ar": 0.5639,
+    "c": "#90c9dc",
+    "from": "assets/v/td_godaangn.mp4"
+   }
+  }
  },
  "creativenamer": {
   "pw": 1280,
@@ -343,6 +501,30 @@
    "srcset": "assets/thumb/d4cbb3817c-640.webp 640w, assets/thumb/d4cbb3817c-1280.webp 1280w",
    "from": "assets/shots/creativenamer.jpg",
    "c": "#ced0d6"
+  },
+  "tf": {
+   "src": "assets/tool/creativenamer.mp4",
+   "img": "assets/tool/creativenamer.jpg",
+   "data": "assets/tool/creativenamer.json",
+   "dur": 13.56,
+   "caps": [
+    [
+     0.001,
+     "제멋대로인 파일 이름"
+    ],
+    [
+     2.204,
+     "서비스만 고르면"
+    ],
+    [
+     4.431,
+     "소재명을 넣는 대로 규칙에 맞게"
+    ],
+    [
+     9.873,
+     "규칙 자체도 고칠 수 있음"
+    ]
+   ]
   }
  },
  "td_raffle_v": {
@@ -407,7 +589,33 @@
     "fh": 72,
     "from": "assets/v/td_raffle_v-3.mp4"
    }
-  ]
+  ],
+  "st": {
+   "0": {
+    "src": "assets/stage/td_raffle_v_0_1p3.webp",
+    "s": "assets/stage/td_raffle_v_0_1p3.s.webp",
+    "at": 1.3,
+    "ar": 1.7778,
+    "c": "#923039",
+    "from": "assets/v/td_raffle_v.mp4"
+   },
+   "1": {
+    "src": "assets/stage/td_raffle_v_1_1p3.webp",
+    "s": "assets/stage/td_raffle_v_1_1p3.s.webp",
+    "at": 1.3,
+    "ar": 0.5639,
+    "c": "#973e44",
+    "from": "assets/v/td_raffle_v-2.mp4"
+   },
+   "2": {
+    "src": "assets/stage/td_raffle_v_2_1p3.webp",
+    "s": "assets/stage/td_raffle_v_2_1p3.s.webp",
+    "at": 1.3,
+    "ar": 1.0,
+    "c": "#993f46",
+    "from": "assets/v/td_raffle_v-3.mp4"
+   }
+  }
  },
  "karrotfield": {
   "pw": 1280,
@@ -423,6 +631,30 @@
    "srcset": "assets/thumb/6742820f19-640.webp 640w, assets/thumb/6742820f19-1280.webp 1280w",
    "from": "assets/shots/kf-live.jpg",
    "c": "#232422"
+  },
+  "tf": {
+   "src": "assets/tool/karrotfield.mp4",
+   "img": "assets/tool/karrotfield.jpg",
+   "data": "assets/tool/karrotfield.json",
+   "dur": 17.45,
+   "caps": [
+    [
+     0.002,
+     "만들고 싶은 장면을 적고"
+    ],
+    [
+     3.43,
+     "모델을 고르면 값이 바로 계산"
+    ],
+    [
+     8.32,
+     "결과를 열어 조건까지 확인"
+    ],
+    [
+     13.444,
+     "같은 인물로 반복 생성 — AI Cast"
+    ]
+   ]
   }
  },
  "local-runners-boosting": {
@@ -463,7 +695,17 @@
     "fh": 72,
     "from": "assets/v/local-runners-boosting.mp4"
    }
-  ]
+  ],
+  "st": {
+   "0": {
+    "src": "assets/stage/local-runners-boosting_0_1.webp",
+    "s": "assets/stage/local-runners-boosting_0_1.s.webp",
+    "at": 1.0,
+    "ar": 0.5639,
+    "c": "#4f5350",
+    "from": "assets/v/local-runners-boosting.mp4"
+   }
+  }
  },
  "mg_keyword_spring": {
   "pw": 600,
@@ -531,6 +773,32 @@
    "2": {
     "src": "assets/deck/mg_keyword_spring_2_1p2.webp",
     "from": "assets/v/mg_keyword_spring-3.mp4@1.2"
+   }
+  },
+  "st": {
+   "0": {
+    "src": "assets/stage/mg_keyword_spring_0_1p6.webp",
+    "s": "assets/stage/mg_keyword_spring_0_1p6.s.webp",
+    "at": 1.6,
+    "ar": 0.5639,
+    "c": "#c0bcce",
+    "from": "assets/v/mg_keyword_spring.mp4"
+   },
+   "1": {
+    "src": "assets/stage/mg_keyword_spring_1_1.webp",
+    "s": "assets/stage/mg_keyword_spring_1_1.s.webp",
+    "at": 1.0,
+    "ar": 1.0,
+    "c": "#e6aa8d",
+    "from": "assets/v/mg_keyword_spring-2.mp4"
+   },
+   "2": {
+    "src": "assets/stage/mg_keyword_spring_2_1p2.webp",
+    "s": "assets/stage/mg_keyword_spring_2_1p2.s.webp",
+    "at": 1.2,
+    "ar": 0.75,
+    "c": "#906b5f",
+    "from": "assets/v/mg_keyword_spring-3.mp4"
    }
   }
  },
@@ -621,6 +889,40 @@
    "3": {
     "src": "assets/deck/nayeon-campaign_3_45.webp",
     "from": "assets/v/nayeon-campaign-4.sd.mp4@45"
+   }
+  },
+  "st": {
+   "0": {
+    "src": "assets/stage/nayeon-campaign_0_0p6.webp",
+    "s": "assets/stage/nayeon-campaign_0_0p6.s.webp",
+    "at": 0.6,
+    "ar": 0.5639,
+    "c": "#997f6d",
+    "from": "assets/v/nayeon-campaign.mp4"
+   },
+   "1": {
+    "src": "assets/stage/nayeon-campaign_1_0p4.webp",
+    "s": "assets/stage/nayeon-campaign_1_0p4.s.webp",
+    "at": 0.4,
+    "ar": 0.5639,
+    "c": "#d6d5c8",
+    "from": "assets/v/nayeon-campaign-2.mp4"
+   },
+   "2": {
+    "src": "assets/stage/nayeon-campaign_2_1.webp",
+    "s": "assets/stage/nayeon-campaign_2_1.s.webp",
+    "at": 1.0,
+    "ar": 0.5639,
+    "c": "#7e7f7e",
+    "from": "assets/v/nayeon-campaign-3.mp4"
+   },
+   "3": {
+    "src": "assets/stage/nayeon-campaign_3_45.webp",
+    "s": "assets/stage/nayeon-campaign_3_45.s.webp",
+    "at": 45.0,
+    "ar": 0.5639,
+    "c": "#ba9782",
+    "from": "assets/v/nayeon-campaign-4.mp4"
    }
   }
  },
@@ -748,6 +1050,56 @@
     "src": "assets/deck/cr_10y_5_2p9.webp",
     "from": "assets/v/cr_10y-6.mp4@2.9"
    }
+  },
+  "st": {
+   "0": {
+    "src": "assets/stage/cr_10y_0_5.webp",
+    "s": "assets/stage/cr_10y_0_5.s.webp",
+    "at": 5.0,
+    "ar": 1.0,
+    "c": "#403f3e",
+    "from": "assets/v/cr_10y.mp4"
+   },
+   "1": {
+    "src": "assets/stage/cr_10y_1_18.webp",
+    "s": "assets/stage/cr_10y_1_18.s.webp",
+    "at": 18.0,
+    "ar": 1.0,
+    "c": "#4f4b44",
+    "from": "assets/v/cr_10y-2.mp4"
+   },
+   "2": {
+    "src": "assets/stage/cr_10y_2_5.webp",
+    "s": "assets/stage/cr_10y_2_5.s.webp",
+    "at": 5.0,
+    "ar": 1.0,
+    "c": "#3d3d36",
+    "from": "assets/v/cr_10y-3.mp4"
+   },
+   "3": {
+    "src": "assets/stage/cr_10y_3_14p4.webp",
+    "s": "assets/stage/cr_10y_3_14p4.s.webp",
+    "at": 14.4,
+    "ar": 1.0,
+    "c": "#474b4f",
+    "from": "assets/v/cr_10y-4.mp4"
+   },
+   "4": {
+    "src": "assets/stage/cr_10y_4_16p8.webp",
+    "s": "assets/stage/cr_10y_4_16p8.s.webp",
+    "at": 16.8,
+    "ar": 1.0,
+    "c": "#444648",
+    "from": "assets/v/cr_10y-5.mp4"
+   },
+   "5": {
+    "src": "assets/stage/cr_10y_5_2p9.webp",
+    "s": "assets/stage/cr_10y_5_2p9.s.webp",
+    "at": 2.9,
+    "ar": 1.0,
+    "c": "#39392f",
+    "from": "assets/v/cr_10y-6.mp4"
+   }
   }
  },
  "hf-unlimited-runner": {
@@ -764,6 +1116,26 @@
    "srcset": "assets/thumb/38c82695c3-640.webp 640w, assets/thumb/38c82695c3-1280.webp 1280w",
    "from": "assets/shots/hf-workspace.jpg",
    "c": "#565957"
+  },
+  "tf": {
+   "src": "assets/tool/hf-unlimited-runner.mp4",
+   "img": "assets/tool/hf-unlimited-runner.jpg",
+   "data": "assets/tool/hf-unlimited-runner.json",
+   "dur": 15.4,
+   "caps": [
+    [
+     0.001,
+     "라운드 결과를 훑고"
+    ],
+    [
+     2.72,
+     "크게 보며 평가"
+    ],
+    [
+     6.96,
+     "다음 라운드를 대기열에"
+    ]
+   ]
   }
  },
  "td_pickup": {
@@ -828,7 +1200,33 @@
     "fh": 72,
     "from": "assets/v/td_pickup-3.mp4"
    }
-  ]
+  ],
+  "st": {
+   "0": {
+    "src": "assets/stage/td_pickup_0_2p4.webp",
+    "s": "assets/stage/td_pickup_0_2p4.s.webp",
+    "at": 2.4,
+    "ar": 0.5639,
+    "c": "#d99aa0",
+    "from": "assets/v/td_pickup.mp4"
+   },
+   "1": {
+    "src": "assets/stage/td_pickup_1_2p4.webp",
+    "s": "assets/stage/td_pickup_1_2p4.s.webp",
+    "at": 2.4,
+    "ar": 1.7778,
+    "c": "#e89fa6",
+    "from": "assets/v/td_pickup-2.mp4"
+   },
+   "2": {
+    "src": "assets/stage/td_pickup_2_2p4.webp",
+    "s": "assets/stage/td_pickup_2_2p4.s.webp",
+    "at": 2.4,
+    "ar": 1.0,
+    "c": "#dc9c9b",
+    "from": "assets/v/td_pickup-3.mp4"
+   }
+  }
  },
  "sf_bizjul": {
   "pw": 600,
@@ -868,7 +1266,17 @@
     "fh": 72,
     "from": "assets/v/sf_bizjul.mp4"
    }
-  ]
+  ],
+  "st": {
+   "0": {
+    "src": "assets/stage/sf_bizjul_0_0.webp",
+    "s": "assets/stage/sf_bizjul_0_0.s.webp",
+    "at": 0.0,
+    "ar": 0.5639,
+    "c": "#605754",
+    "from": "assets/v/sf_bizjul.mp4"
+   }
+  }
  },
  "td_nintendo": {
   "pw": 600,
@@ -908,7 +1316,17 @@
     "fh": 72,
     "from": "assets/v/td_nintendo.mp4"
    }
-  ]
+  ],
+  "st": {
+   "0": {
+    "src": "assets/stage/td_nintendo_0_0.webp",
+    "s": "assets/stage/td_nintendo_0_0.s.webp",
+    "at": 0.0,
+    "ar": 0.5639,
+    "c": "#dfd7d0",
+    "from": "assets/v/td_nintendo.mp4"
+   }
+  }
  },
  "mg_rent1": {
   "pw": 600,
@@ -1008,7 +1426,57 @@
     "fh": 72,
     "from": "assets/v/mg_rent1-6.mp4"
    }
-  ]
+  ],
+  "st": {
+   "0": {
+    "src": "assets/stage/mg_rent1_0_3p5.webp",
+    "s": "assets/stage/mg_rent1_0_3p5.s.webp",
+    "at": 3.5,
+    "ar": 0.5639,
+    "c": "#679ee2",
+    "from": "assets/v/mg_rent1.mp4"
+   },
+   "1": {
+    "src": "assets/stage/mg_rent1_1_3p5.webp",
+    "s": "assets/stage/mg_rent1_1_3p5.s.webp",
+    "at": 3.5,
+    "ar": 1.7778,
+    "c": "#5b9ceb",
+    "from": "assets/v/mg_rent1-2.mp4"
+   },
+   "2": {
+    "src": "assets/stage/mg_rent1_2_3p5.webp",
+    "s": "assets/stage/mg_rent1_2_3p5.s.webp",
+    "at": 3.5,
+    "ar": 1.0,
+    "c": "#68a1e5",
+    "from": "assets/v/mg_rent1-3.mp4"
+   },
+   "3": {
+    "src": "assets/stage/mg_rent1_3_1.webp",
+    "s": "assets/stage/mg_rent1_3_1.s.webp",
+    "at": 1.0,
+    "ar": 0.5639,
+    "c": "#d5e6f5",
+    "from": "assets/v/mg_rent1-4.mp4"
+   },
+   "4": {
+    "src": "assets/stage/mg_rent1_4_1.webp",
+    "s": "assets/stage/mg_rent1_4_1.s.webp",
+    "at": 1.0,
+    "ar": 1.7778,
+    "c": "#dce8f6",
+    "from": "assets/v/mg_rent1-5.mp4"
+   },
+   "5": {
+    "src": "assets/stage/mg_rent1_5_1.webp",
+    "s": "assets/stage/mg_rent1_5_1.s.webp",
+    "at": 1.0,
+    "ar": 1.0,
+    "c": "#d8e6f6",
+    "from": "assets/v/mg_rent1-6.mp4"
+   }
+  }
  },
  "ai_closet1": {
   "pw": 600,
@@ -1084,7 +1552,41 @@
     "fh": 72,
     "from": "assets/v/ai_closet1-4.mp4"
    }
-  ]
+  ],
+  "st": {
+   "0": {
+    "src": "assets/stage/ai_closet1_0_0.webp",
+    "s": "assets/stage/ai_closet1_0_0.s.webp",
+    "at": 0.0,
+    "ar": 0.5639,
+    "c": "#cbbdac",
+    "from": "assets/v/ai_closet1.mp4"
+   },
+   "1": {
+    "src": "assets/stage/ai_closet1_1_1.webp",
+    "s": "assets/stage/ai_closet1_1_1.s.webp",
+    "at": 1.0,
+    "ar": 0.5639,
+    "c": "#876b5a",
+    "from": "assets/v/ai_closet1-2.mp4"
+   },
+   "2": {
+    "src": "assets/stage/ai_closet1_2_0.webp",
+    "s": "assets/stage/ai_closet1_2_0.s.webp",
+    "at": 0.0,
+    "ar": 1.7778,
+    "c": "#805e4b",
+    "from": "assets/v/ai_closet1-3.mp4"
+   },
+   "3": {
+    "src": "assets/stage/ai_closet1_3_1.webp",
+    "s": "assets/stage/ai_closet1_3_1.s.webp",
+    "at": 1.0,
+    "ar": 1.0,
+    "c": "#816755",
+    "from": "assets/v/ai_closet1-4.mp4"
+   }
+  }
  },
  "sf_10000walk": {
   "pw": 600,
@@ -1136,7 +1638,25 @@
     "fh": 72,
     "from": "assets/v/sf_10000walk-2.mp4"
    }
-  ]
+  ],
+  "st": {
+   "0": {
+    "src": "assets/stage/sf_10000walk_0_1p2.webp",
+    "s": "assets/stage/sf_10000walk_0_1p2.s.webp",
+    "at": 1.2,
+    "ar": 0.5639,
+    "c": "#dcdee4",
+    "from": "assets/v/sf_10000walk.mp4"
+   },
+   "1": {
+    "src": "assets/stage/sf_10000walk_1_1.webp",
+    "s": "assets/stage/sf_10000walk_1_1.s.webp",
+    "at": 1.0,
+    "ar": 1.0,
+    "c": "#dfe2e8",
+    "from": "assets/v/sf_10000walk-2.mp4"
+   }
+  }
  },
  "mg_keyword_chuseok": {
   "pw": 1080,
@@ -1206,6 +1726,32 @@
     "src": "assets/deck/mg_keyword_chuseok_0_1p7.webp",
     "from": "assets/v/mg_keyword_chuseok.sd.mp4@1.7"
    }
+  },
+  "st": {
+   "0": {
+    "src": "assets/stage/mg_keyword_chuseok_0_1p7.webp",
+    "s": "assets/stage/mg_keyword_chuseok_0_1p7.s.webp",
+    "at": 1.7,
+    "ar": 0.5639,
+    "c": "#485f6d",
+    "from": "assets/v/mg_keyword_chuseok.mp4"
+   },
+   "1": {
+    "src": "assets/stage/mg_keyword_chuseok_1_1p7.webp",
+    "s": "assets/stage/mg_keyword_chuseok_1_1p7.s.webp",
+    "at": 1.7,
+    "ar": 0.5639,
+    "c": "#485f6d",
+    "from": "assets/v/mg_keyword_chuseok-2.mp4"
+   },
+   "2": {
+    "src": "assets/stage/mg_keyword_chuseok_2_1p7.webp",
+    "s": "assets/stage/mg_keyword_chuseok_2_1p7.s.webp",
+    "at": 1.7,
+    "ar": 1.7778,
+    "c": "#3d5a70",
+    "from": "assets/v/mg_keyword_chuseok-3.mp4"
+   }
   }
  },
  "top3_metaphor": {
@@ -1222,6 +1768,16 @@
    "srcset": "assets/thumb/f966c2dff8-640.webp 640w, assets/thumb/f966c2dff8-1280.webp 1280w",
    "from": "assets/fig/top3_metaphor.jpg",
    "c": "#7e1b1c"
+  },
+  "st": {
+   "0": {
+    "src": "assets/stage/top3_metaphor_0_0.webp",
+    "s": "assets/stage/top3_metaphor_0_0.s.webp",
+    "at": 0,
+    "ar": 2.3537,
+    "c": "#7e1b1c",
+    "from": "assets/fig/top3_metaphor.jpg"
+   }
   }
  },
  "fusion_paper": {
@@ -1238,6 +1794,16 @@
    "srcset": "assets/thumb/e3749ab1f4-640.webp 640w, assets/thumb/e3749ab1f4-1280.webp 1280w",
    "from": "assets/fig/combo3.jpg",
    "c": "#86796a"
+  },
+  "st": {
+   "0": {
+    "src": "assets/stage/fusion_paper_0_0.webp",
+    "s": "assets/stage/fusion_paper_0_0.s.webp",
+    "at": 0,
+    "ar": 1.3333,
+    "c": "#86796a",
+    "from": "assets/fig/combo3.jpg"
+   }
   }
  },
  "eff_ae_c4d": {
@@ -1294,6 +1860,24 @@
    "srcset": "assets/thumb/49a649cf1e-640.webp 640w, assets/thumb/49a649cf1e-1280.webp 1280w",
    "from": "assets/fig/combo1.jpg",
    "c": "#353f36"
+  },
+  "st": {
+   "0": {
+    "src": "assets/stage/fusion_datagarden_0_0.webp",
+    "s": "assets/stage/fusion_datagarden_0_0.s.webp",
+    "at": 0,
+    "ar": 1.3333,
+    "c": "#353f36",
+    "from": "assets/i/fusion_datagarden-1.jpg"
+   },
+   "1": {
+    "src": "assets/stage/fusion_datagarden_1_0.webp",
+    "s": "assets/stage/fusion_datagarden_1_0.s.webp",
+    "at": 0,
+    "ar": 1.7778,
+    "c": "#4e4640",
+    "from": "assets/i/fusion_datagarden-2.jpg"
+   }
   }
  },
  "mg_charge": {
@@ -1334,7 +1918,17 @@
     "fh": 72,
     "from": "assets/v/mg_charge.mp4"
    }
-  ]
+  ],
+  "st": {
+   "0": {
+    "src": "assets/stage/mg_charge_0_0.webp",
+    "s": "assets/stage/mg_charge_0_0.s.webp",
+    "at": 0.0,
+    "ar": 1.7778,
+    "c": "#1d231e",
+    "from": "assets/v/mg_charge.mp4"
+   }
+  }
  },
  "itempalette": {
   "pw": 1280,
@@ -1350,6 +1944,30 @@
    "srcset": "assets/thumb/541196cbba-640.webp 640w, assets/thumb/541196cbba-1280.webp 1280w",
    "from": "assets/shots/itempalette.jpg",
    "c": "#f9e8dd"
+  },
+  "tf": {
+   "src": "assets/tool/itempalette.mp4",
+   "img": "assets/tool/itempalette.jpg",
+   "data": "assets/tool/itempalette.json",
+   "dur": 19.26,
+   "caps": [
+    [
+     0.001,
+     "누구에게 보여 줄지 고르고"
+    ],
+    [
+     1.699,
+     "테마를 누르면 매물 추천"
+    ],
+    [
+     8.069,
+     "표로 한눈에 비교"
+    ],
+    [
+     11.883,
+     "실제 검색 데이터까지"
+    ]
+   ]
   }
  },
  "promptlibrary": {
@@ -1366,6 +1984,26 @@
    "srcset": "assets/thumb/e3c197e8b7-640.webp 640w, assets/thumb/e3c197e8b7-1280.webp 1280w",
    "from": "assets/shots/promptlibrary-studio.jpg",
    "c": "#e8e8e7"
+  },
+  "tf": {
+   "src": "assets/tool/promptlibrary.mp4",
+   "img": "assets/tool/promptlibrary.jpg",
+   "data": "assets/tool/promptlibrary.json",
+   "dur": 11.22,
+   "caps": [
+    [
+     0.002,
+     "묶음 하나로 프롬프트 완성"
+    ],
+    [
+     2.81,
+     "빌더에서 하나씩 조립"
+    ],
+    [
+     6.951,
+     "샷·렌즈도 밀어서"
+    ]
+   ]
   }
  },
  "runner-prompt-studio": {
@@ -1382,6 +2020,26 @@
    "srcset": "assets/thumb/cc870ad6ad-640.webp 640w, assets/thumb/cc870ad6ad-1280.webp 1280w",
    "from": "assets/shots/runner-prompt-studio.jpg",
    "c": "#e2ded5"
+  },
+  "tf": {
+   "src": "assets/tool/runner-prompt-studio.mp4",
+   "img": "assets/tool/runner-prompt-studio.jpg",
+   "data": "assets/tool/runner-prompt-studio.json",
+   "dur": 14.29,
+   "caps": [
+    [
+     0.002,
+     "조건을 고르면"
+    ],
+    [
+     3.495,
+     "문장과 규칙 검사가 바로 바뀜"
+    ],
+    [
+     8.01,
+     "랜덤으로 새 조합"
+    ]
+   ]
   }
  },
  "mg_bizreview": {
@@ -1452,6 +2110,32 @@
     "src": "assets/deck/mg_bizreview_0_15p8.webp",
     "from": "assets/v/mg_bizreview.sd.mp4@15.8"
    }
+  },
+  "st": {
+   "0": {
+    "src": "assets/stage/mg_bizreview_0_15p8.webp",
+    "s": "assets/stage/mg_bizreview_0_15p8.s.webp",
+    "at": 15.8,
+    "ar": 1.7778,
+    "c": "#f2f4f0",
+    "from": "assets/v/mg_bizreview.mp4"
+   },
+   "1": {
+    "src": "assets/stage/mg_bizreview_1_15p8.webp",
+    "s": "assets/stage/mg_bizreview_1_15p8.s.webp",
+    "at": 15.8,
+    "ar": 0.5639,
+    "c": "#f3f5f0",
+    "from": "assets/v/mg_bizreview-2.mp4"
+   },
+   "2": {
+    "src": "assets/stage/mg_bizreview_2_15p8.webp",
+    "s": "assets/stage/mg_bizreview_2_15p8.s.webp",
+    "at": 15.8,
+    "ar": 1.0,
+    "c": "#eaede6",
+    "from": "assets/v/mg_bizreview-3.mp4"
+   }
   }
  },
  "mg_ahnabada": {
@@ -1492,7 +2176,17 @@
     "fh": 72,
     "from": "assets/v/mg_ahnabada.mp4"
    }
-  ]
+  ],
+  "st": {
+   "0": {
+    "src": "assets/stage/mg_ahnabada_0_0.webp",
+    "s": "assets/stage/mg_ahnabada_0_0.s.webp",
+    "at": 0.0,
+    "ar": 0.5639,
+    "c": "#b65117",
+    "from": "assets/v/mg_ahnabada.mp4"
+   }
+  }
  },
  "mg_simbatdan": {
   "pw": 600,
@@ -1532,7 +2226,17 @@
     "fh": 72,
     "from": "assets/v/mg_simbatdan.mp4"
    }
-  ]
+  ],
+  "st": {
+   "0": {
+    "src": "assets/stage/mg_simbatdan_0_4p3.webp",
+    "s": "assets/stage/mg_simbatdan_0_4p3.s.webp",
+    "at": 4.3,
+    "ar": 0.5639,
+    "c": "#82b2d5",
+    "from": "assets/v/mg_simbatdan.mp4"
+   }
+  }
  },
  "td_mapwalk": {
   "pw": 600,
@@ -1572,7 +2276,17 @@
     "fh": 72,
     "from": "assets/v/td_mapwalk.mp4"
    }
-  ]
+  ],
+  "st": {
+   "0": {
+    "src": "assets/stage/td_mapwalk_0_5p3.webp",
+    "s": "assets/stage/td_mapwalk_0_5p3.s.webp",
+    "at": 5.3,
+    "ar": 0.5639,
+    "c": "#e7e6e4",
+    "from": "assets/v/td_mapwalk.mp4"
+   }
+  }
  },
  "ai_article": {
   "pw": 600,
@@ -1612,7 +2326,17 @@
     "fh": 72,
     "from": "assets/v/ai_article.mp4"
    }
-  ]
+  ],
+  "st": {
+   "0": {
+    "src": "assets/stage/ai_article_0_10p2.webp",
+    "s": "assets/stage/ai_article_0_10p2.s.webp",
+    "at": 10.2,
+    "ar": 0.5639,
+    "c": "#e8e7e5",
+    "from": "assets/v/ai_article.mp4"
+   }
+  }
  },
  "mg_ars": {
   "pw": 600,
@@ -1652,7 +2376,17 @@
     "fh": 72,
     "from": "assets/v/mg_ars.mp4"
    }
-  ]
+  ],
+  "st": {
+   "0": {
+    "src": "assets/stage/mg_ars_0_0.webp",
+    "s": "assets/stage/mg_ars_0_0.s.webp",
+    "at": 0.0,
+    "ar": 0.5639,
+    "c": "#9a8c85",
+    "from": "assets/v/mg_ars.mp4"
+   }
+  }
  },
  "mg_jobs_spring": {
   "pw": 600,
@@ -1704,7 +2438,25 @@
     "fh": 72,
     "from": "assets/v/mg_jobs_spring-2.mp4"
    }
-  ]
+  ],
+  "st": {
+   "0": {
+    "src": "assets/stage/mg_jobs_spring_0_1p6.webp",
+    "s": "assets/stage/mg_jobs_spring_0_1p6.s.webp",
+    "at": 1.6,
+    "ar": 0.5639,
+    "c": "#dac3c4",
+    "from": "assets/v/mg_jobs_spring.mp4"
+   },
+   "1": {
+    "src": "assets/stage/mg_jobs_spring_1_1p6.webp",
+    "s": "assets/stage/mg_jobs_spring_1_1p6.s.webp",
+    "at": 1.6,
+    "ar": 1.0,
+    "c": "#e1c8c8",
+    "from": "assets/v/mg_jobs_spring-2.mp4"
+   }
+  }
  },
  "cr_instantbuy": {
   "pw": 1920,
@@ -1774,6 +2526,32 @@
     "src": "assets/deck/cr_instantbuy_1_1p7.webp",
     "from": "assets/v/cr_instantbuy-2.sd.mp4@1.7"
    }
+  },
+  "st": {
+   "0": {
+    "src": "assets/stage/cr_instantbuy_0_1p7.webp",
+    "s": "assets/stage/cr_instantbuy_0_1p7.s.webp",
+    "at": 1.7,
+    "ar": 1.7778,
+    "c": "#e18c61",
+    "from": "assets/v/cr_instantbuy.mp4"
+   },
+   "1": {
+    "src": "assets/stage/cr_instantbuy_1_1p7.webp",
+    "s": "assets/stage/cr_instantbuy_1_1p7.s.webp",
+    "at": 1.7,
+    "ar": 0.5639,
+    "c": "#de926c",
+    "from": "assets/v/cr_instantbuy-2.mp4"
+   },
+   "2": {
+    "src": "assets/stage/cr_instantbuy_2_1p7.webp",
+    "s": "assets/stage/cr_instantbuy_2_1p7.s.webp",
+    "at": 1.7,
+    "ar": 1.0,
+    "c": "#e3a98a",
+    "from": "assets/v/cr_instantbuy-3.mp4"
+   }
   }
  },
  "cr_keyword_images": {
@@ -1790,22 +2568,72 @@
    "srcset": "assets/thumb/af2f12087c-640.webp 640w, assets/thumb/af2f12087c-1280.webp 1280w",
    "from": "assets/img/kw/3f8be73ad1.jpg",
    "c": "#796852"
-  }
- },
- "aipp": {
-  "pw": 1280,
-  "ph": 720,
-  "wide": {
-   "src": "assets/shots/aipp-board_s.jpg",
-   "srcset": "assets/thumb/c6ee5d2678-640.webp 640w, assets/thumb/c6ee5d2678-1280.webp 1280w",
-   "from": "|assets/shots/aipp-board.jpg|",
-   "c": "#bdb7b5"
   },
-  "tall": {
-   "src": "assets/shots/aipp-board_s.jpg",
-   "srcset": "assets/thumb/c6ee5d2678-640.webp 640w, assets/thumb/c6ee5d2678-1280.webp 1280w",
-   "from": "assets/shots/aipp-board.jpg",
-   "c": "#bdb7b5"
+  "st": {
+   "0": {
+    "src": "assets/stage/cr_keyword_images_0_0.webp",
+    "s": "assets/stage/cr_keyword_images_0_0.s.webp",
+    "at": 0,
+    "ar": 0.75,
+    "c": "#786852",
+    "from": "assets/i/cr_keyword_images-1.jpg"
+   },
+   "1": {
+    "src": "assets/stage/cr_keyword_images_1_0.webp",
+    "s": "assets/stage/cr_keyword_images_1_0.s.webp",
+    "at": 0,
+    "ar": 0.75,
+    "c": "#796852",
+    "from": "assets/i/cr_keyword_images-2.png"
+   },
+   "2": {
+    "src": "assets/stage/cr_keyword_images_2_0.webp",
+    "s": "assets/stage/cr_keyword_images_2_0.s.webp",
+    "at": 0,
+    "ar": 0.75,
+    "c": "#796851",
+    "from": "assets/i/cr_keyword_images-3.png"
+   },
+   "3": {
+    "src": "assets/stage/cr_keyword_images_3_0.webp",
+    "s": "assets/stage/cr_keyword_images_3_0.s.webp",
+    "at": 0,
+    "ar": 0.6667,
+    "c": "#7b6e51",
+    "from": "assets/i/cr_keyword_images-4.png"
+   },
+   "4": {
+    "src": "assets/stage/cr_keyword_images_4_0.webp",
+    "s": "assets/stage/cr_keyword_images_4_0.s.webp",
+    "at": 0,
+    "ar": 1.0,
+    "c": "#816e53",
+    "from": "assets/i/cr_keyword_images-5.png"
+   },
+   "5": {
+    "src": "assets/stage/cr_keyword_images_5_0.webp",
+    "s": "assets/stage/cr_keyword_images_5_0.s.webp",
+    "at": 0,
+    "ar": 1.9108,
+    "c": "#887556",
+    "from": "assets/i/cr_keyword_images-6.png"
+   },
+   "6": {
+    "src": "assets/stage/cr_keyword_images_6_0.webp",
+    "s": "assets/stage/cr_keyword_images_6_0.s.webp",
+    "at": 0,
+    "ar": 2.0,
+    "c": "#877354",
+    "from": "assets/i/cr_keyword_images-7.png"
+   },
+   "7": {
+    "src": "assets/stage/cr_keyword_images_7_0.webp",
+    "s": "assets/stage/cr_keyword_images_7_0.s.webp",
+    "at": 0,
+    "ar": 1.5,
+    "c": "#8d7758",
+    "from": "assets/i/cr_keyword_images-8.png"
+   }
   }
  },
  "mg_laptop": {
@@ -1822,6 +2650,72 @@
    "srcset": "assets/thumb/28683561de-640.webp 640w, assets/thumb/28683561de-1280.webp 1280w",
    "from": "assets/poster/mg_laptop.jpg",
    "c": "#c5d0cc"
+  },
+  "st": {
+   "0": {
+    "src": "assets/stage/mg_laptop_0_0.webp",
+    "s": "assets/stage/mg_laptop_0_0.s.webp",
+    "at": 0,
+    "ar": 0.8,
+    "c": "#c4d0cc",
+    "from": "assets/i/mg_laptop-1.jpg"
+   },
+   "1": {
+    "src": "assets/stage/mg_laptop_1_0.webp",
+    "s": "assets/stage/mg_laptop_1_0.s.webp",
+    "at": 0,
+    "ar": 0.5639,
+    "c": "#d5ddda",
+    "from": "assets/i/mg_laptop-2.jpg"
+   },
+   "2": {
+    "src": "assets/stage/mg_laptop_2_0.webp",
+    "s": "assets/stage/mg_laptop_2_0.s.webp",
+    "at": 0,
+    "ar": 1.0,
+    "c": "#cacdcd",
+    "from": "assets/i/mg_laptop-3.jpg"
+   },
+   "3": {
+    "src": "assets/stage/mg_laptop_3_0.webp",
+    "s": "assets/stage/mg_laptop_3_0.s.webp",
+    "at": 0,
+    "ar": 0.8,
+    "c": "#cfc7c3",
+    "from": "assets/i/mg_laptop-4.jpg"
+   },
+   "4": {
+    "src": "assets/stage/mg_laptop_4_0.webp",
+    "s": "assets/stage/mg_laptop_4_0.s.webp",
+    "at": 0,
+    "ar": 0.5639,
+    "c": "#ddd7d4",
+    "from": "assets/i/mg_laptop-5.jpg"
+   },
+   "5": {
+    "src": "assets/stage/mg_laptop_5_0.webp",
+    "s": "assets/stage/mg_laptop_5_0.s.webp",
+    "at": 0,
+    "ar": 1.0,
+    "c": "#c8c6c7",
+    "from": "assets/i/mg_laptop-6.jpg"
+   },
+   "6": {
+    "src": "assets/stage/mg_laptop_6_0.webp",
+    "s": "assets/stage/mg_laptop_6_0.s.webp",
+    "at": 0,
+    "ar": 0.8,
+    "c": "#c2c9d0",
+    "from": "assets/i/mg_laptop-7.jpg"
+   },
+   "7": {
+    "src": "assets/stage/mg_laptop_7_0.webp",
+    "s": "assets/stage/mg_laptop_7_0.s.webp",
+    "at": 0,
+    "ar": 0.5639,
+    "c": "#d4d8dd",
+    "from": "assets/i/mg_laptop-8.jpg"
+   }
   }
  },
  "mg_group_community": {
@@ -1838,6 +2732,72 @@
    "srcset": "assets/thumb/f20cceca71-640.webp 640w, assets/thumb/f20cceca71-1280.webp 1280w",
    "from": "assets/poster/mg_group_community.jpg",
    "c": "#f6f6f6"
+  },
+  "st": {
+   "0": {
+    "src": "assets/stage/mg_group_community_0_0.webp",
+    "s": "assets/stage/mg_group_community_0_0.s.webp",
+    "at": 0,
+    "ar": 0.5639,
+    "c": "#f6f6f6",
+    "from": "assets/i/mg_group_community-1.jpg"
+   },
+   "1": {
+    "src": "assets/stage/mg_group_community_1_0.webp",
+    "s": "assets/stage/mg_group_community_1_0.s.webp",
+    "at": 0,
+    "ar": 0.5639,
+    "c": "#f6f6f5",
+    "from": "assets/i/mg_group_community-2.jpg"
+   },
+   "2": {
+    "src": "assets/stage/mg_group_community_2_0.webp",
+    "s": "assets/stage/mg_group_community_2_0.s.webp",
+    "at": 0,
+    "ar": 0.5639,
+    "c": "#f4f4f3",
+    "from": "assets/i/mg_group_community-3.jpg"
+   },
+   "3": {
+    "src": "assets/stage/mg_group_community_3_0.webp",
+    "s": "assets/stage/mg_group_community_3_0.s.webp",
+    "at": 0,
+    "ar": 0.5639,
+    "c": "#f4f4f4",
+    "from": "assets/i/mg_group_community-4.jpg"
+   },
+   "4": {
+    "src": "assets/stage/mg_group_community_4_0.webp",
+    "s": "assets/stage/mg_group_community_4_0.s.webp",
+    "at": 0,
+    "ar": 0.5639,
+    "c": "#cdc7c3",
+    "from": "assets/i/mg_group_community-5.jpg"
+   },
+   "5": {
+    "src": "assets/stage/mg_group_community_5_0.webp",
+    "s": "assets/stage/mg_group_community_5_0.s.webp",
+    "at": 0,
+    "ar": 0.5639,
+    "c": "#d8d3ca",
+    "from": "assets/i/mg_group_community-6.jpg"
+   },
+   "6": {
+    "src": "assets/stage/mg_group_community_6_0.webp",
+    "s": "assets/stage/mg_group_community_6_0.s.webp",
+    "at": 0,
+    "ar": 0.5639,
+    "c": "#d1c9ca",
+    "from": "assets/i/mg_group_community-7.jpg"
+   },
+   "7": {
+    "src": "assets/stage/mg_group_community_7_0.webp",
+    "s": "assets/stage/mg_group_community_7_0.s.webp",
+    "at": 0,
+    "ar": 0.5639,
+    "c": "#d9ccc0",
+    "from": "assets/i/mg_group_community-8.jpg"
+   }
   }
  },
  "sf_bogum": {
@@ -1915,6 +2875,32 @@
    "2": {
     "src": "assets/deck/sf_bogum_2_64p6.webp",
     "from": "assets/v/sf_bogum-3.sd.mp4@64.6"
+   }
+  },
+  "st": {
+   "0": {
+    "src": "assets/stage/sf_bogum_0_7p5.webp",
+    "s": "assets/stage/sf_bogum_0_7p5.s.webp",
+    "at": 7.5,
+    "ar": 0.5639,
+    "c": "#968d84",
+    "from": "assets/v/sf_bogum.mp4"
+   },
+   "1": {
+    "src": "assets/stage/sf_bogum_1_2p5.webp",
+    "s": "assets/stage/sf_bogum_1_2p5.s.webp",
+    "at": 2.5,
+    "ar": 0.5639,
+    "c": "#ada092",
+    "from": "assets/v/sf_bogum-2.mp4"
+   },
+   "2": {
+    "src": "assets/stage/sf_bogum_2_64p6.webp",
+    "s": "assets/stage/sf_bogum_2_64p6.s.webp",
+    "at": 64.6,
+    "ar": 0.5639,
+    "c": "#a99e97",
+    "from": "assets/v/sf_bogum-3.mp4"
    }
   }
  },
@@ -2016,6 +3002,56 @@
     "fh": 72,
     "from": "https://pf-media.hansy-dawn.workers.dev/biz-interview/biz-ep5.1012bf55.mp4"
    }
-  ]
+  ],
+  "st": {
+   "0": {
+    "src": "assets/stage/biz-interview_0_0.webp",
+    "s": "assets/stage/biz-interview_0_0.s.webp",
+    "at": 0.0,
+    "ar": 0.5639,
+    "c": "#585449",
+    "from": "https://pf-media.hansy-dawn.workers.dev/biz-interview/biz-teaser.47ad78ce.mp4"
+   },
+   "1": {
+    "src": "assets/stage/biz-interview_1_1.webp",
+    "s": "assets/stage/biz-interview_1_1.s.webp",
+    "at": 1.0,
+    "ar": 0.5639,
+    "c": "#805938",
+    "from": "https://pf-media.hansy-dawn.workers.dev/biz-interview/biz-ep1.47ce1648.mp4"
+   },
+   "2": {
+    "src": "assets/stage/biz-interview_2_1.webp",
+    "s": "assets/stage/biz-interview_2_1.s.webp",
+    "at": 1.0,
+    "ar": 0.5639,
+    "c": "#646a5f",
+    "from": "https://pf-media.hansy-dawn.workers.dev/biz-interview/biz-ep2.7f17e8ff.mp4"
+   },
+   "3": {
+    "src": "assets/stage/biz-interview_3_1.webp",
+    "s": "assets/stage/biz-interview_3_1.s.webp",
+    "at": 1.0,
+    "ar": 0.5639,
+    "c": "#a09b8a",
+    "from": "https://pf-media.hansy-dawn.workers.dev/biz-interview/biz-ep3.d8739ef6.mp4"
+   },
+   "4": {
+    "src": "assets/stage/biz-interview_4_1.webp",
+    "s": "assets/stage/biz-interview_4_1.s.webp",
+    "at": 1.0,
+    "ar": 0.5639,
+    "c": "#69635a",
+    "from": "https://pf-media.hansy-dawn.workers.dev/biz-interview/biz-ep4.68c85129.mp4"
+   },
+   "5": {
+    "src": "assets/stage/biz-interview_5_1.webp",
+    "s": "assets/stage/biz-interview_5_1.s.webp",
+    "at": 1.0,
+    "ar": 0.5639,
+    "c": "#94826c",
+    "from": "https://pf-media.hansy-dawn.workers.dev/biz-interview/biz-ep5.1012bf55.mp4"
+   }
+  }
  }
 }
