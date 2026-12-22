@@ -5058,14 +5058,14 @@
    "poster": "assets/fig/nd_m1p.jpg",
    "videos": [
     {
-     "label": "XPresso 군중 렌더 · 영상",
+     "label": "XPresso 군중 뷰포트 · 영상",
      "hd": "assets/v/eff_ae_c4d.mp4",
      "w": 1280,
      "h": 720,
      "dur": 2
     },
     {
-     "label": "XPresso 군중 뷰포트 · 영상",
+     "label": "XPresso 군중 렌더 · 영상",
      "hd": "assets/v/eff_ae_c4d-2.mp4",
      "w": 1280,
      "h": 720,

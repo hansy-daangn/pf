@@ -375,7 +375,7 @@
 <ol class="ls">${d.cards.map((x, k) => `<li><a href="?w=${esc(x.w.id)}${x.vi ? `&amp;v=${x.vi}` : ''}" data-i="${k}"><b>${esc(x.t)}${x.s ? `<small>${esc(x.s)}</small>` : ''}</b><span class="vw" data-ig="${esc(x.v.ig || '')}">${fmtT(x.v.dur)}</span></a></li>`).join('')}${[...new Set(d.cards.map(x => x.w))].flatMap(w => (w.media || {}).more || []).map(v => `<li><a class="ext" href="${esc(v.src)}" target="_blank" rel="noopener"><b>${esc(v.label)}<small>인스타그램에서 보기 ↗</small></b><span class="vw" data-ig="${esc(v.ig || '')}"></span></a></li>`).join('')}</ol><p class="src" hidden data-w="${esc([...new Set(d.cards.map(x => x.w.id))].join(' '))}"></p></div>${fan(d, true)}</div></section>`;
     const small = d => `<article>${fan(d, false)}<h3>${esc(d.title)}<small>${d.cards.length}편</small></h3><p class="one" data-one="${esc(d.one)}">${esc(d.one)}</p></article>`;
     const pick = w => { const v = vidsOf(w)[0], x = (S.X[w.id] || {}).tall, src = x && x.from === posterOf(w) && x.srcset ? x.srcset.split(', ').map(s => url(s.split(' ')[0]) + ' ' + s.split(' ')[1]).join(', ') : '';
-      return `<a class="pc" href="?w=${esc(w.id)}" data-id="${esc(w.id)}" style="--ar:${arOf(w)}"><span class="fa"><img src="${esc(url(posterOf(w)))}"${src ? ` srcset="${esc(src)}" sizes="${Math.round(442 * arOf(w))}px"` : ''} alt="" loading="lazy"></span><b>${esc(w.title)}</b><small>${esc((w.copy || {}).one || w.type || '')}</small></a>`; };
+      return `<a class="pc" href="?w=${esc(w.id)}" data-id="${esc(w.id)}" style="--ar:${arOf(w)}"><span class="fa"><img src="${esc(url(posterOf(w)))}"${src ? ` srcset="${esc(src)}" sizes="${Math.round(442 * arOf(w))}px"` : ''} alt="" loading="lazy"></span><b>${esc(short(w))}</b><small>${esc((w.copy || {}).one || w.type || '')}</small></a>`; };
     let ac = null, io = null, live = null;   // live: 지금 재생 중인 {host, v}
     const stop = () => { if (!live) return; const v = live.v; live = null; v.classList.remove('on'); setTimeout(() => killVideo(v), 220); };
     const play = (host, x, at, end = 0) => {   // end: 그 초에서 처음으로(가만히 있을 때 대표 구간만 반복) — 올리면 풀려서 끝까지
@@ -862,7 +862,7 @@
     };
     const render = w => {
       const kind = kindOf(w), vs = vidsOf(w), poster = posterOf(w); vi = 0;
-      el.h1.innerHTML = nb(w.title); el.s.textContent = [w.type, w.dur, w.period || w.year].filter(Boolean).join(' · ');
+      { const [a, ...b] = String(w.title).split(' — '); el.h1.innerHTML = nb(a) + (b.length ? `<small>${nb(b.join(' '))}</small>` : ''); } el.s.textContent = [w.type, w.dur, w.period || w.year].filter(Boolean).join(' · ');
       el.crumb.innerHTML = `<b>${esc((w.kinds || []).map(k => KINDS[k]).filter(Boolean).join(' · ') || '작업')}</b>`;
       el.pos.textContent = queue.length > 1 ? `${String(idx + 1).padStart(2, '0')} / ${String(queue.length).padStart(2, '0')}` : '';
       el.bg.style.backgroundImage = poster ? `url('${url(poster)}')` : 'none';

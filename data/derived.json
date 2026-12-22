@@ -320,22 +320,22 @@
    "src": "assets/tool/previz-studio.mp4",
    "img": "assets/tool/previz-studio.jpg",
    "data": "assets/tool/previz-studio.json",
-   "dur": 21.62,
+   "dur": 19.81,
    "caps": [
     [
-     0.002,
+     0.003,
      "가게를 돌려 보며 자리 잡기"
     ],
     [
-     7.214,
+     5.476,
      "폰 카메라 시점으로"
     ],
     [
-     9.716,
+     8.026,
      "렌즈·높이 맞추기"
     ],
     [
-     15.853,
+     14.04,
      "장면마다 구도 저장"
     ]
    ]

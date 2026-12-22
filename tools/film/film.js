@@ -16,7 +16,7 @@ async function film(b, id) {
   const mv = async (t, ms = 650) => { const to = await at(t), fr = pos, s = Date.now(); for (;;) { const k = Math.min(1, (Date.now() - s) / (ms * X)), e = ease(k); pos = [fr[0] + (to[0] - fr[0]) * e, fr[1] + (to[1] - fr[1]) * e]; await put(); if (k >= 1) break; await sleep(14); } };
   const api = { g, W, H, sleep: hold, mv, cap: x => caps.push([now(), x]),
     click: async (t, ms) => { await mv(t, ms); await hold(90); clk.push(now()); await g.mouse.down(); await sleep(60); await g.mouse.up(); await hold(350); },
-    drag: async (a, z, ms = 1100) => { await mv(a); clk.push(now()); await g.mouse.down(); await mv(z, ms); await g.mouse.up(); await hold(200); },
+    drag: async (a, z, ms = 1100, button = 'left') => { await mv(a); clk.push(now()); await g.mouse.down({ button }); await mv(z, ms); await g.mouse.up({ button }); await hold(200); },
     slide: async (sel, f, ms = 900) => { const r = await g.locator(sel).first().boundingBox(), v = await g.locator(sel).first().evaluate(e => (e.value - e.min) / (e.max - e.min)); const x = k => r.x + 8 + (r.width - 16) * k; await mv([x(v), r.y + r.height / 2]); clk.push(now()); await g.mouse.down(); await mv([x(f), r.y + r.height / 2], ms); await g.mouse.up(); await hold(200); },
     type: async (x, d = 65) => { await g.keyboard.type(x, { delay: d * X }); await hold(250); },
     wheel: async (dy, ms = 900) => { const n = Math.round(ms * X / 30); for (let i = 0; i < n; i++) { await g.mouse.wheel(0, dy / n); await sleep(30); } await hold(200); } };

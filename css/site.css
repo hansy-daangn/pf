@@ -1253,3 +1253,6 @@ body:not([data-stage="2"]) .cv :is(.pf3,.cvt){display:none}
 .cv .cvt img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--s05);transition:opacity var(--d-micro)}
 .cv .cvt:hover img{opacity:.8}
 .cv .pz{margin-left:var(--s05)}
+
+/* 상영관 제목: 이름 크게, 설명은 아랫줄 */
+.theater .meta h1 small{display:block;margin-top:4px;font-size:var(--t-h);font-weight:500;letter-spacing:-.01em;line-height:1.35;color:inherit;opacity:.72}

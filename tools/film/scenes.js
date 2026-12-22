@@ -9,9 +9,9 @@ module.exports = {
     cap('전체 소재를 등급으로'); await click(g.locator('button:visible', { hasText: /^분석$/ }).first(), 600); await click(g.getByText('전체 목록', { exact: true }), 400); await wheel(-3000, 300); await sleep(700); await wheel(380, 900); await sleep(600);
     const gal = g.getByText('갤러리뷰', { exact: true }).first(); if (await gal.count()) { await wheel(-600, 400); cap('갤러리로 한눈에'); await click(gal, 600); await sleep(1800); } } },
   'previz-studio': { url: D + 'bakery-previz/index.html', slow: 5, warm: 7000, poster: 2.4, run: async ({ mv, click, drag, slide, cap, sleep }) => {
-    cap('가게를 돌려 보며 자리 잡기'); await drag([700, 380], [960, 430], 1700); await drag([960, 430], [720, 360], 1500); await sleep(200);
+    cap('가게를 돌려 보며 자리 잡기'); await drag([700, 380], [960, 430], 1700, 'right'); await drag([960, 430], [720, 360], 1500, 'right'); await sleep(200);
     cap('폰 카메라 시점으로'); await click('#mCam', 700); await sleep(900);
-    cap('렌즈·높이 맞추기'); await slide('#lens', .55, 1200); await slide('#hgt', .62, 1200); await sleep(400);
+    cap('렌즈·높이 맞추기'); await slide('#lens', .42, 1200); await slide('#hgt', .4, 1000); await sleep(400);
     cap('장면마다 구도 저장'); await click('button.shot >> nth=1', 700); await sleep(1100); await click('button.shot >> nth=2', 500); await sleep(1300); } },
   creativenamer: { url: X + 'Renamer/', w: 1440, warm: 4500, poster: .3, before: async g => { await g.evaluate(() => { const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; return new Promise(r => c.toBlob(b => { const d = new DataTransfer(); ['최종_진짜최종.png', '배너 수정본(2).png', 'untitled-1.png'].forEach(n => d.items.add(new File([b], n, { type: 'image/png' }))); const t = [...document.querySelectorAll('*')].filter(e => /파일을 여기로 끌어오세요/.test(e.textContent)).pop(); ['dragenter', 'dragover', 'drop'].forEach(k => t.dispatchEvent(new DragEvent(k, { bubbles: true, cancelable: true, dataTransfer: d }))); r(); })); }); await g.waitForTimeout(1200); },
     run: async ({ g, mv, click, type, cap, sleep, wheel }) => {
