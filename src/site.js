@@ -389,13 +389,13 @@
       root.innerHTML = big.map(large).join('') + (P.length ? `<section class="pk" aria-labelledby="pk-h"><div class="wrap"><h2 id="pk-h">${esc(S.H.repTitle || '대표 작업')}</h2><div class="jr">${P.map(pick).join('')}</div></div></section>` : '') + (sm.length ? `<section class="dkg" aria-labelledby="dkg-h"><div class="wrap"><h2 id="dkg-h">캠페인</h2><div class="g">${sm.map(small).join('')}</div></div></section>` : '');
       const inView = new Map(), ctl = [];
       $$('.fan', root).forEach(f => {
-        const d = L.find(x => x.id === f.dataset.deck), box = f.closest('section.dk,article'), ls = $$('.ls a:not(.ext)', box), fc = $$('.fc', f), one = $('.one[data-one]', box), l = d.size === 'l'; let at = -1, want = -1, t = 0;
+        const d = L.find(x => x.id === f.dataset.deck), box = f.closest('section.dk,article'), ls = $$('.ls a:not(.ext)', box), fc = $$('.fc', f), one = $('.one[data-one]', box), l = d.size === 'l'; let at = -1, want = -1, t = 0, front = 0;   // front: 맨 앞 카드 — 놓아도 마지막에 고른 카드가 앞에 남음(접히면서 겹 순서가 바뀌면 깜빡여 보임)
         const seg = c => c.vi === 0 && (c.w.media || {}).billboard ? segOf(c.w) : [0, 0], start = c => seg(c)[0];
-        const mark = i => { if (at === i) return; at = i; fc.forEach((c, k) => { c.classList.toggle('at', k === i); c.classList.toggle('lf', i > k); i < 0 ? c.style.removeProperty('--z') : c.style.setProperty('--z', 20 - Math.abs(k - i)); });   // 고른 카드가 맨 앞, 멀어질수록 한 겹씩 뒤로
+        const mark = i => { if (at === i) return; at = i; fc.forEach((c, k) => { c.classList.toggle('at', k === i); if (i < 0) return; c.classList.toggle('lf', i > k); c.style.setProperty('--z', 20 - Math.abs(k - i)); }); if (i >= 0) front = i;   // 고른 카드가 맨 앞, 멀어질수록 한 겹씩 뒤로
           ls.forEach((b, k) => b.classList.toggle('at', k === i)); if (one) one.textContent = i < 0 ? one.dataset.one : d.cards[i].t; };
         const on = i => { want = i; f.classList.add('on'); mark(i); play(fc[i], d.cards[i].v, start(d.cards[i])); };
-        const rest = () => { clearTimeout(t); want = -1; f.classList.remove('on'); mark(-1); if (live && f.contains(live.host)) stop(); idle(); };
-        const idle = () => { if (l && inView.get(f) > .6) play(fc[0], d.cards[0].v, ...seg(d.cards[0])); };   // 큰 묶음은 가만히 있어도 맨 앞 한 편이 무음 재생
+        const rest = () => { clearTimeout(t); want = -1; f.classList.remove('on'); mark(-1); if (live && f.contains(live.host) && !(l && live.host === fc[front])) stop(); if (!live) idle(); };   // 큰 묶음은 보던 영상을 끊지 않고 이어서
+        const idle = () => { if (l && inView.get(f) > .6) play(fc[front], d.cards[front].v, ...seg(d.cards[front])); };   // 큰 묶음은 가만히 있어도 맨 앞 한 편이 무음 재생
         const go = i => { const c = d.cards[i]; Theater.open(c.w.id, { queue: order, autoplay: true, ...(c.vi ? { vi: c.vi } : {}) }); };
         const soon = i => { if (want === i) return; want = i; clearTimeout(t); const first = at < 0; f.classList.add('on'); if (first) mark(i); t = setTimeout(() => on(i), first ? 60 : 90); };   // 겹 순서는 펼침과 동시에. 옆 카드로 옮길 때만 잠깐 기다려 스치는 건 무시
         if (HOVER) { fc.forEach((c, i) => c.addEventListener('pointermove', e => (e.movementX || e.movementY || at < 0) && soon(i), sig));   // 포인터가 가만히 있는데 카드가 밑으로 지나간 건 고른 게 아님
