@@ -9,6 +9,10 @@ def curl(*a, inp=None):
     r = subprocess.run(['curl', '-sS', '--retry', '4', '--retry-all-errors', *a], input=inp, capture_output=True)
     if r.returncode: raise RuntimeError(r.stderr.decode()[-300:])
     return r.stdout
+def last(b):   # curl이 재시도하면 실패 응답과 성공 응답이 이어 붙어 나옴 → 마지막 JSON만
+    s, r, d = b.decode().strip(), {}, json.JSONDecoder()
+    while s: r, n = d.raw_decode(s); s = s[n:].lstrip()
+    return r
 def put(name, data): 
     r = curl('-X', 'PUT', '-H', f'x-key: {KEY}', '--data-binary', '@-', f'{RELAY}/{run}/{name}', inp=data); assert r == b'ok', r[:200]
 if cmd == 'put':
@@ -24,7 +28,7 @@ def up(hashes):
             path, mime = files[h]; b = pathlib.Path(t) / h; b.write_bytes(base64.b64encode(pathlib.Path(path).read_bytes()))
             args += ['-F', f'{h}=@{b};type={mime};filename={h}']
         for k in range(5):
-            r = json.loads(curl('-X', 'POST', '-H', f"Authorization: Bearer {ses['jwt']}", *args, f'https://api.cloudflare.com/client/v4/accounts/{acct}/workers/assets/upload?base64=true') or b'{}')
+            r = last(curl('-X', 'POST', '-H', f"Authorization: Bearer {ses['jwt']}", *args, f'https://api.cloudflare.com/client/v4/accounts/{acct}/workers/assets/upload?base64=true'))
             if r.get('success'): break
             time.sleep(2 ** k)
         else: raise RuntimeError(json.dumps(r)[:300])
