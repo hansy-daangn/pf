@@ -14,7 +14,7 @@ def e(s): return html.escape(str(s if s is not None else ''))
 def nb(s): return ' '.join(f'<span class="nb">{e(x)}</span>' for x in str(s).split(' '))
 GROUPS = {'performance': '퍼포먼스 소재', 'tools': '도구 · 자동화', 'ai': 'AI 생성', 'research': '기획 · 리서치', 'personal': '개인 작업'}
 KINDS = {'3d': '3D 영상', 'ai': 'AI 영상', 'motion': '모션 영상', 'owned': '온드 콘텐츠', 'image': '이미지 소재', 'personal': '개인 작업', 'tools': '도구 · 자동화'}
-SITE = 'https://hansy-daangn.github.io/pf/'
+SITE = 'https://pf.hansy-dawn.workers.dev/'
 EMAIL = R.get('email', '')
 # 원격 영상(pf-media 등 https://…)도 파생 이미지·음량 측정을 하도록 한 번 받아 .cache/remote 에 둔다(깃 제외)
 _RC = REPO / '.cache' / 'remote'
@@ -190,6 +190,17 @@ for _w in W:
     if feat_video(_w): _x['bb'] = {'src': bb_poster(_w), 'from': sig_bb(_w)}
     _f = film(_w)
     if any(_f): _x['film'] = _f
+for _d in H.get('decks') or []:   # 홈 캠페인 묶음 카드 표지: 영상마다 만든 표지(thumb)가 있으면 그것, 없으면 at 초의 프레임 → assets/deck/<id>_<번호>.webp
+    for _c in _d.get('cards') or []:
+        _w = BY.get(_c['w']); _k = _c.get('v', 0); _v = (videos(_w) if _w else [])[_k:_k + 1]
+        if not _v or (_v[0].get('thumb') and 'at' not in _c): continue
+        _v = _v[0]; _from = f"{_v.get('sd') or _v['hd']}@{_c.get('at', '')}"; _rel = f"assets/deck/{_c['w']}_{_k}_{_c.get('at', 0):g}".replace('.', 'p') + '.webp'
+        if not (REPO / _rel).exists():
+            (REPO / 'assets/deck').mkdir(parents=True, exist_ok=True)
+            for _old in (REPO / 'assets/deck').glob(f"{_c['w']}_{_k}_*.webp"): _old.unlink()
+            _r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(_c.get('at', 0)), '-i', str(local(_v['hd'])), '-frames:v', '1', '-vf', "scale='if(gt(iw,ih),min(1440,iw),min(800,iw))':-2", '-quality', '84', str(REPO / _rel)], capture_output=True, text=True)
+            if _r.returncode: print('deck cover fail', _rel, _r.stderr[-150:]); continue
+        X[_w['id']].setdefault('dk', {})[str(_k)] = {'src': _rel, 'from': _from}
 W.sort(key=prio)
 def is_video(p): return bool(p) and str(p).lower().endswith(('.mp4', '.webm', '.mov'))
 
@@ -242,10 +253,11 @@ SPECRULES = '<script type="speculationrules">{"prerender":[{"source":"document",
 WHO = '김한결 — 모션·3D로 광고 영상을 만들고, 성과를 읽는 도구까지 직접 만드는 디자이너'
 def noscript(items):
     return '<noscript><ul class="wrap">' + ''.join(f'<li><a href="w/{e(w["id"])}.html">{e(w["title"])}</a></li>' for w in items) + '</ul></noscript>'
+INTRO = f'<section class="intro wrap"><h1>{e(R.get("tagline", WHO))}</h1><p>김한결 Hansy · 당근 마케팅 디자이너 · 모션 3D AI</p></section><div class="decks"></div>'
 def home(edit=False):
     feat0 = next((BY[i] for i in H.get('billboard') or [] if i in BY), None)
     body = f'''<body class="home" data-base="./"{' data-edit="1"' if edit else ''}>{nav('index.html')}<main>
-<section class="feat" aria-label="피처드 작업"></section><div class="rows"></div>{noscript(W)}
+{INTRO if not edit else ''}<section class="feat" aria-label="피처드 작업"></section><div class="rows"></div>{noscript(W)}
 </main>{foot()}{tail('<script src="js/key.js"></script><script src="js/edit.js" defer></script>' if edit else '', edit)}'''
     h = head('Hansy — 김한결 · 모션 · 3D · AI · 도구', WHO, '', poster(feat0) if feat0 else None, 'width=device-width,initial-scale=1,viewport-fit=cover' if edit else VP())
     if edit: h = h.replace('<meta charset="utf-8">', '<meta charset="utf-8"><base href="../"><meta name="robots" content="noindex">', 1).replace('<link rel="stylesheet" href="css/site.css">', '<link rel="stylesheet" href="css/site.css"><link rel="stylesheet" href="css/edit.css">')
@@ -344,8 +356,8 @@ for w in W:
 <meta http-equiv="refresh" content="0;url=../works.html?w={e(w["id"])}"></head><body><a href="../works.html?w={e(w["id"])}">{e(w["title"])}</a><script>location.replace('../works.html?w={e(w["id"])}'+(location.search?'&'+location.search.slice(1):''))</script></body></html>''', encoding='utf-8')
 urls = ['', 'works.html', 'tools.html', 'resume.html'] + [f"w/{w['id']}.html" for w in W if has_media(w)]
 (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{SITE}{u}</loc></url>' for u in urls) + '</urlset>\n', encoding='utf-8')
-(OUT/'robots.txt').write_text(f'User-agent: *\nDisallow: /pf/edit/\nDisallow: /pf/design/\nDisallow: /pf/upload/\nSitemap: {SITE}sitemap.xml\n', encoding='utf-8')
-(OUT/'404.html').write_text(head('페이지를 찾을 수 없음 — Hansy', '김한결 포트폴리오', '404.html').replace('href="css/site.css"', 'href="/pf/css/site.css"') + f'''<body{BODY_ATTR}><main><div class="wrap sec"><h1 class="pg-h">페이지를 찾을 수 없습니다</h1><p><a class="btn" href="/pf/">홈으로</a></p></div></main></body></html>''', encoding='utf-8')
+(OUT/'robots.txt').write_text(f'User-agent: *\nDisallow: /edit/\nDisallow: /design/\nDisallow: /upload/\nSitemap: {SITE}sitemap.xml\n', encoding='utf-8')
+(OUT/'404.html').write_text(head('페이지를 찾을 수 없음 — Hansy', '김한결 포트폴리오', '404.html').replace('href="css/site.css"', 'href="/css/site.css"') + f'''<body{BODY_ATTR}><main><div class="wrap sec"><h1 class="pg-h">페이지를 찾을 수 없습니다</h1><p><a class="btn" href="/">홈으로</a></p></div></main></body></html>''', encoding='utf-8')
 def files(w):
     m = w.get('media') or {}
     yield poster(w)

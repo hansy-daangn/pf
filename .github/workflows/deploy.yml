@@ -1,4 +1,5 @@
-name: Deploy portfolio to GitHub Pages
+# 사이트 본체는 Cloudflare(https://pf.hansy-dawn.workers.dev/, deploy/README.md). 여기서는 옛 주소를 새 주소로 넘기는 페이지만 게시한다.
+name: Redirect old GitHub Pages to Cloudflare
 
 on:
   push:
@@ -23,14 +24,14 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Embed latest data (편집기 저장 내용을 페이지에 반영)
-        run: python3 src/embed.py || true
+      - name: Build redirect pages (경로·쿼리·해시 유지)
+        run: python3 deploy/redirect.py _site
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
-      - name: Deploy to GitHub Pages
+          path: '_site'
+      - name: Deploy redirects to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

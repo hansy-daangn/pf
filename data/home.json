@@ -43,5 +43,180 @@
    "id": "r-personal"
   }
  ],
- "_help": "billboard=피처드 순서, rep=대표 작업 순서(repTitle=줄 이름, repHidden=숨김), rows=홈 재생목록(title·ids 또는 kind, hidden=숨김). 도구(group tools)는 홈·작업 탭에 안 나옴. 편집은 /edit/에서."
+ "_help": "billboard=피처드 순서, rep=대표 작업 순서(repTitle=줄 이름, repHidden=숨김), rows=홈 재생목록(title·ids 또는 kind, hidden=숨김). 도구(group tools)는 홈·작업 탭에 안 나옴. 편집은 /edit/에서. decks=홈 캠페인 묶음(v2, 순서대로 · size l=맨 위 크게 · cards: w 작품 id, v 영상 번호, t 이름, at 표지로 쓸 초, sx 표지를 오른쪽으로 미는 %). 3편 이상일 때만 묶음(찐당근만 예외). 묶음에 안 든 billboard 작품은 「대표 작업」에 크게 나옴.",
+ "decks": [
+  {
+   "id": "jjin",
+   "size": "l",
+   "title": "찐당근 캠페인",
+   "one": "이웃은 진짜 가게를 알아보는 법. 동네 가게 후기와 단골을 알린 3D 모션 광고",
+   "cards": [
+    {
+     "w": "td_review2605",
+     "v": 0,
+     "t": "후기 작성 편",
+     "at": 0.7
+    },
+    {
+     "w": "mg_bizreview",
+     "v": 0,
+     "t": "단골 지원금 편",
+     "at": 15.8,
+     "sx": 24
+    }
+   ]
+  },
+  {
+   "id": "open",
+   "size": "l",
+   "title": "개업 패키지 캠페인",
+   "one": "「장사, 처음엔 다 그래」 자리 잡은 사장님이 처음 장사하던 나에게 거는 전화 한 통",
+   "cards": [
+    {
+     "w": "biz-interview",
+     "v": 0
+    },
+    {
+     "w": "biz-interview",
+     "v": 1
+    },
+    {
+     "w": "biz-interview",
+     "v": 2
+    },
+    {
+     "w": "biz-interview",
+     "v": 3
+    },
+    {
+     "w": "biz-interview",
+     "v": 4
+    }
+   ]
+  },
+  {
+   "id": "nayeon",
+   "title": "나연 생일파티 모임",
+   "one": "TWICE 나연과 함께한 당근모임 캠페인. 티저부터 현장 스케치까지",
+   "cards": [
+    {
+     "w": "nayeon-campaign",
+     "v": 0,
+     "t": "티저",
+     "at": 0.6
+    },
+    {
+     "w": "nayeon-campaign",
+     "v": 1,
+     "t": "응모 안내",
+     "at": 0.4
+    },
+    {
+     "w": "nayeon-campaign",
+     "v": 3,
+     "t": "현장 스케치",
+     "at": 45
+    }
+   ]
+  },
+  {
+   "id": "bogum",
+   "title": "박보검 닮은 카페 사장님",
+   "one": "카페 사장님을 주인공으로 한 실사 숏폼",
+   "cards": [
+    {
+     "w": "sf_bogum",
+     "v": 0,
+     "t": "박보검 닮은 사장님",
+     "at": 7.5
+    },
+    {
+     "w": "sf_bogum",
+     "v": 1,
+     "t": "후기 손님 청음회",
+     "at": 2.5
+    },
+    {
+     "w": "sf_bogum",
+     "v": 2,
+     "t": "부캐 인터뷰",
+     "at": 64.6
+    }
+   ]
+  },
+  {
+   "id": "keyword",
+   "title": "당근가 키워드",
+   "one": "익스프레션 템플릿 하나로 시즌마다 바꿔 만든 모션 광고",
+   "cards": [
+    {
+     "w": "mg_keyword_spring",
+     "v": 0,
+     "t": "봄 중고거래",
+     "at": 1.6
+    },
+    {
+     "w": "mg_keyword_chuseok",
+     "v": 0,
+     "t": "추석 인기템",
+     "at": 1.7
+    },
+    {
+     "w": "cr_instantbuy",
+     "v": 1,
+     "t": "바로구매",
+     "at": 1.7
+    },
+    {
+     "w": "mg_keyword_spring",
+     "v": 2,
+     "t": "가을 필수템",
+     "at": 1.2
+    }
+   ]
+  },
+  {
+   "id": "10y",
+   "title": "당근을 만나고 달라진 일상",
+   "one": "당근 10주년. 중고거래·알바·모임으로 달라진 이웃의 이야기",
+   "cards": [
+    {
+     "w": "cr_10y",
+     "v": 0,
+     "t": "중고거래 · 드럼",
+     "at": 5
+    },
+    {
+     "w": "cr_10y",
+     "v": 1,
+     "t": "중고거래 · 이사 정리",
+     "at": 18
+    },
+    {
+     "w": "cr_10y",
+     "v": 2,
+     "t": "중고거래 · 아이 준비물",
+     "at": 12.4
+    },
+    {
+     "w": "cr_10y",
+     "v": 3,
+     "t": "알바 · 제주",
+     "at": 14.4
+    },
+    {
+     "w": "cr_10y",
+     "v": 4,
+     "t": "알바 · 제주 짧은 버전",
+     "at": 16.8
+    },
+    {
+     "w": "cr_10y",
+     "v": 5,
+     "t": "모임",
+     "at": 2.9
+    }
+   ]
+  }
+ ]
 }

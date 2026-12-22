@@ -299,7 +299,7 @@ def build():
     desc = 'AI로 영상을 만들고, 같은 품질로 다시 만드는 방법까지 남깁니다. AI 영상 5작품, 프롬프트 템플릿과 생성 도구, 인터뷰 시리즈 제작 과정.'
     o.append(f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=1200"><meta name="color-scheme" content="light only"><meta name="robots" content="noindex,nofollow">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">
-<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="https://hansy-daangn.github.io/pf/assets/poster/local-runners-teaser.jpg"><meta property="og:type" content="website">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="https://pf.hansy-dawn.workers.dev/assets/poster/local-runners-teaser.jpg"><meta property="og:type" content="website">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%230e0e10%22/%3E%3Crect x=%228%22 y=%2213%22 width=%2216%22 height=%226%22 fill=%22%23cc1433%22/%3E%3C/svg%3E">
 <style>{CSS}</style></head><body>
@@ -403,7 +403,7 @@ def build():
     out = REPO / 'naver' / 'index.html'
     out.parent.mkdir(exist_ok=True)
     out.write_text(''.join(o), encoding='utf-8')
-    (REPO / 'naver.html').write_text('<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=naver/"><link rel="canonical" href="https://hansy-daangn.github.io/pf/naver/"><title>이동 중…</title></head><body><a href="naver/">naver/로 이동</a></body></html>', encoding='utf-8')
+    (REPO / 'naver.html').write_text('<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=naver/"><link rel="canonical" href="https://pf.hansy-dawn.workers.dev/naver/"><title>이동 중…</title></head><body><a href="naver/">naver/로 이동</a></body></html>', encoding='utf-8')
     print('written', out, out.stat().st_size)
 
 
