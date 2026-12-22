@@ -1059,3 +1059,85 @@ body[data-navhide="2"]:has(.nav.hide:not(:focus-within)) .cvw > .cv > .idc{top:v
   .theater .story .sstat b{font-size:var(--t-h)}
   .theater .story[data-v="4"] .sst h4{flex-direction:row-reverse;justify-content:flex-end;align-items:baseline;gap:var(--s1)}
 }
+
+/* ===== 87-deck.css ===== */
+/* deck — 홈 구성. 1 피처드 한 편 + 줄(v1) · 2 캠페인 묶음
+   묶음(.fan) = 겹쳐 놓은 카드 n장. 평소엔 조금 기울어 겹쳐 있고, 올리면 옆으로 펼쳐지되 끝까지 떼어 놓지는 않음.
+   자리 계산: x = 순서 × --st(간격). 간격만 --rest ↔ --open 으로 바뀌고 transform 하나로 움직임 */
+body:not([data-deck="2"]) :is(.intro,.decks){display:none}
+body[data-deck="2"]:not([data-edit="1"]) .feat{display:none}
+
+/* 첫 줄: 누가 무엇을 하는지 */
+.intro{padding-top:calc(var(--nav-h) + var(--s5));display:flex;align-items:baseline;justify-content:space-between;gap:var(--s5);flex-wrap:wrap}
+.intro h1{font-size:var(--t-title);font-weight:700;letter-spacing:-.03em;line-height:1.2;text-wrap:balance}
+.intro p{font-size:var(--t-sm);color:var(--ink-2)}
+
+.dk{padding-top:var(--s5)}
+.dk + .dk{padding-top:var(--s8)}
+.dk h2,.dkg h3{font-weight:700;letter-spacing:-.03em;line-height:1.2;text-wrap:balance}
+.dk .one,.dkg .one{color:var(--ink-2);text-wrap:pretty}
+
+/* ---- 묶음 ---- */
+.fan{--rot:2.4deg;--lift:3px;--st:var(--rest);position:relative;container-type:inline-size;height:calc(var(--ch) + var(--s5));margin-block:var(--s1);cursor:pointer}
+.fan .in{position:absolute;inset:0;--open:min(calc((100cqw - var(--cw) - 36px) / (var(--n) - 1)),calc(var(--cw) * .82));--rest:min(calc(var(--open) * .42),calc(var(--cw) * .42));--st:var(--rest)}
+.fan:is(.on,:focus-within) .in{--st:var(--open);--rot:1deg;--lift:1px}
+.fc{display:block;-webkit-tap-highlight-color:transparent;touch-action:manipulation;position:absolute;top:var(--s2);left:0;width:calc(var(--ch) * var(--ar));height:var(--ch);padding:0;border-radius:var(--r);
+  transform-origin:50% 100%;transform:translate3d(calc(var(--i) * var(--st) + 12px),calc(var(--a) * var(--lift)),0) rotate(calc(var(--k) * var(--rot)));
+  transition:transform calc(var(--dur) * 1.1) var(--ease);z-index:calc(20 - var(--i));will-change:transform}
+.fan.c .fc{left:50%;transform:translate3d(calc(-50% + var(--k) * var(--st)),calc(var(--a) * var(--lift)),0) rotate(calc(var(--k) * var(--rot)))}
+.fc .fa{position:absolute;inset:0;border-radius:inherit;overflow:hidden;background:var(--c,var(--ink-3));box-shadow:0 1px 2px color-mix(in oklab,var(--ink) 16%,transparent),0 10px 28px color-mix(in oklab,var(--ink) 18%,transparent);transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+.fc .fa:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--ink) 9%,transparent);pointer-events:none}
+.fc :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fc img[style]{transform:translateX(var(--sx,0))}
+.fc video{opacity:0;transition:opacity var(--d-half) var(--ease)}.fc video.on{opacity:1}
+.fan.on .fc.at{z-index:30}
+.fan.on .fc.at .fa{transform:translateY(calc(var(--s1) * -1)) scale(1.02);box-shadow:0 2px 4px color-mix(in oklab,var(--ink) 16%,transparent),0 20px 48px color-mix(in oklab,var(--ink) 28%,transparent)}
+.fc:active .fa{transform:scale(.985)!important}
+.fc:focus-visible{outline:0}.fc:focus-visible .fa{outline:2px solid var(--acc);outline-offset:3px}
+
+/* ---- 큰 묶음: 왼쪽 이름·편 목록 | 오른쪽 카드 ---- */
+.dk .bx{display:grid;grid-template-columns:minmax(0,336px) minmax(0,1fr);gap:var(--s5);align-items:center}
+.dk h2{font-size:var(--t-disp)}
+.dk .one{margin-top:var(--s1);line-height:1.5}
+.dk .ls{list-style:none;margin:var(--s3) calc(var(--s2) * -1) 0}
+.dk .ls a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:0 var(--s2);width:100%;padding:var(--s1) var(--s2);min-height:var(--s5);border-radius:var(--s2);text-align:left;font-size:var(--t-sm);color:var(--ink-2);transition:background var(--d-micro) var(--ease),color var(--d-micro) var(--ease)}
+.dk .ls b{font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dk .ls b small{font-size:var(--t-micro);font-weight:400;color:var(--ink-2);margin-left:var(--s1)}
+.dk .ls a.at{background:var(--ink-4)}
+.dk .ls .vw{font-variant-numeric:tabular-nums}
+.dk .src{font-size:var(--t-micro);color:var(--ink-2);margin-top:var(--s1)}
+
+/* ---- 대표 작업: 원비율 그대로 한 줄 맞춤(높이가 같고 폭이 비율대로) ---- */
+.pk{padding-top:var(--s13)}
+.pk h2,.dkg h2{font-size:var(--t-h);font-weight:700;letter-spacing:-.02em;margin-bottom:var(--s2)}
+.pk .jr{display:flex;align-items:flex-start;gap:var(--s2)}
+.pc{display:block;flex:var(--ar) 1 0;min-width:0;text-align:left;padding:0}
+.pc .fa{position:relative;display:block;aspect-ratio:var(--ar);border-radius:var(--r);overflow:hidden;background:var(--c,var(--ink-3));box-shadow:var(--ring);transition:box-shadow var(--dur) var(--ease)}
+.pc :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pc video{opacity:0;transition:opacity var(--d-half) var(--ease)}.pc video.on{opacity:1}
+.pc:is(:hover,:focus-visible) .fa{box-shadow:var(--shadow-lg),var(--ring)}
+.pc:focus-visible{outline:0}.pc:focus-visible .fa{outline:2px solid var(--acc);outline-offset:3px}
+.pc b{display:block;margin-top:var(--s2);font-size:var(--t-body);font-weight:600;letter-spacing:-.01em;line-height:1.35}
+.pc small{display:block;margin-top:2px;font-size:var(--t-sm);color:var(--ink-2);line-height:1.4}
+
+/* ---- 작은 묶음 2열 ---- */
+.dkg{padding-top:var(--s13)}
+.dkg .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s8) var(--s5);align-items:end}
+.dkg h3{font-size:var(--t-h);margin-top:var(--s2);display:flex;align-items:baseline;gap:var(--s1)}
+.dkg h3 small{font-size:var(--t-sm);font-weight:400;letter-spacing:0;color:var(--ink-2)}
+.dkg .one{font-size:var(--t-sm);margin-top:var(--s05);min-height:1.5em}
+.dkg .fan{--rot:1.6deg}
+
+/* 다른 작업: 옆으로 넘기지 않고 한눈에 — 원비율 카드를 줄마다 폭에 맞춰 채움 */
+body[data-deck="2"]:not([data-edit="1"]) .rows > .row:first-child{padding-top:var(--s13)}
+.row[data-row="more"] .sc{flex-wrap:wrap;overflow:visible;margin-inline:0;padding-inline:0;gap:var(--s3) var(--s2)}
+.row[data-row="more"] .card.nat{flex:var(--ar) 1 var(--cw);width:auto;min-width:0;max-width:calc(var(--cw) * 1.16)}
+
+/* 줄(v2): 원비율 카드 — 높이가 같고 폭이 비율대로, 블러 채움 없음 */
+.card.nat{--h:232px;--cw:calc(var(--h) * var(--ar,1.78))}
+.card.nat .art{aspect-ratio:var(--ar,1.78)}
+.grid .card.nat{--h:220px;flex:var(--ar,1.78) 1 calc(var(--h) * var(--ar,1.78));width:auto;min-width:0;max-width:calc(var(--h) * 1.25 * var(--ar,1.78))}
+.grid:has(.card.nat){display:flex;flex-wrap:wrap;gap:var(--s3) var(--s2)}
+
+@media (max-width:900px){.dk .bx{grid-template-columns:minmax(0,1fr)}.dkg .g{grid-template-columns:minmax(0,1fr)}.pk .jr{overflow-x:auto}.pc{flex:none;width:calc(320px * var(--ar))}}
+@media (prefers-reduced-motion:reduce){.fc,.fc .fa{transition:none}}

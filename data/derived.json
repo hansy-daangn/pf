@@ -125,7 +125,13 @@
     "fh": 72,
     "from": "assets/v/td_review2605-3.mp4"
    }
-  ]
+  ],
+  "dk": {
+   "0": {
+    "src": "assets/deck/td_review2605_0_0p7.webp",
+    "from": "assets/v/td_review2605.sd.mp4@0.7"
+   }
+  }
  },
  "creativereporter": {
   "pw": 1280,
@@ -516,7 +522,17 @@
     "fh": 72,
     "from": "assets/v/mg_keyword_spring-3.mp4"
    }
-  ]
+  ],
+  "dk": {
+   "0": {
+    "src": "assets/deck/mg_keyword_spring_0_1p6.webp",
+    "from": "assets/v/mg_keyword_spring.mp4@1.6"
+   },
+   "2": {
+    "src": "assets/deck/mg_keyword_spring_2_1p2.webp",
+    "from": "assets/v/mg_keyword_spring-3.mp4@1.2"
+   }
+  }
  },
  "nayeon-campaign": {
   "pw": 1080,
@@ -592,7 +608,21 @@
     "fh": 72,
     "from": "assets/v/nayeon-campaign-4.mp4"
    }
-  ]
+  ],
+  "dk": {
+   "0": {
+    "src": "assets/deck/nayeon-campaign_0_0p6.webp",
+    "from": "assets/v/nayeon-campaign.sd.mp4@0.6"
+   },
+   "1": {
+    "src": "assets/deck/nayeon-campaign_1_0p4.webp",
+    "from": "assets/v/nayeon-campaign-2.sd.mp4@0.4"
+   },
+   "3": {
+    "src": "assets/deck/nayeon-campaign_3_45.webp",
+    "from": "assets/v/nayeon-campaign-4.sd.mp4@45"
+   }
+  }
  },
  "cr_10y": {
   "pw": 640,
@@ -692,7 +722,33 @@
     "fh": 72,
     "from": "assets/v/cr_10y-6.mp4"
    }
-  ]
+  ],
+  "dk": {
+   "0": {
+    "src": "assets/deck/cr_10y_0_5.webp",
+    "from": "assets/v/cr_10y.mp4@5"
+   },
+   "1": {
+    "src": "assets/deck/cr_10y_1_18.webp",
+    "from": "assets/v/cr_10y-2.mp4@18"
+   },
+   "2": {
+    "src": "assets/deck/cr_10y_2_12p4.webp",
+    "from": "assets/v/cr_10y-3.mp4@12.4"
+   },
+   "3": {
+    "src": "assets/deck/cr_10y_3_14p4.webp",
+    "from": "assets/v/cr_10y-4.mp4@14.4"
+   },
+   "4": {
+    "src": "assets/deck/cr_10y_4_16p8.webp",
+    "from": "assets/v/cr_10y-5.mp4@16.8"
+   },
+   "5": {
+    "src": "assets/deck/cr_10y_5_2p9.webp",
+    "from": "assets/v/cr_10y-6.mp4@2.9"
+   }
+  }
  },
  "hf-unlimited-runner": {
   "pw": 1280,
@@ -1144,7 +1200,13 @@
     "fh": 72,
     "from": "assets/v/mg_keyword_chuseok-3.mp4"
    }
-  ]
+  ],
+  "dk": {
+   "0": {
+    "src": "assets/deck/mg_keyword_chuseok_0_1p7.webp",
+    "from": "assets/v/mg_keyword_chuseok.sd.mp4@1.7"
+   }
+  }
  },
  "top3_metaphor": {
   "pw": 1038,
@@ -1384,7 +1446,13 @@
     "fh": 72,
     "from": "assets/v/mg_bizreview-3.mp4"
    }
-  ]
+  ],
+  "dk": {
+   "0": {
+    "src": "assets/deck/mg_bizreview_0_15p8.webp",
+    "from": "assets/v/mg_bizreview.sd.mp4@15.8"
+   }
+  }
  },
  "mg_ahnabada": {
   "pw": 600,
@@ -1700,7 +1768,13 @@
     "fh": 72,
     "from": "assets/v/cr_instantbuy-3.mp4"
    }
-  ]
+  ],
+  "dk": {
+   "1": {
+    "src": "assets/deck/cr_instantbuy_1_1p7.webp",
+    "from": "assets/v/cr_instantbuy-2.sd.mp4@1.7"
+   }
+  }
  },
  "cr_keyword_images": {
   "pw": 1200,
@@ -1828,7 +1902,21 @@
     "fh": 72,
     "from": "assets/v/sf_bogum-3.mp4"
    }
-  ]
+  ],
+  "dk": {
+   "0": {
+    "src": "assets/deck/sf_bogum_0_7p5.webp",
+    "from": "assets/v/sf_bogum.sd.mp4@7.5"
+   },
+   "1": {
+    "src": "assets/deck/sf_bogum_1_2p5.webp",
+    "from": "assets/v/sf_bogum-2.sd.mp4@2.5"
+   },
+   "2": {
+    "src": "assets/deck/sf_bogum_2_64p6.webp",
+    "from": "assets/v/sf_bogum-3.sd.mp4@64.6"
+   }
+  }
  },
  "biz-interview": {
   "pw": 1080,

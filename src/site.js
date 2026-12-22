@@ -15,7 +15,7 @@
   // 공개 조회수 — 허브가 하루 한 번 인스타 릴스 조회수를 기록해 pf-media/views.json 으로 내보냄(숫자·날짜만). 못 받으면 조용히 생략
   let VW = null; const vwReady = fetch('https://pf-media.hansy-dawn.workers.dev/views.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => (VW = j)).catch(() => null);
   const viewsOf = w => { if (!VW) return null; let n = 0, c = 0, d = ''; (((w || {}).media || {}).videos || []).forEach(v => { const x = (v.ig && VW.ig && VW.ig[v.ig]) || (v.yt && VW.yt && VW.yt[v.yt]); if (x) { n += x.v; c++; if (x.d > d) d = x.d; } }); return c ? { n, c, d } : null; };
-  const fmtViews = n => n >= 1e4 ? (n / 1e4).toFixed(n >= 1e5 ? 0 : 1).replace(/\.0$/, '') + '만' : n.toLocaleString('ko-KR');
+  const fmtViews = n => n >= 1e4 ? (n / 1e4).toFixed(1).replace(/\.0$/, '') + '만' : n.toLocaleString('ko-KR');
   const viewsLine = w => { const x = viewsOf(w); return x ? `<div class="hl hlv">인스타그램 조회수 ${fmtViews(x.n)}회${x.c > 1 ? ` · ${x.c}편 합계` : ''} · ${+x.d.slice(5, 7)}월 ${+x.d.slice(8, 10)}일 기준</div>` : ''; };   // S.blob: 편집기에서 아직 올리지 않은 새 이미지
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const nb = s => esc(s).split(' ').map(x => `<span class="nb">${x}</span>`).join(' ');
@@ -40,9 +40,10 @@
 
   /* ---------- 디자인 모듈: 선택지는 body data-<키>="번호" · 슬라이더는 --<키> 변수 ---------- */
   const applyDesign = pick => {
-    const M = S.D.modules || {}, e0 = document.body.dataset.eps;
+    const M = S.D.modules || {}, e0 = document.body.dataset.eps, k0 = document.body.dataset.deck;
     Object.entries(pick || {}).forEach(([k, v]) => { if (!M[k]) return; if (M[k].type === 'range') document.body.style.setProperty(`--${k}`, v + (M[k].unit || '')); else document.body.dataset[k] = v; });
     if (!EDIT && document.body.dataset.eps !== e0) { try { renderRows(); renderWorks(); } catch (e) { } }   // eps: 카드 모양이 바뀌므로 줄·그리드를 다시 그림
+    if (!EDIT && document.body.dataset.deck !== k0) { try { renderAll(); } catch (e) { } }
     const P = { ...(S.D.pick || {}), ...(pick || {}) }, vm = document.querySelector('meta[name="viewport"]');   // 모바일: 데스크톱 화면을 비율 그대로 축소(편집 화면만 폰 폭)
     if (vm && !EDIT) vm.content = `width=${P.mvw || 1200}`;
     Auto.ui(); onSc();   // apswitch 스위치 보이기 · navhide 바뀌면 내비 바로 반영
@@ -228,6 +229,7 @@
   const feVideo = w => { const vs = vidsOf(w).filter(v => v.w && v.h); return vs.length ? vs.reduce((a, b) => (b.w / b.h > a.w / a.h ? b : a)) : null; };
   const segOf = w => { const v = feVideo(w), m = w.media || {}, dur = (v && v.dur) || 8; let [a, b] = m.billboard || [m.start || 0, (m.start || 0) + 8]; a = Math.max(0, Math.min(+a, dur - 1)); b = Math.min(+b, dur); if (b - a < 3 - 1e-6) b = Math.min(dur, a + 6); return [+a.toFixed(2), +b.toFixed(2)]; };
   const orientOf = w => { const x = S.X[w.id]; if (x && x.pw && x.ph && x.tall && x.tall.from === posterOf(w)) return x.ph / x.pw > 1.2 ? 'tall' : 'wide'; const v = vidsOf(w)[0]; return v && v.h / v.w > 1.2 ? 'tall' : 'wide'; };
+  const arOf = w => { const x = S.X[w.id], v = vidsOf(w)[0]; const r = x && x.pw && x.ph ? x.pw / x.ph : v && v.w && v.h ? v.w / v.h : 16 / 9; return +Math.max(.5, Math.min(2.2, r)).toFixed(4); };   // 표지 원비율(폭/높이)
   const thumbOf = (w, cls) => {
     const x = S.X[w.id] || {}, m = w.media || {};
     if (cls === 'wide') { if (x.wide && x.wide.from === sigWide(w)) return { src: x.wide.src, srcset: x.wide.srcset, c: x.wide.c }; if (m.poster_w) return { src: m.poster_w }; return { src: posterOf(w), fill: true }; }
@@ -247,12 +249,12 @@
   };
   const cardHTML = (w, cls = 'wide') => {   // 16:9(세로 줄은 9:16) 칸 — 맞는 썸네일이 없으면 원본 + CSS 블러 채움
     if (w.__ep) return epCardHTML(w, cls);
-    const t = thumbOf(w, cls); const sizes = cls === 'wide' ? '(max-width:760px) 264px, 360px' : '(max-width:760px) 132px, 210px';
+    const nat = cls === 'nat', t = thumbOf(w, nat ? 'tall' : cls); const sizes = nat ? `${Math.round(232 * arOf(w))}px` : cls === 'wide' ? '(max-width:760px) 264px, 360px' : '(max-width:760px) 132px, 210px';
     const img = `<img src="${esc(url(t.src))}"${t.srcset ? ` srcset="${esc(t.srcset.split(', ').map(s => url(s.split(' ')[0]) + ' ' + s.split(' ')[1]).join(', '))}" sizes="${sizes}"` : ''} alt="" loading="lazy">`;
-    const E = dm('eps') > 1 ? epsOf(w) : null, stk = E && (dm('eps') === 2 || (dm('eps') === 3 && !coversOf(E)));   // eps 2(3에서 표지 없는 묶음도): 뒤에 다음 회차 표지 2장이 겹침 + 편수 · 4: 오른쪽 위 겹침 표시
+    const E = dm('eps') > 1 ? epsOf(w) : null, stk = !nat && E && (dm('eps') === 2 || (dm('eps') === 3 && !coversOf(E)));   // eps 2(3에서 표지 없는 묶음도): 뒤에 다음 회차 표지 2장이 겹침 + 편수 · 4: 오른쪽 위 겹침 표시
     const lay = stk ? `<span class="lay" aria-hidden="true">${E.slice(1, 3).map(e => `<i style="background-image:url('${esc(url(e.c))}')"></i>`).join('')}</span>` : '';
     const mk = !E ? '' : stk ? `<span class="epn">${I_STK}${E.length}편</span>` : dm('eps') === 4 ? `<span class="epc">${I_STK}</span>` : '';
-    return `<a class="card ${cls}${(w.group === 'tools' || w.group === 'research') ? ' ui' : ''}${stk ? ' stk' : ''}" href="?w=${esc(w.id)}" data-id="${esc(w.id)}"${E ? ` aria-label="${esc(w.title)} · ${E.length}편"` : ''}>${lay}<div class="art${t.fill ? ' fill' : ''}"${/^#[0-9a-f]{6}$/i.test(t.c || '') ? ` style="--c:${t.c}"` : ''}>${t.fill ? `<img class="bg" src="${esc(url(t.src))}" alt="" loading="lazy">` : ''}${img}${mk}</div><div class="t">${esc(w.title)}</div><div class="s">${esc(w.type || w.subtitle || '')}${E && dm('eps') === 4 ? ` · ${E.length}편` : ''}</div></a>`;
+    return `<a class="card ${cls}${(w.group === 'tools' || w.group === 'research') ? ' ui' : ''}${stk ? ' stk' : ''}" href="?w=${esc(w.id)}" data-id="${esc(w.id)}"${nat ? ` style="--ar:${arOf(w)}"` : ''}${E ? ` aria-label="${esc(w.title)} · ${E.length}편"` : ''}>${lay}<div class="art${t.fill ? ' fill' : ''}"${/^#[0-9a-f]{6}$/i.test(t.c || '') ? ` style="--c:${t.c}"` : ''}>${t.fill ? `<img class="bg" src="${esc(url(t.src))}" alt="" loading="lazy">` : ''}${img}${mk}</div><div class="t">${esc(cls === 'nat' && $('.decks') ? short(w) : w.title)}</div><div class="s">${esc(w.type || w.subtitle || '')}${E && dm('eps') === 4 ? ` · ${E.length}편` : ''}</div></a>`;
   };
   const dm = k => EDIT ? 1 : +(document.body.dataset[k] || 1);   // 디자인 모듈 번호(편집 화면은 늘 1)
   const playable = w => !!(w && (w.__ep || vidsOf(w).length || (w.media && w.media.youtube)));
@@ -273,7 +275,19 @@
     Object.entries(g).filter(([, ws]) => ws.length >= 2).sort((a, b) => b[1].length - a[1].length).forEach(([t, ws]) => out.push({ title: t, eps: ws.map(w => { const v = feVideo(w); return { id: w.id, t: String(w.title).split(' — ').slice(1).join(' — '), s: w.type || '', dur: v.dur, v, w }; }) }));
     return out;
   };
+  const v2 = () => dm('deck') > 1 && (S.H.decks || []).length > 0;
+  const rowList2 = () => {   // v2 홈의 아래 줄: 위에서 이미 보여 준 작품은 빼고, 작품마다 한 번만(개인 작업은 개인 줄에서). 편집기로 고정한 줄은 그대로
+    const seen = new Set([...Deck.used(), ...picksOf().map(w => w.id)]), own = MDATA.filter(w => (w.kinds || []).includes('personal')).map(w => w.id), rows = [];
+    (S.H.rows || []).forEach((r, i) => {
+      if (r.hidden) return; const items = (r.ids ? r.ids.map(id => BY[id]).filter(w => w && posterOf(w) && (w.grade ?? 3) <= 2 && !isTool(w)) : MDATA.filter(w => (w.kinds || []).includes(r.kind) && !seen.has(w.id) && (r.kind === 'personal' || !own.includes(w.id))));
+      if (!items.length) return; items.forEach(w => seen.add(w.id));
+      if (!r.ids && r.kind !== 'personal') { let m = rows.find(x => x.key === 'more'); if (!m) rows.push(m = { key: 'more', title: '다른 작업', items: [], cls: 'nat', more: 'works.html' }); m.items.push(...items); return; }   // 자동 분류 줄은 한데 모아 한눈에(종류는 카드 아래 글자로)
+      rows.push({ key: `rows.${i}`, title: r.title || KINDS[r.kind] || '', items, cls: 'nat', more: r.more || (r.kind ? `works.html#${r.kind}` : 'works.html') });
+    });
+    return rows;
+  };
   const rowList = () => {
+    if (v2()) return rowList2();
     const H = S.H, rows = [], dd = dm('dedup'), seen = new Set();
     const ok = w => w && posterOf(w) && (w.grade ?? 3) <= 2 && !isTool(w);
     const rep = (H.rep || []).map(id => BY[id]).filter(ok);
@@ -329,10 +343,66 @@
   };
   const renderHome = () => {
     const F = $('.feat'), R = $('.rows'); if (!F || !R) return;
+    Deck.render($('.decks'));
+    if (v2()) { Feat.unmount(); F.innerHTML = ''; R.innerHTML = rowList().map(rowHTML).join(''); mountRows(R); return; }
     Feat.unmount(); F.innerHTML = featHTML(featItems()); featMount(F);
     R.innerHTML = rowList().map(rowHTML).join(''); mountRows(R);
   };
   const renderRows = () => { const R = $('.rows'); if (!R) return; R.innerHTML = rowList().map(rowHTML).join(''); mountRows(R); };   // 편집기: 줄만 다시 그리기(피처드는 그대로 재생)
+
+  /* ---------- 캠페인 묶음(deck 2) — data/home.json decks. 겹친 카드(.fan)에 올리거나 목록에서 고르면 옆으로 펼쳐지고, 고른 편이 무음으로 재생. 누르면 그 편부터 상영관 ---------- */
+  const picksOf = () => (S.H.billboard || []).map(id => BY[id]).filter(w => w && posterOf(w) && !isTool(w) && (w.grade ?? 3) <= 2 && !Deck.used().has(w.id)).slice(0, 4);   // 대표 작업 = 피처드 목록에서 묶음에 없는 작품
+  const Deck = (() => {
+    const list = () => (S.H.decks || []).map(d => {
+      const cards = (d.cards || []).map(c => { const w = BY[c.w], v = w && vidsOf(w)[c.v || 0]; if (!v || (w.grade ?? 3) > 2) return null; const x = ((S.X[w.id] || {}).dk || {})[c.v || 0], ep = String(v.label || '').split(' — ');
+        return { w, v, vi: c.v || 0, t: c.t || ep[0], s: c.t ? '' : ep.slice(1).join(' — ').replace(/\s*·?\s*\d+초$/, ''), img: x && x.from === `${v.sd || v.hd}@${c.at ?? ''}` ? x.src : v.thumb || posterOf(w), sx: +c.sx || 0, ar: +((v.w || 16) / (v.h || 9)).toFixed(4) }; }).filter(Boolean);
+      return { ...d, cards }; }).filter(d => d.cards.length > 1);
+    const used = () => new Set(v2() ? list().flatMap(d => d.cards.map(c => c.w.id)) : []);
+    const vOf = v => (v.ig && VW && VW.ig && VW.ig[v.ig]) || null;
+    const fan = (d, c) => { const n = d.cards.length, m = (n - 1) / 2, mx = Math.max(...d.cards.map(x => x.ar)), l = d.size === 'l';
+      const ch = l ? (mx > 1.2 ? 'clamp(230px,25vw,360px)' : 'clamp(300px,32.5vw,468px)') : mx > .9 ? 'clamp(220px,22.9vw,330px)' : 'clamp(260px,27.8vw,400px)';
+      return `<div class="fan${c ? ' c' : ''}" data-deck="${esc(d.id)}" style="--n:${n};--ch:${ch};--cw:calc(var(--ch) * ${mx})"><div class="in">${d.cards.map((x, i) => `<a class="fc" href="?w=${esc(x.w.id)}${x.vi ? `&amp;v=${x.vi}` : ''}" draggable="false" data-i="${i}"${l ? ' tabindex="-1" aria-hidden="true"' : ` aria-label="${esc(x.t)} 재생"`} style="--i:${i};--k:${i - m};--a:${(i - m) ** 2};--ar:${x.ar}${x.sx ? ';--c:#fff' : ''}"><span class="fa"><img src="${esc(url(x.img))}" alt=""${x.sx ? ` style="--sx:${x.sx}%"` : ''}${l ? ' fetchpriority="high"' : ' loading="lazy"'}></span></a>`).join('')}</div></div>`; };
+    const large = (d, i) => `<section class="dk" aria-labelledby="dk-${esc(d.id)}"><div class="wrap bx"><div><h2 id="dk-${esc(d.id)}">${esc(d.title)}</h2><p class="one">${esc(d.one)}</p>
+<ol class="ls">${d.cards.map((x, k) => `<li><a href="?w=${esc(x.w.id)}${x.vi ? `&amp;v=${x.vi}` : ''}" data-i="${k}"><b>${esc(x.t)}${x.s ? `<small>${esc(x.s)}</small>` : ''}</b><span class="vw" data-ig="${esc(x.v.ig || '')}">${fmtT(x.v.dur)}</span></a></li>`).join('')}</ol><p class="src" hidden></p></div>${fan(d, true)}</div></section>`;
+    const small = d => `<article>${fan(d, false)}<h3>${esc(d.title)}<small>${d.cards.length}편</small></h3><p class="one" data-one="${esc(d.one)}">${esc(d.one)}</p></article>`;
+    const pick = w => { const v = vidsOf(w)[0], x = (S.X[w.id] || {}).tall, src = x && x.from === posterOf(w) && x.srcset ? x.srcset.split(', ').map(s => url(s.split(' ')[0]) + ' ' + s.split(' ')[1]).join(', ') : '';
+      return `<a class="pc" href="?w=${esc(w.id)}" data-id="${esc(w.id)}" style="--ar:${arOf(w)}"><span class="fa"><img src="${esc(url(posterOf(w)))}"${src ? ` srcset="${esc(src)}" sizes="${Math.round(442 * arOf(w))}px"` : ''} alt="" loading="lazy"></span><b>${esc(w.title)}</b><small>${esc((w.copy || {}).one || w.type || '')}</small></a>`; };
+    let ac = null, io = null, live = null;   // live: 지금 재생 중인 {host, v}
+    const stop = () => { if (!live) return; const v = live.v; live = null; v.classList.remove('on'); setTimeout(() => killVideo(v), 220); };
+    const play = (host, x, at, end = 0) => {   // end: 그 초에서 처음으로(가만히 있을 때 대표 구간만 반복) — 올리면 풀려서 끝까지
+      if (RM || SAVE || !Auto.on() || document.hidden || $('.theater.on')) return; if (live && live.host === host) { live.end = end; return; } stop(); const v = freshVideo(pickSmall(x), at, { loopTo: at }), me = { host, v, end }; $('.fa', host).appendChild(v); live = me; v.addEventListener('timeupdate', () => { if (me.end && v.currentTime >= me.end - .08) v.currentTime = at; }); v.play().catch(() => { }); };
+    const views = root => vwReady.then(() => {   // 조회수가 있는 묶음: 길이 자리에 편별 조회수, 아래에 기준일
+      $$('.dk', root).forEach(s => { let d = '', n = 0; $$('.vw[data-ig]', s).forEach(e => { const x = e.dataset.ig && vOf({ ig: e.dataset.ig }); if (!x) return; e.textContent = fmtViews(x.v) + '회'; n++; if (x.d > d) d = x.d; }); const p = $('.src', s); if (n && p) { p.hidden = false; p.textContent = `인스타그램 조회수 · ${+d.slice(5, 7)}월 ${+d.slice(8, 10)}일 기준`; } }); });
+    const render = root => {
+      if (!root) return; ac && ac.abort(); io && io.disconnect(); stop(); if (!v2()) { root.innerHTML = ''; return; }
+      ac = new AbortController(); const sig = { signal: ac.signal }, L = list(), P = picksOf(), order = [...new Set([...L.filter(d => d.size === 'l'), { cards: P.map(w => ({ w })) }, ...L.filter(d => d.size !== 'l')].flatMap(d => d.cards.map(c => c.w.id)))];
+      const big = L.filter(d => d.size === 'l'), sm = L.filter(d => d.size !== 'l');
+      root.innerHTML = big.map(large).join('') + (P.length ? `<section class="pk" aria-labelledby="pk-h"><div class="wrap"><h2 id="pk-h">${esc(S.H.repTitle || '대표 작업')}</h2><div class="jr">${P.map(pick).join('')}</div></div></section>` : '') + (sm.length ? `<section class="dkg" aria-labelledby="dkg-h"><div class="wrap"><h2 id="dkg-h">캠페인</h2><div class="g">${sm.map(small).join('')}</div></div></section>` : '');
+      const inView = new Map(), ctl = [];
+      $$('.fan', root).forEach(f => {
+        const d = L.find(x => x.id === f.dataset.deck), box = f.closest('section.dk,article'), ls = $$('.ls a', box), fc = $$('.fc', f), one = $('.one[data-one]', box), l = d.size === 'l'; let at = -1, t = 0;
+        const seg = c => c.vi === 0 && (c.w.media || {}).billboard ? segOf(c.w) : [0, 0], start = c => seg(c)[0];
+        const mark = i => { if (at === i) return; at = i; fc.forEach((c, k) => c.classList.toggle('at', k === i)); ls.forEach((b, k) => b.classList.toggle('at', k === i)); if (one) one.textContent = i < 0 ? one.dataset.one : d.cards[i].t; };
+        const on = i => { f.classList.add('on'); mark(i); play(fc[i], d.cards[i].v, start(d.cards[i])); };
+        const rest = () => { clearTimeout(t); f.classList.remove('on'); mark(-1); if (live && f.contains(live.host)) stop(); idle(); };
+        const idle = () => { if (l && inView.get(f) > .6) play(fc[0], d.cards[0].v, ...seg(d.cards[0])); };   // 큰 묶음은 가만히 있어도 맨 앞 한 편이 무음 재생
+        const go = i => { const c = d.cards[i]; Theater.open(c.w.id, { queue: order, autoplay: true, ...(c.vi ? { vi: c.vi } : {}) }); };
+        const soon = i => { clearTimeout(t); f.classList.add('on'); t = setTimeout(() => on(i), at < 0 ? 60 : 110); };   // 펼쳐지는 동안 카드가 포인터 밑을 지나가도 깜빡이지 않게 잠깐 기다림
+        if (HOVER) { fc.forEach((c, i) => c.addEventListener('pointerenter', () => soon(i), sig)); ls.forEach((b, i) => b.addEventListener('pointerenter', () => soon(i), sig)); f.addEventListener('pointerleave', rest, sig); const o = $('.ls', box); o && o.addEventListener('pointerleave', rest, sig); }
+        [...fc, ...ls].forEach(b => { const i = +b.dataset.i; b.addEventListener('focus', () => b.matches(':focus-visible') && on(i), sig); b.addEventListener('blur', () => rest(), sig); b.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); clearTimeout(t); go(i); }, sig); });
+        ctl.push({ f, idle, rest, on, l }); });
+      $$('.pc', root).forEach(b => { const w = BY[b.dataset.id], v = vidsOf(w)[0], a = startOf(w); const go = () => v && play(b, v, a), off = () => { if (live && live.host === b) stop(); };
+        if (HOVER) { b.addEventListener('pointerenter', go, sig); b.addEventListener('pointerleave', off, sig); } b.addEventListener('focus', () => b.matches(':focus-visible') && go(), sig); b.addEventListener('blur', off, sig);
+        b.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); Theater.open(w.id, { queue: order, autoplay: true }); }, sig); });
+      io = new IntersectionObserver(es => { es.forEach(e => inView.set(e.target, e.intersectionRatio)); ctl.forEach(c => { const r = inView.get(c.f) || 0;
+        if (!HOVER) { if (r > .85) c.f.classList.add('on'); else if (r < .5) c.f.classList.remove('on'); }   // 손가락 화면: 다 보이면 펼쳐짐
+        if (live && c.f.contains(live.host) && r < .3) stop(); }); if (!live) { const b = ctl.filter(c => c.l).sort((x, y) => (inView.get(y.f) || 0) - (inView.get(x.f) || 0))[0]; b && b.idle(); } }, { threshold: [0, .3, .5, .6, .85, 1] });
+      ctl.forEach(c => io.observe(c.f)); views(root);
+      const again = () => { if (document.hidden || $('.theater.on')) stop(); else ctl.forEach(c => c.l && !live && c.idle()); };
+      document.addEventListener('visibilitychange', again, sig); document.addEventListener('click', e => { if (e.target.closest('.aps')) setTimeout(() => { if (!Auto.on()) stop(); else again(); }, 0); }, sig); api.resume = again;
+    };
+    const api = { render, used, stop, resume: () => { } }; return api;
+  })();
 
   /* ---------- 내비: 맨 위에선 투명, 스크롤하면 유리 배경 ---------- */
   //  navhide 2(P38): 아래로 8px 넘게 내리면 위로 숨고, 4px만 올려도 다시 나옴(맨 위 근처·내비 안 포커스면 늘 보임, 편집 화면은 1)
@@ -464,7 +534,7 @@
       const PG = $('.pgi', row); let want = null, wantT = 0;
       const geo = () => {   // 한 페이지 = 완전히 보이는 카드 수 × (카드 폭 + 간격), 마지막 페이지는 끝 정렬 — 화살표·페이지 막대가 같은 기준
         const c = $('.card', sc), max = Math.max(0, sc.scrollWidth - sc.clientWidth); if (!c || max < 4) return { n: 0, max, at: () => 0, of: () => 0 };
-        const st = getComputedStyle(sc), gap = parseFloat(st.columnGap) || 0, pad = parseFloat(st.paddingLeft) || 0, u = c.getBoundingClientRect().width + gap;
+        const st = getComputedStyle(sc), gap = parseFloat(st.columnGap) || 0, pad = parseFloat(st.paddingLeft) || 0, cs = $$('.card', sc), u = (c.classList.contains('nat') ? cs.reduce((a, x) => a + x.getBoundingClientRect().width, 0) / cs.length : c.getBoundingClientRect().width) + gap;
         const k = Math.max(1, Math.floor((sc.clientWidth - pad * 2 + gap + 1) / u)), n = Math.max(2, Math.ceil($$('.card', sc).length / k)), at = j => Math.min(j * k * u, max);
         return { n, max, at, of: x => { if (x >= max - 4) return n - 1; let b = 0; for (let j = 1; j < n; j++) if (Math.abs(at(j) - x) < Math.abs(at(b) - x)) b = j; return b; } };
       };
@@ -620,7 +690,7 @@
     document.addEventListener('visibilitychange', () => document.hidden ? hold('tab') : release('tab'));
     return { mount, unmount, hold, release, go, get i() { return i; }, get video() { return V; }, seg };
   })();
-  window.__featPause = () => Feat.hold('theater'); window.__featResume = () => Feat.release('theater');
+  window.__featPause = () => { Feat.hold('theater'); Deck.stop(); }; window.__featResume = () => { Feat.release('theater'); Deck.resume(); };
 
   /* ---------- 이미지 소재 라이트박스 — 상영관 위 덮개: 원비율로 크게 · ←→ 넘김 · Esc·바깥 클릭 닫기 · 포커스 가둠(APG 모달) ---------- */
   const Lightbox = (() => {
@@ -1572,7 +1642,7 @@
     const count = k => MDATA.filter(w => (w.kinds || []).includes(k)).length;
     rail.innerHTML = `<button data-v="">전체 <small>${MDATA.length}</small></button>` + Object.keys(KINDS).filter(count).map(k => `<button data-v="${k}">${KINDS[k]} <small>${count(k)}</small></button>`).join('') +
       (F === 2 ? `<div class="fz" role="group" aria-label="규격">${vals('fmt').map(v => `<button class="chip" data-k="fmt" data-v="${v}" aria-pressed="false">${label('fmt', v)}</button>`).join('')}</div>` : '');
-    grid.innerHTML = MDATA.map(w => cardHTML(w, 'wide')).join(''); mountRows(grid); Rove.mount(grid, { mode: 'grid' });   // P49: 그리드 2차원 방향키
+    grid.innerHTML = MDATA.map(w => cardHTML(w, dm('deck') > 1 ? 'nat' : 'wide')).join(''); mountRows(grid); Rove.mount(grid, { mode: 'grid' });   // P49: 그리드 2차원 방향키
     const act = document.createElement('span'); act.className = 'act chips'; q.after(act);
     let fbtn = null, fpan = null;
     if (F === 3) {

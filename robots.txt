@@ -1,5 +1,5 @@
 User-agent: *
-Disallow: /pf/edit/
-Disallow: /pf/design/
-Disallow: /pf/upload/
-Sitemap: https://hansy-daangn.github.io/pf/sitemap.xml
+Disallow: /edit/
+Disallow: /design/
+Disallow: /upload/
+Sitemap: https://pf.hansy-dawn.workers.dev/sitemap.xml
