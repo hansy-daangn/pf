@@ -4,8 +4,9 @@ body.chv #ch{display:block;position:fixed;left:0;right:0;top:var(--nav-h);height
 body.chv:not(.cht){overflow:clip}
 body.chv main{animation:none}
 body.chv:not(.cht) :is(main>.wrap,footer){display:none}
-body.chv.cht #ch{position:relative;top:auto;margin-top:var(--nav-h);height:calc(100vw * 1.2)}
+body.chv.cht #ch{position:relative;top:auto;height:calc(100vw * 1.2)}
 body.chv.cht #ch[data-mode=tool]{height:calc(100vw * .92)}
+body.chv.chl :is(#ch,#ch[data-mode=tool]){height:560px}
 body.chv.cht main>.wrap.sec{padding-top:var(--s5)}
 body[data-stage="2"] .vseg{display:flex;background:var(--ink-4);border-radius:var(--s05);padding:3px}
 body[data-stage="2"] .vseg+.btn{display:none}

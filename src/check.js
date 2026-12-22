@@ -1,4 +1,4 @@
-// 페이지·상영관 콘솔 오류 + 홈 묶음 동작 점검 — check.py 가 부름. 단독: node src/check.js <주소>
+// 페이지·상영관 콘솔 오류 + 홈 묶음·작업 채널·도구 체험판 동작 점검 — check.py 가 부름. 단독: node src/check.js <주소>
 const { chromium } = require('playwright');
 (async () => {
   const B = process.argv[2], errs = [], b = await chromium.launch();
@@ -18,7 +18,19 @@ const { chromium } = require('playwright');
     if (!(z > a + 4)) bad(`호버해도 안 펼쳐짐 ${a} → ${z}`);
     await g.click('.fan .fc[data-i="0"]'); await g.waitForTimeout(900); if (!await g.locator('.theater.on').count()) bad('눌러도 상영관이 안 열림');
   };
-  const jobs = [...pages.map(p => () => open(p, false)), ...pages.map(p => () => open(p, true)), () => open('index.html', false, deck)];
+  const ch = async (g, bad) => {   // 작업 탭 채널: 넘기기 · 전체 보기 · 거르기 · 열기 · 뒤로 가기
+    const S = () => g.evaluate(() => { const c = document.querySelector('#ch').ch; return { id: c.WK[c.cur].id, map: c.z.t < .5, play: [...document.querySelector('#ch').shadowRoot.querySelectorAll('video')].some(v => !v.paused) }; }), w = t => g.waitForTimeout(t);
+    await w(1500); const a = await S(); if (a.map || !a.play) bad(`첫 작품이 재생되지 않음 ${JSON.stringify(a)}`);
+    await g.keyboard.press('ArrowRight'); await w(900); const b = await S(); if (b.id === a.id) bad('다음 작품으로 안 넘어감');
+    await g.keyboard.press(' '); await w(900); if (!(await S()).map) bad('전체 보기가 안 열림');
+    await g.evaluate(() => document.querySelector('#ch').shadowRoot.querySelectorAll('.fl button')[3].click()); await w(700); await g.keyboard.press('Enter'); await w(1100); const d = await S(); if (d.map) bad('거른 뒤 작품이 안 열림');
+    await g.goBack(); await w(900); if (!(await S()).map) bad('뒤로 가기가 전체 보기로 안 돌아감');
+  };
+  const tl = async (g, bad) => {   // 도구 탭: 직접 써 보기 → Esc
+    const on = () => g.evaluate(() => document.querySelector('#ch').ch.tryOn); await g.waitForTimeout(2000); await g.keyboard.press('Enter'); await g.waitForTimeout(1500); if (!await on()) bad('체험판이 안 열림');
+    await g.keyboard.press('Escape'); await g.waitForTimeout(900); if (await on()) bad('Esc로 체험판이 안 닫힘');
+  };
+  const jobs = [...pages.map(p => () => open(p, false)), ...pages.map(p => () => open(p, true)), () => open('index.html', false, deck), () => open('works.html', false, ch), () => open('tools.html', false, tl)];
   await Promise.all([0, 1, 2, 3].map(async () => { while (jobs.length) await jobs.shift()(); }));
   await b.close(); console.log('오류', errs.length); errs.slice(0, 20).forEach(e => console.log(' ', e)); process.exit(errs.length ? 1 : 0);
 })();

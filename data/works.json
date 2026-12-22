@@ -1327,7 +1327,7 @@
    ]
   },
   "copy": {
-   "one": "1인 빵집 사장님이 직접 찍은 듯한 셀프캠 광고 — 공간·인물 일관성을 프리비즈로 먼저 잡고 AI로 생성",
+   "one": "빵집을 3D로 먼저 짓고, 그 구도대로 AI 영상을 뽑은 사장님 셀프캠 광고",
    "problem": "1인 빵집 사장님 셀프캠 브이로그를 AI로 만들려면 같은 사람·같은 가게가 13장면 내내 유지돼야 했다.",
    "decision": "업종·나이만 고르면 '진짜 사장님 같은' 인물 시트가 나오게 프롬프트 공식을 먼저 확정하고, 3D 구도실 스틸을 구도 기준으로 이미지 생성 → 영상 생성 순서로 이었다.",
    "result": "13장면 베스트컷 확보 후 2026-11-03 최종본 완성, 11-05 광고 소재로 업로드. 성공 공식(프리비즈 + 같은 화각 공간 사진 + 실사 소품·동작)을 레시피로 고정."
@@ -5401,7 +5401,7 @@
    "live": "https://hansy-daangn.github.io/itempalette/",
    "github": "https://github.com/hansy-daangn/itempalette",
    "artifact": null,
-   "embed": "https://hansy-daangn.github.io/itempalette/",
+   "embed": "demos/itempalette/index.html",
    "demo_src": "/home/claude/pf_research/repos/itempalette"
   },
   "copy": {

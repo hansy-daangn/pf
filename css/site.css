@@ -1171,6 +1171,27 @@ body:not([data-stage="2"]) .cv :is(.pf3,.cvt){display:none}
 /* 상영관 제목: 이름 크게, 설명은 아랫줄 */
 .theater .meta h1 small{display:block;margin-top:4px;font-size:var(--t-h);font-weight:500;letter-spacing:-.01em;line-height:1.35;color:inherit;opacity:.72}
 
+/* 홈: 성과 한 줄(묶음 목록 아래) */
+.dk .wn{margin-top:var(--s3);display:flex;align-items:baseline;gap:var(--s2)}
+.dk .wn b{font-size:var(--t-title);font-weight:750;letter-spacing:-.03em;line-height:1.1;white-space:nowrap;color:var(--acc)}
+.dk .wn span{font-size:var(--t-sm);line-height:1.5;color:var(--ink-2);text-wrap:pretty;word-break:keep-all}
+/* 홈: 3D 구도 ↔ 완성 컷(site.js sweep) */
+.mkw{padding-top:var(--s13)}
+.mkw .mh{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s5);margin-bottom:var(--s3)}
+.mkw h2{font-size:var(--t-disp);font-weight:700;letter-spacing:-.03em;line-height:1.2;text-wrap:balance}
+.mkw .one{margin-top:var(--s1);color:var(--ink-2);line-height:1.5}
+.mkw .mt{display:flex;align-items:center;gap:var(--s2);white-space:nowrap;font-size:var(--t-sm);color:var(--ink-2);font-variant-numeric:tabular-nums}
+.swb{display:block;position:relative;aspect-ratio:2/1;overflow:hidden;border-radius:var(--r);background:var(--ink-4);touch-action:pan-y;user-select:none}
+.swb .swp{position:absolute;inset:0;overflow:hidden}
+.swb .pn,.swb :is(.g,.f){position:absolute;top:0;bottom:0;left:0;overflow:hidden}
+.swb :is(img,video){position:absolute;top:0;left:50%;height:100%;width:var(--iw);margin-left:calc(var(--iw)/-2);max-width:none;object-fit:cover}
+.swb video{opacity:0;transition:opacity .2s linear}.swb video.on{opacity:1}
+.swb .cl{position:absolute;top:0;bottom:0;left:50%;width:3px;margin-left:-1.5px;background:var(--acc);pointer-events:none;z-index:2}
+.swb .cl svg{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;padding:10px;background:var(--acc);border-radius:50%;max-width:none}
+.swb :is(.tagl,.tagr){position:absolute;top:14px;font-size:var(--t-sm);font-weight:650;line-height:20px;padding:6px 11px;background:var(--bg);color:var(--ink);border-radius:6px;white-space:nowrap;transition:opacity .2s}
+.swb .tagl{right:14px}.swb .tagr{left:14px}.swb .lt .tagl,.swb .rt .tagr{opacity:0}
+.swb:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+
 /* ===== 90-channel.css ===== */
 /* 넘겨 보는 채널(stage 2, src/channel.js) 자리 · 보기 전환 단추. body.chv = 넘겨 보기, .cht = 세로로 긴 화면(채널 아래에 목록이 이어짐) */
 #ch,.vseg{display:none}
@@ -1178,8 +1199,9 @@ body.chv #ch{display:block;position:fixed;left:0;right:0;top:var(--nav-h);height
 body.chv:not(.cht){overflow:clip}
 body.chv main{animation:none}
 body.chv:not(.cht) :is(main>.wrap,footer){display:none}
-body.chv.cht #ch{position:relative;top:auto;margin-top:var(--nav-h);height:calc(100vw * 1.2)}
+body.chv.cht #ch{position:relative;top:auto;height:calc(100vw * 1.2)}
 body.chv.cht #ch[data-mode=tool]{height:calc(100vw * .92)}
+body.chv.chl :is(#ch,#ch[data-mode=tool]){height:560px}
 body.chv.cht main>.wrap.sec{padding-top:var(--s5)}
 body[data-stage="2"] .vseg{display:flex;background:var(--ink-4);border-radius:var(--s05);padding:3px}
 body[data-stage="2"] .vseg+.btn{display:none}
