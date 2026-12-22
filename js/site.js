@@ -14,14 +14,18 @@
   const url = p => (!p ? '' : S.blob[p] ? S.blob[p] : /^(https?:|data:|blob:)/.test(p) ? p : BASE + p);
   // 공개 조회수 — 허브가 하루 한 번 인스타 릴스 조회수를 기록해 pf-media/views.json 으로 내보냄(숫자·날짜만). 못 받으면 조용히 생략
   let VW = null; const vwReady = fetch('https://pf-media.hansy-dawn.workers.dev/views.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => (VW = j)).catch(() => null);
-  const viewsOf = w => { if (!VW) return null; let n = 0, c = 0, d = ''; (((w || {}).media || {}).videos || []).forEach(v => { const x = (v.ig && VW.ig && VW.ig[v.ig]) || (v.yt && VW.yt && VW.yt[v.yt]); if (x) { n += x.v; c++; if (x.d > d) d = x.d; } }); return c ? { n, c, d } : null; };
+  const postsOf = w => { const m = (w || {}).media || {}; return [...(m.videos || []), ...(m.more || [])]; };   // more: 게시됐지만 영상 파일은 아직 없는 편(인스타 링크만)
+  const nf = n => Number(n).toLocaleString('ko-KR');
+  const stTxt = v => v.st ? `좋아요 ${nf(v.st.l)} · 댓글 ${nf(v.st.c)} · 공유 ${nf(v.st.s)}` : '';   // st: 게시물에 공개로 보이는 반응 수(d = 확인한 날)
+  const likesOf = w => { const a = postsOf(w).filter(v => v.st); return a.length ? { n: a.reduce((t, v) => t + v.st.l, 0), c: a.length } : null; };
+  const viewsOf = w => { if (!VW) return null; let n = 0, c = 0, d = ''; postsOf(w).forEach(v => { const x = (v.ig && VW.ig && VW.ig[v.ig]) || (v.yt && VW.yt && VW.yt[v.yt]); if (x) { n += x.v; c++; if (x.d > d) d = x.d; } }); return c ? { n, c, d } : null; };
   const fmtViews = n => n >= 1e4 ? (n / 1e4).toFixed(1).replace(/\.0$/, '') + '만' : n.toLocaleString('ko-KR');
   /* 조회수 표시(카드 오른쪽 아래 검은 칸) — 공개 조회수가 VB_MIN 이상인 게시 영상만. 값은 인스타에 보이는 그대로, 늦게 오면 도착할 때 채움 */
   const VB_MIN = 1e4, vbN = (c, w) => { if (!VW) return 0; if (w) return (viewsOf(w) || { n: 0 }).n; const x = (VW.ig && VW.ig[c]) || (VW.yt && VW.yt[c]); return x ? x.v : 0; };
   const vbTxt = (n, sum) => `<em>조회수 ${sum ? '합계 ' : ''}</em>${fmtViews(n)}`;
-  const vbH = (v, w) => { const c = v ? v.ig || v.yt || '' : '', m = w ? vidsOf(w).filter(x => x.ig || x.yt).length : 0; if (!c && !m) return ''; const n = vbN(c, w); return `<i class="vb num" ${w ? `data-w="${esc(w.id)}" data-sum="${m > 1 ? 1 : ''}"` : `data-c="${esc(c)}"`}${n >= VB_MIN ? '' : ' hidden'}>${n >= VB_MIN ? vbTxt(n, m > 1) : ''}</i>`; };
+  const vbH = (v, w) => { const c = v ? v.ig || v.yt || '' : '', m = w ? postsOf(w).filter(x => x.ig || x.yt).length : 0; if (!c && !m) return ''; const n = vbN(c, w); return `<i class="vb num" ${w ? `data-w="${esc(w.id)}" data-sum="${m > 1 ? 1 : ''}"` : `data-c="${esc(c)}"`}${n >= VB_MIN ? '' : ' hidden'}>${n >= VB_MIN ? vbTxt(n, m > 1) : ''}</i>`; };
   vwReady.then(() => $$('.vb[hidden]').forEach(e => { const n = vbN(e.dataset.c, e.dataset.w && BY[e.dataset.w]); if (n >= VB_MIN) { e.innerHTML = vbTxt(n, e.dataset.sum); e.hidden = false; } }));
-  const viewsLine = w => { const x = viewsOf(w); return x ? `<div class="hl hlv">인스타그램 조회수 ${fmtViews(x.n)}회${x.c > 1 ? ` · ${x.c}편 합계` : ''} · ${+x.d.slice(5, 7)}월 ${+x.d.slice(8, 10)}일 기준</div>` : ''; };   // S.blob: 편집기에서 아직 올리지 않은 새 이미지
+  const viewsLine = w => { const x = viewsOf(w); return x ? `<div class="hl hlv">인스타그램 조회수 ${fmtViews(x.n)}회${x.c > 1 ? `(${x.c}편 합계)` : ''}${likesOf(w) ? ` · 좋아요 ${fmtViews(likesOf(w).n)}` : ''} · ${+x.d.slice(5, 7)}월 ${+x.d.slice(8, 10)}일 기준</div>` : ''; };   // S.blob: 편집기에서 아직 올리지 않은 새 이미지
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const nb = s => esc(s).split(' ').map(x => `<span class="nb">${x}</span>`).join(' ');
   const ico = (n, cls = '') => `<svg class="ic ${cls}" aria-hidden="true"><use href="#i-${n}"></use></svg>`;
@@ -368,7 +372,7 @@
       const ch = l ? (mx > 1.2 ? 'clamp(230px,25vw,360px)' : 'clamp(300px,32.5vw,468px)') : mx > .9 ? 'clamp(220px,22.9vw,330px)' : 'clamp(260px,27.8vw,400px)';
       return `<div class="fan${c ? ' c' : ''}" data-deck="${esc(d.id)}" style="--n:${n};--ch:${ch};--cw:calc(var(--ch) * ${mx})"><div class="in">${d.cards.map((x, i) => `<a class="fc" href="?w=${esc(x.w.id)}${x.vi ? `&amp;v=${x.vi}` : ''}" draggable="false" data-i="${i}"${l ? ' tabindex="-1" aria-hidden="true"' : ` aria-label="${esc(x.t)} 재생"`} style="--i:${i};--k:${i - m};--a:${(i - m) ** 2};--ar:${x.ar}${x.sx ? ';--c:#fff' : ''}"><span class="fa"><img src="${esc(url(x.img))}" alt=""${x.sx ? ` style="--sx:${x.sx}%"` : ''}${l ? ' fetchpriority="high"' : ' loading="lazy"'}>${vbH(x.v)}</span></a>`).join('')}</div></div>`; };
     const large = (d, i) => `<section class="dk" aria-labelledby="dk-${esc(d.id)}"><div class="wrap bx"><div><h2 id="dk-${esc(d.id)}">${esc(d.title)}</h2><p class="one">${esc(d.one)}</p>
-<ol class="ls">${d.cards.map((x, k) => `<li><a href="?w=${esc(x.w.id)}${x.vi ? `&amp;v=${x.vi}` : ''}" data-i="${k}"><b>${esc(x.t)}${x.s ? `<small>${esc(x.s)}</small>` : ''}</b><span class="vw" data-ig="${esc(x.v.ig || '')}">${fmtT(x.v.dur)}</span></a></li>`).join('')}</ol><p class="src" hidden></p></div>${fan(d, true)}</div></section>`;
+<ol class="ls">${d.cards.map((x, k) => `<li><a href="?w=${esc(x.w.id)}${x.vi ? `&amp;v=${x.vi}` : ''}" data-i="${k}"><b>${esc(x.t)}${x.s ? `<small>${esc(x.s)}</small>` : ''}</b><span class="vw" data-ig="${esc(x.v.ig || '')}">${fmtT(x.v.dur)}</span></a></li>`).join('')}${[...new Set(d.cards.map(x => x.w))].flatMap(w => (w.media || {}).more || []).map(v => `<li><a class="ext" href="${esc(v.src)}" target="_blank" rel="noopener"><b>${esc(v.label)}<small>인스타그램에서 보기 ↗</small></b><span class="vw" data-ig="${esc(v.ig || '')}"></span></a></li>`).join('')}</ol><p class="src" hidden data-w="${esc([...new Set(d.cards.map(x => x.w.id))].join(' '))}"></p></div>${fan(d, true)}</div></section>`;
     const small = d => `<article>${fan(d, false)}<h3>${esc(d.title)}<small>${d.cards.length}편</small></h3><p class="one" data-one="${esc(d.one)}">${esc(d.one)}</p></article>`;
     const pick = w => { const v = vidsOf(w)[0], x = (S.X[w.id] || {}).tall, src = x && x.from === posterOf(w) && x.srcset ? x.srcset.split(', ').map(s => url(s.split(' ')[0]) + ' ' + s.split(' ')[1]).join(', ') : '';
       return `<a class="pc" href="?w=${esc(w.id)}" data-id="${esc(w.id)}" style="--ar:${arOf(w)}"><span class="fa"><img src="${esc(url(posterOf(w)))}"${src ? ` srcset="${esc(src)}" sizes="${Math.round(442 * arOf(w))}px"` : ''} alt="" loading="lazy"></span><b>${esc(w.title)}</b><small>${esc((w.copy || {}).one || w.type || '')}</small></a>`; };
@@ -377,7 +381,7 @@
     const play = (host, x, at, end = 0) => {   // end: 그 초에서 처음으로(가만히 있을 때 대표 구간만 반복) — 올리면 풀려서 끝까지
       if (RM || SAVE || !Auto.on() || document.hidden || $('.theater.on')) return; if (live && live.host === host) { live.end = end; return; } stop(); const v = freshVideo(pickSmall(x), at, { loopTo: at }), me = { host, v, end }; $('.fa', host).appendChild(v); live = me; v.addEventListener('timeupdate', () => { if (me.end && v.currentTime >= me.end - .08) v.currentTime = at; }); v.play().catch(() => { }); };
     const views = root => vwReady.then(() => {   // 조회수가 있는 묶음: 길이 자리에 편별 조회수, 아래에 기준일
-      $$('.dk', root).forEach(s => { let d = '', n = 0; $$('.vw[data-ig]', s).forEach(e => { const x = e.dataset.ig && vOf({ ig: e.dataset.ig }); if (!x) return; e.textContent = fmtViews(x.v) + '회'; n++; if (x.d > d) d = x.d; }); const p = $('.src', s); if (n && p) { p.hidden = false; p.textContent = `인스타그램 조회수 · ${+d.slice(5, 7)}월 ${+d.slice(8, 10)}일 기준`; } }); });
+      $$('.dk', root).forEach(s => { let d = '', n = 0; $$('.vw[data-ig]', s).forEach(e => { const x = e.dataset.ig && vOf({ ig: e.dataset.ig }); if (!x) return; e.textContent = fmtViews(x.v) + '회'; n++; if (x.d > d) d = x.d; }); const p = $('.src', s); if (n && p) { p.hidden = false; const L = p.dataset.w.split(' ').map(id => likesOf(BY[id])).filter(Boolean), lk = L.reduce((t, x) => t + x.n, 0); p.textContent = `인스타그램 조회수${lk ? ` · 본편 좋아요 합계 ${fmtViews(lk)}` : ''} · ${+d.slice(5, 7)}월 ${+d.slice(8, 10)}일 기준`; } }); });
     const render = root => {
       if (!root) return; ac && ac.abort(); io && io.disconnect(); stop(); if (!v2()) { root.innerHTML = ''; return; }
       ac = new AbortController(); const sig = { signal: ac.signal }, L = list(), P = picksOf(), order = [...new Set([...L.filter(d => d.size === 'l'), { cards: P.map(w => ({ w })) }, ...L.filter(d => d.size !== 'l')].flatMap(d => d.cards.map(c => c.w.id)))];
@@ -385,7 +389,7 @@
       root.innerHTML = big.map(large).join('') + (P.length ? `<section class="pk" aria-labelledby="pk-h"><div class="wrap"><h2 id="pk-h">${esc(S.H.repTitle || '대표 작업')}</h2><div class="jr">${P.map(pick).join('')}</div></div></section>` : '') + (sm.length ? `<section class="dkg" aria-labelledby="dkg-h"><div class="wrap"><h2 id="dkg-h">캠페인</h2><div class="g">${sm.map(small).join('')}</div></div></section>` : '');
       const inView = new Map(), ctl = [];
       $$('.fan', root).forEach(f => {
-        const d = L.find(x => x.id === f.dataset.deck), box = f.closest('section.dk,article'), ls = $$('.ls a', box), fc = $$('.fc', f), one = $('.one[data-one]', box), l = d.size === 'l'; let at = -1, want = -1, t = 0;
+        const d = L.find(x => x.id === f.dataset.deck), box = f.closest('section.dk,article'), ls = $$('.ls a:not(.ext)', box), fc = $$('.fc', f), one = $('.one[data-one]', box), l = d.size === 'l'; let at = -1, want = -1, t = 0;
         const seg = c => c.vi === 0 && (c.w.media || {}).billboard ? segOf(c.w) : [0, 0], start = c => seg(c)[0];
         const mark = i => { if (at === i) return; at = i; fc.forEach((c, k) => { c.classList.toggle('at', k === i); c.classList.toggle('lf', i > k); i < 0 ? c.style.removeProperty('--z') : c.style.setProperty('--z', 20 - Math.abs(k - i)); });   // 고른 카드가 맨 앞, 멀어질수록 한 겹씩 뒤로
           ls.forEach((b, k) => b.classList.toggle('at', k === i)); if (one) one.textContent = i < 0 ? one.dataset.one : d.cards[i].t; };
@@ -823,14 +827,15 @@
     // 회차 줄: 원장 영상(vid)은 늘, 옛 영상은 설명(eps[순번])이 있을 때만 — 같은 영상의 규격 변형엔 줄을 만들지 않음 · 제목은 eps_h(기본 '회차')
     const storyH = (w, vs) => {
       const s = w.story, m = modN('story'); if (!s || m === 1) return '';
-      const num = x => x === '@videos' ? `${vs.length}편` : x;
+      const more = (w.media || {}).more || [], num = x => x === '@videos' ? `${vs.length + more.length}편` : x;
       const stat = (s.stats || []).map(x => `<div><b class="num">${esc(num(x[0]))}</b><span>${esc(x[1])}</span></div>`).join('');
       const R = s.roles || {}, roleRow = (h, a, o) => a && a.length ? `<div class="srow"><h5>${h}</h5><p>${a.map(x => `<span class="sc${o ? ' o' : ''}">${esc(x)}</span>`).join('')}</p></div>` : '';
       const steps = s.steps || [];
       const stepH = (st, i) => `<section class="sst" data-si="${i}"${m === 3 && i ? ' hidden' : ''}><h4>${m === 4 && st.d ? `<small class="num">${esc(st.d)}</small>` : ''}${esc(st.h)}${m !== 4 && st.d ? `<small class="num">${esc(st.d)}</small>` : ''}</h4><ul>${(st.li || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>`;
       const tabs = m === 3 ? `<div class="stabs" role="tablist" aria-label="제작 과정">${steps.map((st, i) => `<button type="button" role="tab" data-st="${i}" aria-selected="${!i}">${esc(st.h)}</button>`).join('')}</div>` : '';
       const E = s.eps || {}, eps = vs.map((v, i) => [v, i]).filter(([v, i]) => v.vid || E[i]).map(([v, i]) => { const e = E[v.vid || i] || {}; const l = chip(v.label || ''); const vv = (v.ig && VW && VW.ig && VW.ig[v.ig]) || (v.yt && VW && VW.yt && VW.yt[v.yt]);
-        return `<button type="button" class="sep" data-fi="${i}" aria-pressed="${i === 0}">${v.thumb ? `<span class="th"><img src="${esc(url(v.thumb))}" alt="" loading="lazy" decoding="async">${vcH(v)}</span>` : ''}<span class="tx"><b>${esc(l)}</b>${e.who ? `<small>${esc(e.who)}</small>` : ''}${e.what ? `<span class="wh">${esc(e.what)}</span>` : ''}${e.q ? `<q>${esc(e.q)}</q>` : ''}<small class="num mt" data-vc="${esc(v.ig || v.yt || '')}">${[v.posted ? `${+v.posted.slice(5, 7)}월 ${+v.posted.slice(8, 10)}일 공개` : '', v.dur ? fmtT(v.dur) : '', !v.thumb && vv ? `조회수 ${fmtViews(vv.v)}회` : ''].filter(Boolean).join(' · ')}</small></span></button>`; }).join('');
+        return `<button type="button" class="sep" data-fi="${i}" aria-pressed="${i === 0}">${v.thumb ? `<span class="th"><img src="${esc(url(v.thumb))}" alt="" loading="lazy" decoding="async">${vcH(v)}</span>` : ''}<span class="tx"><b>${esc(l)}</b>${e.who ? `<small>${esc(e.who)}</small>` : ''}${e.what ? `<span class="wh">${esc(e.what)}</span>` : ''}${e.q ? `<q>${esc(e.q)}</q>` : ''}<small class="num mt" data-vc="${esc(v.ig || v.yt || '')}">${[v.posted ? `${+v.posted.slice(5, 7)}월 ${+v.posted.slice(8, 10)}일 공개` : '', v.dur ? fmtT(v.dur) : '', !v.thumb && vv ? `조회수 ${fmtViews(vv.v)}회` : ''].filter(Boolean).join(' · ')}</small>${v.st ? `<small class="num">${stTxt(v)}</small>` : ''}</span></button>`; }).join('')
+        + more.map(v => { const x = vcOf(v.ig || v.yt); return `<a class="sep nov" href="${esc(v.src)}" target="_blank" rel="noopener"><span class="th" aria-hidden="true">↗</span><span class="tx"><b>${esc(v.label)}</b><small>인스타그램에서 보기</small><small class="num mt" data-vc="${esc(v.ig || '')}">${[v.posted ? `${+v.posted.slice(5, 7)}월 ${+v.posted.slice(8, 10)}일 공개` : '', x ? `조회수 ${fmtViews(x.v)}회` : ''].filter(Boolean).join(' · ')}</small>${v.st ? `<small class="num">${stTxt(v)}</small>` : ''}</span></a>`; }).join('');
       const tools = (s.tools || []).map(t => `<li><b>${esc(t.name)}</b><span>${esc(t.what)}</span></li>`).join('');
       return `<div class="story" data-v="${m}">${s.concept ? `<p class="scon">${esc(s.concept)}</p>` : ''}${stat ? `<div class="sstat">${stat}</div>` : ''}${roleRow('직접 한 일', R.mine)}${roleRow('함께한 일', R.with, 1)}`
         + (steps.length ? `<h3>제작 과정</h3>${tabs}<div class="ssteps">${steps.map(stepH).join('')}</div>` : '')
@@ -840,8 +845,8 @@
     const storyWire = (w, kind, vs, embs) => {
       const box = $('.story', el.desc); if (!box) return;
       $$('[data-st]', box).forEach(b => b.addEventListener('click', () => { $$('[data-st]', box).forEach(x => x.setAttribute('aria-selected', x === b)); $$('.sst', box).forEach(x => x.hidden = x.dataset.si !== b.dataset.st); }));
-      $$('.sep', box).forEach(b => b.addEventListener('click', () => { setFmt(kind, vs, embs, +b.dataset.fi); el.lay.scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' }); }));
-      if (!VW) vwReady.then(() => { if (!cur || cur.id !== w.id || !VW) return; vcFill(box); $$('small[data-vc]', box).forEach(n => { const x = vcOf(n.dataset.vc); if (x && !n.closest('.sep').querySelector('.th') && !/조회수/.test(n.textContent)) n.textContent += `${n.textContent ? ' · ' : ''}조회수 ${fmtViews(x.v)}회`; }); });
+      $$('button.sep', box).forEach(b => b.addEventListener('click', () => { setFmt(kind, vs, embs, +b.dataset.fi); el.lay.scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' }); }));
+      if (!VW) vwReady.then(() => { if (!cur || cur.id !== w.id || !VW) return; vcFill(box); $$('small[data-vc]', box).forEach(n => { const x = vcOf(n.dataset.vc); if (x && !n.closest('.sep').querySelector('.th img') && !/조회수/.test(n.textContent)) n.textContent += `${n.textContent ? ' · ' : ''}조회수 ${fmtViews(x.v)}회`; }); });
     };
     let cur = null, queue = [], idx = 0, idleT = null, cdT = null, lastFocus = null, autoplay = true, frame = null, vi = 0, pushed = false;
     let MUTED = (() => { try { return sessionStorage.getItem('pf.muted') === '1'; } catch (e) { return false; } })();

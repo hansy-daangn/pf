@@ -1059,6 +1059,7 @@ body[data-navhide="2"]:has(.nav.hide:not(:focus-within)) .cvw > .cv > .idc{top:v
   .theater .story .sstat b{font-size:var(--t-h)}
   .theater .story[data-v="4"] .sst h4{flex-direction:row-reverse;justify-content:flex-end;align-items:baseline;gap:var(--s1)}
 }
+.theater .story .sep.nov{color:inherit;text-decoration:none}.theater .story .sep.nov .th{display:grid;place-items:center;font-size:var(--t-h);color:var(--ink-2)}   /* 영상 파일이 없는 편: 인스타로 */
 
 /* ===== 87-deck.css ===== */
 /* deck — 홈 구성. 1 피처드 한 편 + 줄(v1) · 2 캠페인 묶음

@@ -10,7 +10,8 @@
 |---|---|---|---|---|
 | v1 | 피처드 영상 1편씩 + 재생목록 줄. 데이터까지 얼려 둠 | https://v1-pf.hansy-dawn.workers.dev/ | `01366f7a-1999-468b-8251-6f5308f5c0e0` | 커밋 `be7ca75` |
 | v2 | 캠페인 묶음(겹친 카드) 홈 | https://v2-pf.hansy-dawn.workers.dev/ | `180160aa-249d-4bc6-80a1-a9d7350063e5` | 커밋 `10e857b` |
-| **v2.1** (운영 중) | 고른 카드 기준으로 겹 순서, 조회수 1만 이상 표시 | https://v2-1-pf.hansy-dawn.workers.dev/ | `877ed5ff-5512-4626-b80f-c7f558dead2a` | 이 저장소 main |
+| v2.1 | 고른 카드 기준으로 겹 순서, 조회수 1만 이상 표시 | https://v2-1-pf.hansy-dawn.workers.dev/ | `877ed5ff-5512-4626-b80f-c7f558dead2a` | 커밋 `8c9baaf` |
+| **v2.2** (운영 중) | 개업 인터뷰 좋아요·댓글·공유, EP5 목록 추가 | https://v2-2-pf.hansy-dawn.workers.dev/ | `d74c87a3-7c92-4d5f-982a-db64a6c0850f` | 이 저장소 main |
 
 - 저장소의 `v1/` 폴더는 이보다 더 옛날(2026-09) 사이트 보존본 — 위 표의 v1과 다름
 
