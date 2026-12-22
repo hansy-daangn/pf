@@ -16,6 +16,11 @@
   let VW = null; const vwReady = fetch('https://pf-media.hansy-dawn.workers.dev/views.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => (VW = j)).catch(() => null);
   const viewsOf = w => { if (!VW) return null; let n = 0, c = 0, d = ''; (((w || {}).media || {}).videos || []).forEach(v => { const x = (v.ig && VW.ig && VW.ig[v.ig]) || (v.yt && VW.yt && VW.yt[v.yt]); if (x) { n += x.v; c++; if (x.d > d) d = x.d; } }); return c ? { n, c, d } : null; };
   const fmtViews = n => n >= 1e4 ? (n / 1e4).toFixed(1).replace(/\.0$/, '') + '만' : n.toLocaleString('ko-KR');
+  /* 조회수 표시(카드 오른쪽 아래 검은 칸) — 공개 조회수가 VB_MIN 이상인 게시 영상만. 값은 인스타에 보이는 그대로, 늦게 오면 도착할 때 채움 */
+  const VB_MIN = 1e4, vbN = (c, w) => { if (!VW) return 0; if (w) return (viewsOf(w) || { n: 0 }).n; const x = (VW.ig && VW.ig[c]) || (VW.yt && VW.yt[c]); return x ? x.v : 0; };
+  const vbTxt = (n, sum) => `<em>조회수 ${sum ? '합계 ' : ''}</em>${fmtViews(n)}`;
+  const vbH = (v, w) => { const c = v ? v.ig || v.yt || '' : '', m = w ? vidsOf(w).filter(x => x.ig || x.yt).length : 0; if (!c && !m) return ''; const n = vbN(c, w); return `<i class="vb num" ${w ? `data-w="${esc(w.id)}" data-sum="${m > 1 ? 1 : ''}"` : `data-c="${esc(c)}"`}${n >= VB_MIN ? '' : ' hidden'}>${n >= VB_MIN ? vbTxt(n, m > 1) : ''}</i>`; };
+  vwReady.then(() => $$('.vb[hidden]').forEach(e => { const n = vbN(e.dataset.c, e.dataset.w && BY[e.dataset.w]); if (n >= VB_MIN) { e.innerHTML = vbTxt(n, e.dataset.sum); e.hidden = false; } }));
   const viewsLine = w => { const x = viewsOf(w); return x ? `<div class="hl hlv">인스타그램 조회수 ${fmtViews(x.n)}회${x.c > 1 ? ` · ${x.c}편 합계` : ''} · ${+x.d.slice(5, 7)}월 ${+x.d.slice(8, 10)}일 기준</div>` : ''; };   // S.blob: 편집기에서 아직 올리지 않은 새 이미지
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const nb = s => esc(s).split(' ').map(x => `<span class="nb">${x}</span>`).join(' ');
@@ -254,7 +259,7 @@
     const E = dm('eps') > 1 ? epsOf(w) : null, stk = !nat && E && (dm('eps') === 2 || (dm('eps') === 3 && !coversOf(E)));   // eps 2(3에서 표지 없는 묶음도): 뒤에 다음 회차 표지 2장이 겹침 + 편수 · 4: 오른쪽 위 겹침 표시
     const lay = stk ? `<span class="lay" aria-hidden="true">${E.slice(1, 3).map(e => `<i style="background-image:url('${esc(url(e.c))}')"></i>`).join('')}</span>` : '';
     const mk = !E ? '' : stk ? `<span class="epn">${I_STK}${E.length}편</span>` : dm('eps') === 4 ? `<span class="epc">${I_STK}</span>` : '';
-    return `<a class="card ${cls}${(w.group === 'tools' || w.group === 'research') ? ' ui' : ''}${stk ? ' stk' : ''}" href="?w=${esc(w.id)}" data-id="${esc(w.id)}"${nat ? ` style="--ar:${arOf(w)}"` : ''}${E ? ` aria-label="${esc(w.title)} · ${E.length}편"` : ''}>${lay}<div class="art${t.fill ? ' fill' : ''}"${/^#[0-9a-f]{6}$/i.test(t.c || '') ? ` style="--c:${t.c}"` : ''}>${t.fill ? `<img class="bg" src="${esc(url(t.src))}" alt="" loading="lazy">` : ''}${img}${mk}</div><div class="t">${esc(cls === 'nat' && $('.decks') ? short(w) : w.title)}</div><div class="s">${esc(w.type || w.subtitle || '')}${E && dm('eps') === 4 ? ` · ${E.length}편` : ''}</div></a>`;
+    return `<a class="card ${cls}${(w.group === 'tools' || w.group === 'research') ? ' ui' : ''}${stk ? ' stk' : ''}" href="?w=${esc(w.id)}" data-id="${esc(w.id)}"${nat ? ` style="--ar:${arOf(w)}"` : ''}${E ? ` aria-label="${esc(w.title)} · ${E.length}편"` : ''}>${lay}<div class="art${t.fill ? ' fill' : ''}"${/^#[0-9a-f]{6}$/i.test(t.c || '') ? ` style="--c:${t.c}"` : ''}>${t.fill ? `<img class="bg" src="${esc(url(t.src))}" alt="" loading="lazy">` : ''}${img}${mk}${vbH(null, w)}</div><div class="t">${esc(cls === 'nat' && $('.decks') ? short(w) : w.title)}</div><div class="s">${esc(w.type || w.subtitle || '')}${E && dm('eps') === 4 ? ` · ${E.length}편` : ''}</div></a>`;
   };
   const dm = k => EDIT ? 1 : +(document.body.dataset[k] || 1);   // 디자인 모듈 번호(편집 화면은 늘 1)
   const playable = w => !!(w && (w.__ep || vidsOf(w).length || (w.media && w.media.youtube)));
@@ -361,7 +366,7 @@
     const vOf = v => (v.ig && VW && VW.ig && VW.ig[v.ig]) || null;
     const fan = (d, c) => { const n = d.cards.length, m = (n - 1) / 2, mx = Math.max(...d.cards.map(x => x.ar)), l = d.size === 'l';
       const ch = l ? (mx > 1.2 ? 'clamp(230px,25vw,360px)' : 'clamp(300px,32.5vw,468px)') : mx > .9 ? 'clamp(220px,22.9vw,330px)' : 'clamp(260px,27.8vw,400px)';
-      return `<div class="fan${c ? ' c' : ''}" data-deck="${esc(d.id)}" style="--n:${n};--ch:${ch};--cw:calc(var(--ch) * ${mx})"><div class="in">${d.cards.map((x, i) => `<a class="fc" href="?w=${esc(x.w.id)}${x.vi ? `&amp;v=${x.vi}` : ''}" draggable="false" data-i="${i}"${l ? ' tabindex="-1" aria-hidden="true"' : ` aria-label="${esc(x.t)} 재생"`} style="--i:${i};--k:${i - m};--a:${(i - m) ** 2};--ar:${x.ar}${x.sx ? ';--c:#fff' : ''}"><span class="fa"><img src="${esc(url(x.img))}" alt=""${x.sx ? ` style="--sx:${x.sx}%"` : ''}${l ? ' fetchpriority="high"' : ' loading="lazy"'}></span></a>`).join('')}</div></div>`; };
+      return `<div class="fan${c ? ' c' : ''}" data-deck="${esc(d.id)}" style="--n:${n};--ch:${ch};--cw:calc(var(--ch) * ${mx})"><div class="in">${d.cards.map((x, i) => `<a class="fc" href="?w=${esc(x.w.id)}${x.vi ? `&amp;v=${x.vi}` : ''}" draggable="false" data-i="${i}"${l ? ' tabindex="-1" aria-hidden="true"' : ` aria-label="${esc(x.t)} 재생"`} style="--i:${i};--k:${i - m};--a:${(i - m) ** 2};--ar:${x.ar}${x.sx ? ';--c:#fff' : ''}"><span class="fa"><img src="${esc(url(x.img))}" alt=""${x.sx ? ` style="--sx:${x.sx}%"` : ''}${l ? ' fetchpriority="high"' : ' loading="lazy"'}>${vbH(x.v)}</span></a>`).join('')}</div></div>`; };
     const large = (d, i) => `<section class="dk" aria-labelledby="dk-${esc(d.id)}"><div class="wrap bx"><div><h2 id="dk-${esc(d.id)}">${esc(d.title)}</h2><p class="one">${esc(d.one)}</p>
 <ol class="ls">${d.cards.map((x, k) => `<li><a href="?w=${esc(x.w.id)}${x.vi ? `&amp;v=${x.vi}` : ''}" data-i="${k}"><b>${esc(x.t)}${x.s ? `<small>${esc(x.s)}</small>` : ''}</b><span class="vw" data-ig="${esc(x.v.ig || '')}">${fmtT(x.v.dur)}</span></a></li>`).join('')}</ol><p class="src" hidden></p></div>${fan(d, true)}</div></section>`;
     const small = d => `<article>${fan(d, false)}<h3>${esc(d.title)}<small>${d.cards.length}편</small></h3><p class="one" data-one="${esc(d.one)}">${esc(d.one)}</p></article>`;
@@ -380,15 +385,17 @@
       root.innerHTML = big.map(large).join('') + (P.length ? `<section class="pk" aria-labelledby="pk-h"><div class="wrap"><h2 id="pk-h">${esc(S.H.repTitle || '대표 작업')}</h2><div class="jr">${P.map(pick).join('')}</div></div></section>` : '') + (sm.length ? `<section class="dkg" aria-labelledby="dkg-h"><div class="wrap"><h2 id="dkg-h">캠페인</h2><div class="g">${sm.map(small).join('')}</div></div></section>` : '');
       const inView = new Map(), ctl = [];
       $$('.fan', root).forEach(f => {
-        const d = L.find(x => x.id === f.dataset.deck), box = f.closest('section.dk,article'), ls = $$('.ls a', box), fc = $$('.fc', f), one = $('.one[data-one]', box), l = d.size === 'l'; let at = -1, t = 0;
+        const d = L.find(x => x.id === f.dataset.deck), box = f.closest('section.dk,article'), ls = $$('.ls a', box), fc = $$('.fc', f), one = $('.one[data-one]', box), l = d.size === 'l'; let at = -1, want = -1, t = 0;
         const seg = c => c.vi === 0 && (c.w.media || {}).billboard ? segOf(c.w) : [0, 0], start = c => seg(c)[0];
-        const mark = i => { if (at === i) return; at = i; fc.forEach((c, k) => c.classList.toggle('at', k === i)); ls.forEach((b, k) => b.classList.toggle('at', k === i)); if (one) one.textContent = i < 0 ? one.dataset.one : d.cards[i].t; };
-        const on = i => { f.classList.add('on'); mark(i); play(fc[i], d.cards[i].v, start(d.cards[i])); };
-        const rest = () => { clearTimeout(t); f.classList.remove('on'); mark(-1); if (live && f.contains(live.host)) stop(); idle(); };
+        const mark = i => { if (at === i) return; at = i; fc.forEach((c, k) => { c.classList.toggle('at', k === i); c.classList.toggle('lf', i > k); i < 0 ? c.style.removeProperty('--z') : c.style.setProperty('--z', 20 - Math.abs(k - i)); });   // 고른 카드가 맨 앞, 멀어질수록 한 겹씩 뒤로
+          ls.forEach((b, k) => b.classList.toggle('at', k === i)); if (one) one.textContent = i < 0 ? one.dataset.one : d.cards[i].t; };
+        const on = i => { want = i; f.classList.add('on'); mark(i); play(fc[i], d.cards[i].v, start(d.cards[i])); };
+        const rest = () => { clearTimeout(t); want = -1; f.classList.remove('on'); mark(-1); if (live && f.contains(live.host)) stop(); idle(); };
         const idle = () => { if (l && inView.get(f) > .6) play(fc[0], d.cards[0].v, ...seg(d.cards[0])); };   // 큰 묶음은 가만히 있어도 맨 앞 한 편이 무음 재생
         const go = i => { const c = d.cards[i]; Theater.open(c.w.id, { queue: order, autoplay: true, ...(c.vi ? { vi: c.vi } : {}) }); };
-        const soon = i => { clearTimeout(t); f.classList.add('on'); t = setTimeout(() => on(i), at < 0 ? 60 : 110); };   // 펼쳐지는 동안 카드가 포인터 밑을 지나가도 깜빡이지 않게 잠깐 기다림
-        if (HOVER) { fc.forEach((c, i) => c.addEventListener('pointerenter', () => soon(i), sig)); ls.forEach((b, i) => b.addEventListener('pointerenter', () => soon(i), sig)); f.addEventListener('pointerleave', rest, sig); const o = $('.ls', box); o && o.addEventListener('pointerleave', rest, sig); }
+        const soon = i => { if (want === i) return; want = i; clearTimeout(t); const first = at < 0; f.classList.add('on'); if (first) mark(i); t = setTimeout(() => on(i), first ? 60 : 90); };   // 겹 순서는 펼침과 동시에. 옆 카드로 옮길 때만 잠깐 기다려 스치는 건 무시
+        if (HOVER) { fc.forEach((c, i) => c.addEventListener('pointermove', e => (e.movementX || e.movementY || at < 0) && soon(i), sig));   // 포인터가 가만히 있는데 카드가 밑으로 지나간 건 고른 게 아님
+          ls.forEach((b, i) => b.addEventListener('pointerenter', () => soon(i), sig)); f.addEventListener('pointerleave', rest, sig); const o = $('.ls', box); o && o.addEventListener('pointerleave', rest, sig); }
         [...fc, ...ls].forEach(b => { const i = +b.dataset.i; b.addEventListener('focus', () => b.matches(':focus-visible') && on(i), sig); b.addEventListener('blur', () => rest(), sig); b.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); clearTimeout(t); go(i); }, sig); });
         ctl.push({ f, idle, rest, on, l }); });
       $$('.pc', root).forEach(b => { const w = BY[b.dataset.id], v = vidsOf(w)[0], a = startOf(w); const go = () => v && play(b, v, a), off = () => { if (live && live.host === b) stop(); };
