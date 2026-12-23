@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""HANSY portfolio — static build. data/*.json → /home/claude/pf/*.html"""
+"""김한결 포트폴리오 — 정적 빌드. data/*.json → 루트 html·css·js"""
 import json, html, pathlib, shutil, datetime, re, hashlib, subprocess
 import os
 REPO = pathlib.Path(__file__).resolve().parent.parent
@@ -8,12 +8,19 @@ W = json.load(open(DATA/'works.json')); R = json.load(open(DATA/'resume.json'))
 H = json.load(open(DATA/'home.json')) if (DATA/'home.json').exists() else {}
 D = json.load(open(DATA/'design.json'))
 BODY_ATTR = ''.join(f' data-{k}="{v}"' for k, v in D['pick'].items() if D['modules'][k].get('type') != 'range') + ' style="' + ''.join(f"--{k}:{v}{D['modules'][k].get('unit', '')};" for k, v in D['pick'].items() if D['modules'][k].get('type') == 'range') + '"'
+# 글: data/words.json 의 첫 번째 안이 기본. 고르기 화면(/design/)에서 고르거나 직접 쓴 글은 design.json 의 say 에 문장 그대로 있고, 있으면 그것을 씀
+TX = {k: v['opts'][0] for k, v in json.load(open(DATA/'words.json'))['words'].items()}; SAY = D.get('say') or {}
+def T(k): return SAY.get(k, TX[k])
+def tt(tag, k, cls=''): return f'<{tag}{f" class={chr(34)}{cls}{chr(34)}" if cls else ""} data-t="{k}">{html.escape(T(k))}</{tag}>'
+for _w in W:
+    for _k in ('title', 'one', 'how', 'gain'):
+        if f"w.{_w['id']}.{_k}" in SAY: (_w if _k == 'title' else _w.setdefault('copy', {}))[_k] = SAY[f"w.{_w['id']}.{_k}"]
 W = [w for w in W if w.get('grade', 3) <= 2]
 BY = {w['id']: w for w in W}
 def e(s): return html.escape(str(s if s is not None else ''))
 def nb(s): return ' '.join(f'<span class="nb">{e(x)}</span>' for x in str(s).split(' '))
 GROUPS = {'performance': '퍼포먼스 소재', 'tools': '도구 · 자동화', 'ai': 'AI 생성', 'research': '기획 · 리서치', 'personal': '개인 작업'}
-KINDS = {'3d': '3D 영상', 'ai': 'AI 영상', 'motion': '모션 영상', 'owned': '온드 콘텐츠', 'image': '이미지 소재', 'personal': '개인 작업', 'tools': '도구 · 자동화'}
+KINDS = {'3d': '3D', 'ai': 'AI 영상', 'motion': '모션그래픽', 'live': '실사 영상', 'image': '이미지', 'tools': '도구'}
 SITE = 'https://pf.hansy-dawn.workers.dev/'
 EMAIL = R.get('email', '')
 # 원격 영상(pf-media 등 https://…)도 파생 이미지·음량 측정을 하도록 한 번 받아 .cache/remote 에 둔다(깃 제외)
@@ -255,7 +262,7 @@ def head(title, desc, canon, og=None, vp='width=device-width,initial-scale=1,vie
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{SITE}{canon}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{SITE}{og or 'assets/poster/td_review2605_h.jpg'}"><meta property="og:type" content="website">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "Person", "name": "김한결", "alternateName": "Hansy", "jobTitle": R.get("title", ""), "email": "mailto:" + EMAIL, "url": SITE, "sameAs": ["https://github.com/hansy-daangn"]}, ensure_ascii=False)}</script>
+<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "Person", "name": "김한결", "alternateName": "Hansy", "url": SITE, "sameAs": ["https://github.com/hansy-daangn"]}, ensure_ascii=False)}</script>
 <link rel="stylesheet" href="css/site.css"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%230e0e10%22/%3E%3Crect x=%228%22 y=%2213%22 width=%2216%22 height=%226%22 fill=%22%23cc1433%22/%3E%3C/svg%3E"></head>'''
 CHJS = '<script src="js/gal.js" defer></script>'
 def gallery(mode):
@@ -263,47 +270,45 @@ def gallery(mode):
     items = [w for w in W if (w['group'] == 'tools') == (mode == 'tool')]
     return f'<section id="gal" data-mode="{mode}" aria-label="{"도구" if mode == "tool" else "작업"} 전체"></section>{noscript(items)}'
 def nav(cur):
-    tabs = [('index.html', '홈'), ('works.html', '작업'), ('tools.html', '도구'), ('resume.html', '이력서')]
-    t = ''.join(f'<a href="{h}"{" aria-current=\"page\"" if h == cur else ""}>{n}{"<i class=\"ul\" aria-hidden=\"true\"></i>" if h == cur else ""}</a>' for h, n in tabs)   # .ul = 현재 탭 밑줄(탭을 옮기면 새 탭으로 미끄러짐, P37)
-    return f'<a class="skip" href="#main">본문 바로가기</a><header class="nav"><div class="wrap in"><a class="lg" href="index.html">Hansy<small>Kim Hangyeol</small><span class="jb">김한결, 마케팅 디자이너</span></a><nav class="tabs" aria-label="주요 메뉴">{t}</nav><div class="cta"><a class="ml" href="mailto:{e(EMAIL)}">{e(EMAIL)}</a>{APS("n")}{SBTN}<a class="btn acc" href="index.html?reel" data-reel>{ico("play","sm")}<span>쇼릴</span></a></div></div></header>'
-def APS(where):
-    """미리보기 자동 재생 스위치(P39 apswitch) — 2 = 푸터(f), 3 = 내비(n). 보이는 건 site.js가 고른 번호에 맞춰 hidden을 풂"""
-    knob = f'<i class="kn" aria-hidden="true">{ico("play", "on")}{ico("pause", "off")}</i>'
-    if where == 'n': return f'<button class="aps n" type="button" role="switch" aria-checked="true" aria-label="미리보기 자동 재생" title="미리보기 자동 재생" hidden>{knob}</button>'
-    return f'<button class="aps f" type="button" role="switch" aria-checked="true" hidden><span>미리보기 자동 재생</span>{knob}</button>'
+    tabs = [('index.html', 'tab.home'), ('works.html', 'tab.works'), ('tools.html', 'tab.tools'), ('resume.html', 'tab.cv')]
+    t = ''.join(f'<a href="{h}"{" aria-current=\"page\"" if h == cur else ""}>{tt("span", k)}{"<i class=\"ul\" aria-hidden=\"true\"></i>" if h == cur else ""}</a>' for h, k in tabs)   # .ul = 현재 탭 밑줄(탭을 옮기면 새 탭으로 미끄러짐, P37)
+    return f'<a class="skip" href="#main">본문 바로가기</a><header class="nav"><div class="wrap in"><a class="lg" href="index.html" data-t="nav.logo">{e(T("nav.logo"))}</a><nav class="tabs" aria-label="주요 메뉴">{t}</nav></div></header>'
 def foot():
-    return f'''<footer><div class="wrap in"><span>© {datetime.date.today().year} 김한결 Hansy</span><span>{APS("f")}<a href="mailto:{e(EMAIL)}">{e(EMAIL)}</a> · <a href="https://github.com/hansy-daangn" target="_blank" rel="noopener">GitHub ↗</a></span></div></footer>'''
+    return f'<footer><div class="wrap in">{tt("span", "foot")}</div></footer>'
 def tail(extra='', edit=False):
     ALL = json.load(open(DATA/'works.json'))
     XP = X   # 필름스트립 메타(27건 ≈ 5KB)도 공개 페이지에 — 상영관 진행 바 장면 미리보기(P15), 이미지는 처음 올릴 때만 받음 · data/derived.json과 같아져 로드 직후 불필요한 다시 그리기도 없어짐
-    blob = json.dumps({'works': ALL, 'home': H, 'design': D, 'derived': XP}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    blob = json.dumps({'works': ALL, 'home': H, 'design': {**D, 'sets': []}, 'derived': XP, 'text': TX}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     spec = '' if edit else SPECRULES   # 편집 화면은 미리 렌더하지 않음
     return f'{ICONS}<script type="application/json" id="pf-data">{blob}</script><script src="js/site.js" defer></script>{extra}{spec}</body></html>'
 # P37 탭 이동 즉시: 내비 탭(지금 탭 제외)에 0.2초 올리면 그 페이지를 미리 렌더(크롬 121+, 미지원 브라우저는 무시). /edit·/design·w/는 내비 탭이 아니라 대상 밖
 SPECRULES = '<script type="speculationrules">{"prerender":[{"source":"document","where":{"selector_matches":".nav .tabs a:not([aria-current])"},"eagerness":"moderate"}]}</script>'
 
-WHO = '김한결 — 모션·3D로 광고 영상을 만들고, 성과를 읽는 도구까지 직접 만드는 디자이너'
+WHO = '김한결 포트폴리오. ' + (T('intro') or T('hero'))
 def noscript(items):
     return '<noscript><ul class="wrap">' + ''.join(f'<li><a href="w/{e(w["id"])}.html">{e(w["title"])}</a></li>' for w in items) + '</ul></noscript>'
-INTRO = f'<section class="intro wrap"><h1>{e(R.get("tagline", WHO))}</h1><p class="ld">{e(R.get("lead",""))}</p><p>김한결 · 당근 마케팅 디자이너 · 3D, 모션, AI 영상</p></section><div class="decks"></div>'
+def me():
+    """첫 화면: 누구인지 · 무엇을 쓰는지 · 어떤 일을 했는지. 글은 모두 words.json"""
+    row = lambda k: f'<div>{tt("dt", "l." + k)}{tt("dd", "f." + k)}</div>'
+    return f'''<section class="me"><div class="wrap in"><img class="ph" src="assets/img/profile.jpg" alt="김한결" width="700" height="1050">
+<div class="hi">{tt("p", "me.name", "nm")}{tt("h1", "hero")}{tt("p", "intro", "ld")}<a class="ml" href="mailto:{e(EMAIL)}">{e(EMAIL)}</a></div>
+<dl class="info">{"".join(row(k) for k in ("now", "before", "edu", "prize"))}</dl><dl class="info">{"".join(row(k) for k in ("edit", "3d", "ai", "code"))}</dl></div></section>'''
 def home(edit=False):
     feat0 = next((BY[i] for i in H.get('billboard') or [] if i in BY), None)
     body = f'''<body class="home" data-base="./"{' data-edit="1"' if edit else ''}>{nav('index.html')}<main>
-{INTRO if not edit else ''}<section class="feat" aria-label="피처드 작업"></section><div class="rows"></div>{noscript(W)}
+{'<section class="feat" aria-label="피처드 작업"></section><div class="rows"></div>' if edit else me() + '<div class="decks"></div>'}{noscript(W)}
 </main>{foot()}{tail('<script src="js/key.js"></script><script src="js/edit.js" defer></script>' if edit else '', edit)}'''
-    h = head('Hansy — 김한결 · 모션 · 3D · AI · 도구', WHO, '', poster(feat0) if feat0 else None, 'width=device-width,initial-scale=1,viewport-fit=cover' if edit else VP())
+    h = head('김한결 포트폴리오', WHO, '', poster(feat0) if feat0 else None, 'width=device-width,initial-scale=1,viewport-fit=cover' if edit else VP())
     if edit: h = h.replace('<meta charset="utf-8">', '<meta charset="utf-8"><base href="../"><meta name="robots" content="noindex">', 1).replace('<link rel="stylesheet" href="css/site.css">', '<link rel="stylesheet" href="css/site.css"><link rel="stylesheet" href="css/edit.css">')
     return h + body
 
 def works():
     body = f'''<body data-base="./">{nav('works.html')}<main>{gallery('work')}</main>{foot()}{tail(CHJS)}'''
-    return head('작업 — Hansy', '김한결의 전체 작업: 3D · AI · 모션 광고 영상, 온드 콘텐츠, 이미지 소재, 개인 작업.', 'works.html', vp=VP()) + body
+    return head('작업, 김한결 포트폴리오', '김한결이 만든 3D, AI 영상, 모션그래픽, 실사 영상, 이미지를 모두 볼 수 있습니다.', 'works.html', vp=VP()) + body
 
-SBTN = ('<button class="sbtn" type="button" data-gs hidden aria-label="검색" title="검색 (/)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'
-        '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg></button>')   # 어디서나 검색(P35 gsearch 2) — 고른 번호일 때만 CSS가 보이게 함
 def tools():
     body = f'''<body data-base="./">{nav('tools.html')}<main>{gallery('tool')}</main>{foot()}{tail(CHJS)}'''
-    return head('도구 — Hansy', '김한결이 제작하며 막힌 일을 풀려고 직접 만든 도구. 시연을 보고 바로 써볼 수 있습니다.', 'tools.html', vp=VP()) + body
+    return head('도구, 김한결 포트폴리오', '김한결이 되풀이되는 일을 줄이려고 직접 만든 도구입니다. 시연을 보고 바로 써 볼 수 있습니다.', 'tools.html', vp=VP()) + body
 
 def ym(s):
     s = str(s or '').strip()
@@ -312,38 +317,35 @@ def ym(s):
 ALLBY = {w["id"]: w for w in W}
 def cvw(i):   # 이력서 줄 옆 작품 그림 — 누르면 그 자리에서 상영관
     st = (X.get(i) or {}).get('st', {}).get('0') if i else None
-    return f'<a class="cvt" data-w="{i}" href="works.html?w={i}" aria-label="{e(ALLBY[i]["title"])} 보기"><img src="{st["src"]}" alt="" loading="lazy"></a>' if st else ''
+    return f'<a class="cvt" data-id="{i}" href="works.html?w={i}" aria-label="{e(ALLBY[i]["title"])} 보기"><img src="{st["src"]}" alt="" loading="lazy"></a>' if st else ''
 def cvproof():   # 이력서 맨 위 대표 성과 3건 — 작품이 재생되고 누르면 상영관
-    li = [f'<li><a data-w="{p["w"]}" data-k="{p.get("v",0)}" href="works.html?w={p["w"]}"><span class="vz" data-v="{p["w"]}" data-k="{p.get("v",0)}"><img src="{X[p["w"]]["st"][str(p.get("v",0))]["src"]}" alt=""></span><b>{e(p["n"])}</b><span class="t">{e(p["t"])}</span><span class="s">{e(p["s"])}</span></a></li>' for p in R.get('proof', []) if X.get(p['w'], {}).get('st')]
+    li = [f'<li><a data-id="{p["w"]}" data-k="{p.get("v",0)}" href="works.html?w={p["w"]}"><span class="vz" data-v="{p["w"]}" data-k="{p.get("v",0)}"><img src="{X[p["w"]]["st"][str(p.get("v",0))]["src"]}" alt=""></span>{tt("b", f"cv.p{i}.n")}{tt("span", f"cv.p{i}.t", "t")}{tt("span", f"cv.p{i}.s", "s")}</a></li>' for i, p in enumerate(R.get('proof', [])) if X.get(p['w'], {}).get('st')]
     return '<ul class="pf3">' + ''.join(li) + '</ul>' if li else ''
 def resume():
+    h3 = lambda k: f'<h3 id="cv-{k}" data-t="cv.h.{k}">{e(T("cv.h." + k))}</h3>'
     def tbl(rows, cls=''): return f'<table class="{cls}">' + ''.join(rows) + '</table>'
     edu = [x for x in R.get('education', []) if '고등학교' not in x.get('school', '')]
     edu_t = tbl(f'<tr><td class="d">{e(ym(x["period"]))}</td><td><b>{e(x["school"])}</b><span class="sm">{e(x.get("major",""))}</span></td></tr>' for x in edu)
-    car = tbl(f'<tr><td class="d">{e(ym(x["period"]))}</td><td><b>{e(x["org"])} · {e(x["title"])}</b><span class="sm">{e(x.get("desc",""))}</span></td></tr>' for x in R.get('career', []))
-    PRIMARY = {'2D': 2, '3D': 2, 'AI': 1, '개발·데이터': 2}
-    def skl(k, v):
-        if not isinstance(v, list): return e(v)
-        n = PRIMARY.get(k, 0); return ' · '.join((f'<b>{e(x)}</b>' if i < n else e(x)) for i, x in enumerate(v))
+    car = tbl(f'<tr><td class="d">{e(ym(x["period"]))}</td><td><b>{e(x["org"])}</b>{tt("span", f"cv.c{i}", "sm")}</td></tr>' for i, x in enumerate(R.get('career', [])))
+    def skl(k, v): return ', '.join(e(x) for x in v) if isinstance(v, list) else e(v)
     sk = tbl((f'<tr><td class="d">{e(k)}</td><td>{skl(k, v)}</td></tr>' for k, v in (R.get('skills') or {}).items()), 'skills')
     aw = R.get('awards', [])
     uni = [a for a in aw if a.get('date', '') >= '2019-03']; hs = [a for a in aw if a.get('date', '') < '2019-03']
-    def awrow(a): return f'<tr><td class="d">{e(ym(a.get("date","")))}</td><td>{cvw(a.get("w"))}<b>{e(a.get("name",""))}</b> <b class="pz">{e(a.get("prize",""))}</b><span class="sm">{e(a.get("field",""))} · {e(a.get("role",""))} · {e(a.get("host",""))}</span></td></tr>'
-    awards = f'<h3 id="cv-awards">수상 <small>{len(aw)}건 — 대학 이후 {len(uni)} · 고교 {len(hs)}</small></h3>' + tbl(awrow(a) for a in uni) + (f'<details><summary>고교 시절 {len(hs)}건</summary>' + tbl(awrow(a) for a in hs) + '</details>' if hs else '')
-    papers = ''.join(f'<tr><td class="d">{e(p.get("year",""))}</td><td><b>{e(p.get("title",""))}</b><span class="sm">{e(p.get("role",""))} · {e(p.get("venue",""))} · {e(p.get("award",""))}</span><span class="sm">{e(p.get("summary",""))}</span></td></tr>' for p in R.get('papers', []))
-    summary = ' '.join(R['summary']) if isinstance(R.get('summary'), list) else R.get('summary', '')
+    def awrow(a): return f'<tr><td class="d">{e(ym(a.get("date","")))}</td><td>{cvw(a.get("w"))}<b>{e(a.get("name",""))}</b> <b class="pz">{e(a.get("prize",""))}</b><span class="sm">{e(", ".join(x for x in (a.get("field"), a.get("role"), a.get("host")) if x))}</span></td></tr>'
+    awards = h3('awards') + tbl(awrow(a) for a in uni) + (f'<details><summary>고등학교 때 받은 상 {len(hs)}개</summary>' + tbl(awrow(a) for a in hs) + '</details>' if hs else '')
+    papers = ''.join(f'<tr><td class="d">{e(p.get("year",""))}</td><td><b>{e(p.get("title",""))}</b><span class="sm">{e(", ".join(x for x in (p.get("role"), p.get("venue"), p.get("award")) if x))}</span><span class="sm">{e(p.get("summary",""))}</span></td></tr>' for p in R.get('papers', []))
     toc = '<nav class="toc" aria-label="이력서 목차">' + ''.join(f'<a href="#cv-{k}">{n}</a>' for k, n in [('career', '경력'), ('edu', '학력'), ('skills', '기술'), ('awards', '수상')] + ([('papers', '논문')] if papers else [])) + '</nav>'   # cvtoc 2에서만 보임
     body = f'''<body data-base="./">{nav('resume.html')}<main><div class="wrap sec cvw"><div class="cv">
-<header class="idc"><img src="assets/img/profile.jpg" alt="김한결" width="104" height="136"><a class="cvr" href="index.html?reel" aria-label="쇼릴 보기"></a><div><h1 class="nm">{e(R["name"])}</h1><div class="jb">{e(R.get("title",""))}</div><div class="em"><a href="mailto:{e(EMAIL)}">{e(EMAIL)}</a> · <a href="https://github.com/hansy-daangn" target="_blank" rel="noopener">github.com/hansy-daangn</a></div><div class="base">{e(R.get("base_line","병역 육군 병장 만기전역 · 입사 가능 시기 협의 후 즉시"))}</div></div>{toc}</header>
-<p class="tag">{e(R.get("tagline",""))}</p><p class="ds">{e(summary)}</p>
+<header class="idc"><img src="assets/img/profile.jpg" alt="김한결" width="104" height="136"><div><h1 class="nm">{e(R["name"])}</h1><div class="em"><a href="mailto:{e(EMAIL)}">{e(EMAIL)}</a><br><a href="https://github.com/hansy-daangn" target="_blank" rel="noopener">github.com/hansy-daangn</a></div>{tt("div", "cv.base", "base")}</div>{toc}</header>
+{tt("p", "cv.tag", "tag")}{tt("p", "cv.sum", "ds")}
 {cvproof()}
-<h3 id="cv-career">경력</h3>{car}
-<h3 id="cv-edu">학력</h3>{edu_t}
-<h3 id="cv-skills">기술</h3>{sk}
+{h3("career")}{car}
+{h3("edu")}{edu_t}
+{h3("skills")}{sk}
 {awards}
-{f'<h3 id="cv-papers">논문</h3><table>{papers}</table>' if papers else ''}
+{h3("papers") + '<table>' + papers + '</table>' if papers else ''}
 </div></div></main>{foot()}{tail()}'''
-    return head('이력서 — 김한결 Hansy', '김한결(Hansy) 이력서 — 경력, 학력, 기술, 수상, 논문.', 'resume.html', vp=VP()) + body
+    return head('이력서, 김한결 포트폴리오', '김한결의 경력, 학력, 기술, 수상, 논문.', 'resume.html', vp=VP()) + body
 
 (OUT/'css').mkdir(exist_ok=True); (OUT/'js').mkdir(exist_ok=True)
 (OUT/'css/site.css').write_text('\n'.join(f'/* ===== {f.name} ===== */\n' + f.read_text(encoding='utf-8') for f in sorted((SRC/'css').glob('*.css'))), encoding='utf-8'); shutil.copy(SRC/'site.js', OUT/'js/site.js')
@@ -368,13 +370,13 @@ for w in W:
     if not has_media(w): continue
     c = w.get('copy') or {}; m = w.get('media') or {}; og = m.get('poster16') or poster(w)
     desc = c.get('one') or w.get('type') or ''
-    (OUT/'w'/f"{w['id']}.html").write_text(f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>{e(w["title"])} — Hansy</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{SITE}works.html?w={e(w["id"])}">
-<meta property="og:title" content="{e(w["title"])} — 김한결 Hansy"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{SITE}{e(og)}"><meta property="og:type" content="video.other"><meta name="twitter:card" content="summary_large_image">
+    (OUT/'w'/f"{w['id']}.html").write_text(f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>{e(w["title"])}, 김한결 포트폴리오</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{SITE}works.html?w={e(w["id"])}">
+<meta property="og:title" content="{e(w["title"])}, 김한결 포트폴리오"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{SITE}{e(og)}"><meta property="og:type" content="video.other"><meta name="twitter:card" content="summary_large_image">
 <meta http-equiv="refresh" content="0;url=../works.html?w={e(w["id"])}"></head><body><a href="../works.html?w={e(w["id"])}">{e(w["title"])}</a><script>location.replace('../works.html?w={e(w["id"])}'+(location.search?'&'+location.search.slice(1):''))</script></body></html>''', encoding='utf-8')
 urls = ['', 'works.html', 'tools.html', 'resume.html'] + [f"w/{w['id']}.html" for w in W if has_media(w)]
 (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{SITE}{u}</loc></url>' for u in urls) + '</urlset>\n', encoding='utf-8')
 (OUT/'robots.txt').write_text(f'User-agent: *\nDisallow: /edit/\nDisallow: /design/\nDisallow: /upload/\nSitemap: {SITE}sitemap.xml\n', encoding='utf-8')
-(OUT/'404.html').write_text(head('페이지를 찾을 수 없음 — Hansy', '김한결 포트폴리오', '404.html').replace('href="css/site.css"', 'href="/css/site.css"') + f'''<body{BODY_ATTR}><main><div class="wrap sec"><h1 class="pg-h">페이지를 찾을 수 없습니다</h1><p><a class="btn" href="/">홈으로</a></p></div></main></body></html>''', encoding='utf-8')
+(OUT/'404.html').write_text(head('페이지를 찾을 수 없음, 김한결 포트폴리오', '김한결 포트폴리오', '404.html').replace('href="css/site.css"', 'href="/css/site.css"') + f'''<body{BODY_ATTR}><main><div class="wrap sec"><h1 class="pg-h">페이지를 찾을 수 없습니다</h1><p><a class="btn" href="/">홈으로</a></p></div></main></body></html>''', encoding='utf-8')
 def files(w):
     m = w.get('media') or {}
     yield poster(w)

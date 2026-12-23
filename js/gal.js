@@ -1,59 +1,68 @@
 /* 작업·도구 탭 — 들어오면 전부가 썸네일로 보이고, 올린 것만 또렷해지며 그 자리에서 재생된다.
    작업: 누르면 상영관(site.js Theater). 도구: 누르면 시연 화면 → 「직접 써 보기」로 진짜 도구.
-   자료·상영관·소리는 site.js(window.PF)의 것을 그대로 쓴다. 순서는 data/home.json의 ch */
+   자료·상영관·소리는 site.js(window.PF)의 것을 그대로 쓴다. 순서는 data/home.json 의 list, 글은 data/words.json */
 (() => {
 'use strict';
 const PF = window.PF, G = document.getElementById('gal'); if (!PF || !G) return;
 const TOOL = G.dataset.mode === 'tool', { url, esc, ico } = PF, calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const $ = (s, r = G) => r.querySelector(s), $$ = (s, r = G) => [...r.querySelectorAll(s)], mk = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
-const X = PF.S.X, BY = PF.BY, CH = PF.S.H.gal || {}, cl = (v, a, b) => v < a ? a : v > b ? b : v;
-const split = w => { const [a, ...b] = String(w.title).split(' — '); return [a, b.join(' — ')]; };
+const X = PF.S.X, BY = PF.BY, CH = PF.S.H.list || {}, dm = k => +(document.body.dataset[k] || 1), cl = (v, a, b) => v < a ? a : v > b ? b : v;
+const SEC = c => c.startsWith('d.') ? c + '.t' : c, CAMP = c => c.startsWith('d.');   // 구역 이름은 홈과 같은 글(words.json)을 씀
+const dot = x => /[다요죠]$/.test(x || '') ? x + '.' : x || '', split = w => { const [a, ...b] = String(w.title).split(' — '); return [a, b.join(' — ')]; };
 
 /* ---------- 칸 만들기: 내용이 다른 영상은 저마다 한 칸(규격만 다르면 한 칸) ---------- */
 const chaps = TOOL ? [['', CH.tools || []]] : (CH.works || []).map(c => [c[0], c[1].slice()]);
-{ const seen = new Set(chaps.flatMap(c => c[1])), rest = PF.DATA.filter(w => PF.isTool(w) === TOOL && !seen.has(w.id)).map(w => w.id); if (rest.length) chaps.push([TOOL ? '' : '더 보기', rest]); }
+{ const seen = new Set(chaps.flatMap(c => c[1])), rest = PF.DATA.filter(w => PF.isTool(w) === TOOL && !seen.has(w.id)).map(w => w.id); if (rest.length) chaps.push([TOOL ? '' : 'g.rest', rest]); }
+const DK = {}; (PF.S.H.decks || []).forEach(d => (d.cards || []).forEach((c, n) => { const k = c.v || 0; DK[`${c.w}:${k}`] = `e.${d.id}.${n}`; if (!(c.w in DK)) DK[c.w] = k; }));   // 홈 묶음의 카드 이름과 규격을 그대로 따름
+const epT = (id, k, x) => PF.t(DK[`${id}:${k}`] || '') || x;
 const cells = [];
 chaps.forEach(([ch, ids], ci) => ids.filter(i => BY[i]).forEach(id => {
-  const w = BY[id], d = X[id] || {}, st = d.st || {}, m = w.media || {}, vs = m.videos || [], im = m.images || [], [a, b] = split(w), base = { w, id, ci, ch, k: 0 };
-  if (TOOL) { cells.push({ ...base, t: a, s: b || w.type, img: d.tf ? d.tf.img : m.shot || m.poster, v: d.tf && d.tf.src, ar: 1.6, n: '' }); return; }
-  const E = PF.epsOf(w);
-  if (E) { E.forEach(e => cells.push({ ...base, k: e.k, t: e.t, s: a, img: e.v.thumb || (st[e.k] || {}).src || m.poster, c: (st[e.k] || {}).c, v: e.v.sd || e.v.hd, at: e.v.thumb ? 0 : (st[e.k] || {}).at || 0, ar: (e.v.w || 9) / (e.v.h || 16), n: '' })); return; }
-  const n = vs.length > 1 ? `${vs.length}규격` : !vs.length && im.length > 1 ? `이미지 ${im.length}` : '';
-  cells.push({ ...base, t: b && /^(찐당근|당근가 키워드|당근을 만나고|커뮤니티 썰|키워드 이미지|중고거래 노트북|당근알바)/.test(a) ? b : a, s: b && /^(찐당근|당근가 키워드|당근을 만나고|커뮤니티 썰|키워드 이미지|중고거래 노트북|당근알바)/.test(a) ? a : b, img: (st[0] || {}).src || m.poster || m.shot, c: (st[0] || {}).c, v: vs[0] && (vs[0].sd || vs[0].hd), at: (st[0] || {}).at || 0, ar: (st[0] || {}).ar || 16 / 9, n });
+  const w = BY[id], d = X[id] || {}, st = d.st || {}, m = w.media || {}, vs = m.videos || [], [a, b] = split(w), base = { w, id, ci, ch, k: 0 };
+  if (TOOL) { cells.push({ ...base, t: a, s: b || w.type, img: d.tf ? d.tf.img : m.shot || m.poster, v: d.tf && d.tf.src, ar: 1.6 }); return; }
+  /* 캠페인 구역에서는 편 이름이 굵은 글(캠페인 이름은 구역 제목에 있음), 종류 구역과 걸러 본 화면에서는 작품 이름이 굵은 글 */
+  const E = PF.epsOf(w), C = CAMP(ch), one = (k, ep, o) => cells.push({ ...base, k, ek: k, t: C ? ep || a : a, ep: C ? '' : ep, ft: a, fe: ep, ...o });
+  if (E) { E.forEach(e => one(e.k, epT(id, e.k, e.t), { img: e.v.thumb || (st[e.k] || {}).src || m.poster, c: (st[e.k] || {}).c, v: e.v.sd || e.v.hd, at: e.v.thumb ? 0 : (st[e.k] || {}).at || 0, ar: (e.v.w || 9) / (e.v.h || 16) })); return; }
+  const k = C && st[DK[id]] ? DK[id] : 0, s = st[k] || {}, v = vs[k];
+  one(k, b, { img: s.src || m.poster || m.shot, c: s.c, v: v && (v.sd || v.hd), at: s.at || 0, ar: s.ar || 16 / 9 });
 }));
 
 /* ---------- 틀 ---------- */
-const FLT = TOOL ? [] : [['', '전체', () => 1], ['3d', '3D', w => w.kinds.includes('3d')], ['ai', 'AI', w => w.kinds.includes('ai')], ['motion', '모션', w => w.kinds.includes('motion')], ['owned', '온드', w => w.kinds.includes('owned')], ['image', '이미지', w => w.kinds.includes('image') || !(w.media.videos || []).length && !(w.media || {}).youtube], ['personal', '개인 작업', w => w.group === 'personal']];
+const FLT = TOOL ? [] : [['', () => 1], ...['3d', 'ai', 'motion', 'live', 'image'].map(k => [k, w => w.kinds.includes(k)])], fk = k => k ? `k.${k}` : 'g.all';
 const parse = () => { const o = { kind: '', q: '', made: '' }; location.hash.slice(1).split('&').filter(Boolean).forEach(p => { const i = p.indexOf('='), k = i < 0 ? 'kind' : p.slice(0, i); let v = i < 0 ? p : p.slice(i + 1); try { v = decodeURIComponent(v); } catch (e) { } if (k === 'tool' || k === 'ch') o.q = v; else if (k in o) o[k] = v; }); return o; }, H = parse();   // #tool=·#ch=(상영관·이력서의 툴·매체 값)는 찾기 칸으로
 let kind = FLT.some(f => f[0] === H.kind) ? H.kind : '', made = BY[H.made] ? H.made : '';
-G.innerHTML = `<div class="wrap"><header class="gh"><h1>${TOOL ? '직접 만들어 쓰는 도구' : '전체 작업'}</h1>${TOOL ? '<p>제작하며 막히던 일을 하나씩 도구로 만들었습니다. 누르면 시연이 나오고, 직접 써 볼 수도 있습니다.</p>' : `<div class="gf" role="group" aria-label="분류">${FLT.map(f => `<button type="button" data-f="${f[0]}">${f[1]}<small></small></button>`).join('')}</div><input type="search" placeholder="작품 이름이나 툴로 찾기" aria-label="작품 찾기" autocomplete="off" spellcheck="false">`}</header><div class="gw"></div><p class="gn" hidden>찾는 작품이 없습니다. <button type="button">전체 보기</button></p></div>`;
+G.innerHTML = `<div class="wrap"><header class="gh">${TOOL ? PF.tt('h1', 'g.tool') : PF.tt('h1', 'g.work')}${TOOL ? PF.tt('p', 'g.toolp') : `<div class="gf" role="group" aria-label="분류">${FLT.map(f => `<button type="button" data-f="${f[0]}"><span data-t="${fk(f[0])}">${esc(PF.t(fk(f[0])))}</span><small></small></button>`).join('')}</div><input type="search" placeholder="작품 이름이나 툴로 찾기" aria-label="작품 찾기" autocomplete="off" spellcheck="false">`}</header><div class="gw"></div><p class="gn" hidden>찾는 작품이 없습니다. <button type="button">전체 보기</button></p></div>`;
 const gw = $('.gw'), qi = $('input');
-let last = -1, box = null;
+let last = -1, box = null; const secs = [], half = l => l.length < 5 && l.reduce((s, c) => s + c.ar, 0) < 2.4;
 cells.forEach((c, i) => {
-  if (c.ci !== last) { last = c.ci; const s = mk('section', 'gs'); if (c.ch) s.append(mk('h2', '', `${esc(c.ch)} <small></small>`)); box = mk('div', 'gr'); s.append(box); gw.append(s); }
-  const e = c.e = mk('a', 'gc', `<span class="gi"${c.c ? ` style="background:${c.c}"` : ''}><img src="${esc(url(c.img))}" alt="" ${i > 14 ? 'loading="lazy"' : ''} decoding="async" draggable="false"></span><span class="gt"><b>${esc(c.t)}</b><small>${esc(TOOL ? BY[c.id].copy.one : [c.s, c.n].filter(Boolean).join(' · '))}</small></span>`);
-  e.href = TOOL ? `#${c.id}` : `index.html?w=${encodeURIComponent(c.id)}${c.k ? `&v=${c.k}` : ''}`; e.dataset.i = i; e.setAttribute('aria-label', [c.t, c.s, c.n].filter(Boolean).join(', ')); box.append(e);
+  if (c.ci !== last) { last = c.ci; const s = mk('section', 'gs'); if (c.ch) s.append(mk('h2', '', esc(PF.t(SEC(c.ch)) || '더 보기'))); if (c.ch) s.firstChild.dataset.t = SEC(c.ch); box = mk('div', 'gr'); s.append(box); secs.push([s, cells.filter(x => x.ci === c.ci)]); }
+  const e = c.e = mk('a', 'gc', `<span class="gi"${c.c ? ` style="background:${c.c}"` : ''}><img src="${esc(url(c.img))}" alt="" ${i > 14 ? 'fetchpriority="low"' : ''} decoding="async" draggable="false">${!TOOL && !c.v && (BY[c.id].media || {}).youtube ? `<i class="yt">${ico('play', 'sm')}</i>` : ''}</span><span class="gt"><b>${esc(c.t)}</b>${TOOL ? `<small>${esc(BY[c.id].copy.one)}</small>` : PF.subT(c.w, c.ep)}</span>`); c.box = box;
+  e.href = TOOL ? `#${c.id}` : `index.html?w=${encodeURIComponent(c.id)}${c.k ? `&v=${c.k}` : ''}`; e.dataset.i = i; e.setAttribute('aria-label', TOOL ? c.t : [c.ft, c.fe].filter(Boolean).join(', ')); box.append(e);
 });
+/* 세로 작품 서너 편뿐인 구역 둘이 이어지면 반 폭씩 나란히(오른쪽이 비지 않게) */
+for (let i = 0; i < secs.length; i++) { const [s, l] = secs[i], n = secs[i + 1]; if (!TOOL && n && half(l) && half(n[1])) { const p = mk('div', 'g2'); p.append(s, n[0]); gw.append(p); i++; } else gw.append(s); }
+const flat = mk('section', 'gs'), fbox = mk('div', 'gr'); flat.append(fbox); flat.hidden = true; gw.append(flat); let isFlat = false;   // 걸러 볼 때는 구역 없이 한 줄로 이어 보여 줌
 
 /* ---------- 줄 맞춤: 줄마다 높이를 맞춰 끝선까지 채운다 ---------- */
 let shownCells = cells;
 const layout = () => {
-  if (TOOL) return; const W = gw.clientWidth, gap = 10; if (!W) return;
+  if (TOOL) return; const gap = 16;
   $$('.gr').forEach(r => {
-    const a = $$('.gc:not([hidden])', r).map(e => cells[+e.dataset.i]); if (!a.length) return;
-    const T = a[0].ci === 0 ? 300 : 232, sum = a.reduce((s, c) => s + c.ar, 0), full = sum * T + gap * (a.length - 1) > W * .82, H = l => (W - gap * (l.length - 1) - .5) / l.reduce((s, c) => s + c.ar, 0);
+    const W = r.clientWidth, a = $$('.gc:not([hidden])', r).map(e => cells[+e.dataset.i]); if (!a.length || !W) return;
+    const T = 232 * [1, 1, 1.45, .6][dm('gsize')], sum = a.reduce((s, c) => s + c.ar, 0), full = sum * T + gap * (a.length - 1) > W * .6, H = l => (W - gap * (l.length - 1) - .5) / l.reduce((s, c) => s + c.ar, 0);
     let rows = [a]; if (full) { const best = [[0, []]]; for (let j = 1; j <= a.length; j++) for (let i = 0; i < j; i++) { const l = a.slice(i, j), v = best[i][0] + Math.log(H(l) / T) ** 2; if (!best[j] || v < best[j][0]) best[j] = [v, [...best[i][1], l]]; } rows = best[a.length][1]; }   // 줄 높이가 가장 고르게 되는 나누기
-    rows.forEach(row => { const s = row.reduce((t, c) => t + c.ar, 0), h = Math.min(full ? T * 1.7 : T, (W - gap * (row.length - 1) - .5) / s); row.forEach(c => { c.e.style.width = (c.ar * h).toFixed(2) + 'px'; c.e.firstChild.style.height = h.toFixed(2) + 'px'; }); });
+    rows.forEach(row => { const s = row.reduce((t, c) => t + c.ar, 0), h = Math.min(full ? T * 1.75 : T, (W - gap * (row.length - 1) - .5) / s); row.forEach(c => { c.e.style.width = (c.ar * h).toFixed(2) + 'px'; c.e.firstChild.style.height = h.toFixed(2) + 'px'; }); });
   });
 };
 new ResizeObserver(layout).observe(gw);
 
 /* ---------- 거르기 ---------- */
+const name = c => { c.e.querySelector('b').textContent = isFlat ? c.ft : c.t; if (!TOOL) c.e.querySelector('small').outerHTML = PF.subT(c.w, isFlat ? c.fe : c.ep); };
 const sift = write => {
   const f = FLT.find(x => x[0] === kind), q = qi.value.trim(), pool = PF.MDATA.filter(w => !made || (w.made_with || []).includes(made)), hit = q ? new Set(PF.find(pool, q).map(w => w.id)) : new Set(pool.map(w => w.id));
-  cells.forEach(c => { c.e.hidden = !(f[2](c.w) && hit.has(c.id)); }); shownCells = cells.filter(c => !c.e.hidden);
-  $$('.gs').forEach(s => { const n = $$('.gc:not([hidden])', s).length; s.hidden = !n; const b = $('h2 small', s); if (b) b.textContent = n; });
-  $$('.gf button').forEach((b, i) => { b.setAttribute('aria-pressed', b.dataset.f === kind); b.lastChild.textContent = cells.filter(c => FLT[i][2](c.w) && hit.has(c.id)).length; }); $('.gn').hidden = !!shownCells.length; out(); layout();
+  cells.forEach(c => { c.e.hidden = !(f[1](c.w) && hit.has(c.id)); }); shownCells = cells.filter(c => !c.e.hidden); const fl = !TOOL && !!(kind || q || made);
+  if (fl !== isFlat) { isFlat = fl; cells.forEach(c => { (fl ? fbox : c.box).append(c.e); name(c); }); }
+  secs.forEach(x => { x[0].hidden = fl; }); $$('.g2').forEach(x => { x.hidden = fl; }); flat.hidden = !fl;
+  $$('.gf button').forEach((b, i) => { b.setAttribute('aria-pressed', b.dataset.f === kind); b.lastChild.textContent = cells.filter(c => FLT[i][1](c.w) && hit.has(c.id)).length; }); $('.gn').hidden = !!shownCells.length; out(); layout();
   if (write) history.replaceState(history.state, '', location.pathname + (kind || q || made ? '#' + [kind, made && `made=${made}`, q && `q=${encodeURIComponent(q)}`].filter(Boolean).join('&') : ''));
 };
 
@@ -72,7 +81,7 @@ gw.addEventListener('click', e => { const a = e.target.closest('.gc'); if (!a ||
 gw.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key], a = e.target.closest('.gc'); if (!a || !d && !/^Arrow(Up|Down)$/.test(e.key)) return; const l = $$('.gc').filter(x => x.offsetParent); let n; if (d) n = l[l.indexOf(a) + d]; else { const r = a.getBoundingClientRect(), s = e.key === 'ArrowDown' ? 1 : -1; n = l.map(x => [x, x.getBoundingClientRect()]).filter(p => (p[1].top - r.top) * s > r.height * .5).sort((p, q) => Math.abs(p[1].top - r.top) - Math.abs(q[1].top - r.top) || Math.abs(p[1].left + p[1].width / 2 - r.left - r.width / 2) - Math.abs(q[1].left + q[1].width / 2 - r.left - r.width / 2))[0]; n = n && n[0]; } if (n) { e.preventDefault(); n.focus(); } });
 
 if (!TOOL) {
-  $('.gf').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { kind = b.dataset.f; made = ''; sift(true); } });
+  $('.gf').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { kind = b.dataset.f; made = ''; sift(true); scrollTo(0, 0); } });
   let t = 0; qi.value = H.q; qi.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => sift(true), 120); });
   $('.gn button').onclick = () => { kind = made = qi.value = ''; sift(true); };
   addEventListener('hashchange', () => { const k = location.hash.slice(1), o = parse(); if (o.q || o.made) { kind = FLT.some(f => f[0] === o.kind) ? o.kind : ''; made = BY[o.made] ? o.made : ''; qi.value = o.q; sift(); } else if (FLT.some(f => f[0] === k)) { kind = k; made = ''; qi.value = ''; sift(); } else if (BY[k] && !PF.isTool(BY[k])) PF.Theater.open(k, { queue: shownCells.map(x => x.id), autoplay: true }); });
@@ -95,9 +104,9 @@ const Tool = TOOL && (() => {
     const w = BY[id], [a, b] = split(w), tf = (X[id] || {}).tf, caps = (tf && tf.caps) || [], i = ids.indexOf(id), E = embeds(w), used = PF.DATA.filter(x => (x.made_with || []).includes(id)).slice(0, 4), c = w.copy; cur = id; d = null; tryOn = false; clearInterval(pl); if (fr) fr = null;
     V.innerHTML = `<div class="tvt"><button type="button" class="bk">${ico('chev-l', 'sm')}전체 도구</button><nav aria-label="다른 도구">${ids.map(x => `<button type="button" data-id="${esc(x)}"${x === id ? ' aria-current="true"' : ''}>${esc(split(BY[x])[0])}</button>`).join('')}</nav></div>
 <div class="tvm"><div class="tvs">${tf ? `<video src="${esc(url(tf.src))}" poster="${esc(url(tf.img))}" muted loop playsinline preload="auto" aria-label="${esc(a)} 시연"></video><span class="cu" aria-hidden="true"><i></i><svg viewBox="0 0 26 26"><path d="M4 2l16.5 9.6-7.3 1.7-3.9 6.6z" fill="#0e0e10" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg></span>` : `<img src="${esc(url(w.media.shot || w.media.poster))}" alt="">`}</div>
-<aside><h2>${esc(a)}</h2>${b ? `<p class="sb">${esc(b)}</p>` : ''}${c.problem ? `<dl><dt>막히던 일</dt><dd>${esc(c.problem)}</dd><dt>만든 것</dt><dd>${esc(c.decision || c.one)}</dd>${c.result ? `<dt>달라진 점</dt><dd>${esc(c.result)}</dd>` : ''}</dl>` : `<p>${esc(c.one)}</p>`}${caps.length ? `<div class="caps">${caps.map((q, k) => `<button type="button" data-c="${k}"><i></i>${esc(q[1])}</button>`).join('')}</div>` : ''}<div class="tva">${E.length ? '<button type="button" class="btn acc go">직접 써 보기</button>' : ''}<button type="button" class="btn ghost more">만든 과정</button></div>${used.length ? `<p class="us">이 도구로 만든 작업 ${used.map(x => `<a href="index.html?w=${esc(x.id)}">${esc(split(x)[0])}</a>`).join('')}</p>` : ''}</aside></div>`;
+<aside><h2 data-w="w.${esc(id)}.title">${esc(a)}</h2>${b ? `<p class="sb">${esc(b)}</p>` : ''}<p data-w="w.${esc(id)}.one">${esc(dot(c.one))}</p><dl>${c.how ? `<dt data-t="v.how">${esc(PF.t('v.how'))}</dt><dd data-w="w.${esc(id)}.how">${esc(dot(c.how))}</dd>` : ''}${c.gain ? `<dt data-t="v.gain">${esc(PF.t('v.gain'))}</dt><dd data-w="w.${esc(id)}.gain">${esc(dot(c.gain))}</dd>` : ''}</dl>${caps.length ? `<div class="caps">${caps.map((q, k) => `<button type="button" data-c="${k}"><i></i>${esc(q[1])}</button>`).join('')}</div>` : ''}<div class="tva">${E.length ? '<button type="button" class="btn acc go">직접 써 보기</button>' : ''}${(w.story || {}).steps || (w.media.images || []).length ? '<button type="button" class="btn ghost more">자세히</button>' : ''}</div>${used.length ? `<p class="us">이 도구로 만든 작업 ${used.map(x => `<a href="index.html?w=${esc(x.id)}">${esc(split(x)[0])}</a>`).join('')}</p>` : ''}</aside></div>`;
     V.querySelector('.bk').onclick = () => close(); V.querySelectorAll('nav button').forEach(x => x.onclick = () => { if (x.dataset.id !== cur) { history.replaceState(history.state, '', '#' + x.dataset.id); draw(x.dataset.id); } });
-    V.querySelector('.more').onclick = () => PF.Theater.open(cur, { queue: ids, autoplay: false }); const go = V.querySelector('.go'); if (go) go.onclick = () => tryIt(0);
+    const mo = V.querySelector('.more'); if (mo) mo.onclick = () => PF.Theater.open(cur, { queue: ids, autoplay: false }); const go = V.querySelector('.go'); if (go) go.onclick = () => tryIt(0);
     const v = V.querySelector('video'); if (v) { v.closest('.tvs').onclick = () => v.paused ? v.play() : v.pause(); V.querySelectorAll('[data-c]').forEach(x => x.onclick = () => { v.currentTime = caps[+x.dataset.c][0] + .01; v.play().catch(() => { }); }); if (!calm && PF.auto()) v.play().catch(() => { }); fetch(url(tf.data)).then(r => r.json()).then(j => { if (cur === id) d = j; }).catch(() => { }); cancelAnimationFrame(raf); tick(id, v, tf); }
   };
   const tick = (id, v, tf) => { if (cur !== id || V.hidden) return; raf = requestAnimationFrame(() => tick(id, v, tf)); const t = v.currentTime, D = v.duration || tf.dur, caps = tf.caps || []; let k = caps.length - 1; while (k > 0 && caps[k][0] > t + .02) k--;
@@ -122,7 +131,10 @@ const Tool = TOOL && (() => {
   addEventListener('hashchange', () => { const id = location.hash.slice(1); if (ids.includes(id) && cur !== id) show(id); });
   addEventListener('keydown', e => { if (V.hidden || document.querySelector('.theater.on,.gs.on')) return; if (e.key === 'Escape') { e.preventDefault(); tryOn ? shut() : close(); } else if (!tryOn && /^Arrow(Left|Right)$/.test(e.key)) { const n = ids[ids.indexOf(cur) + (e.key === 'ArrowRight' ? 1 : -1)]; if (n) { history.replaceState(history.state, '', '#' + n); draw(n); V.querySelector('.bk').focus({ preventScroll: true }); } } });
   const h = location.hash.slice(1); if (ids.includes(h)) show(h);
-  return { open, tryIt, get cur() { return cur; }, get tryOn() { return tryOn; } };
+  return { open, tryIt, redraw: () => draw(cur), get cur() { return cur; }, get tryOn() { return tryOn; } };
 })();
+/* 고르기 화면에서 글이나 썸네일 크기를 바꾸면 그 자리에서 다시 맞춤 */
+addEventListener('message', e => { if (e.origin === location.origin && e.data && e.data.pf === 'design') setTimeout(layout, 60); });
+document.addEventListener('pf:say', () => { cells.forEach(c => { const w = PF.BY[c.id]; if (!w) return; const [a, b] = split(w); c.w = w; if (TOOL) { c.t = a; name(c); c.e.querySelector('small').textContent = w.copy.one; return; } const x = PF.epsOf(w) ? epT(c.id, c.ek, c.fe) : b; c.ft = a; c.fe = x; c.t = CAMP(c.ch) ? x || a : a; c.ep = CAMP(c.ch) ? '' : x; name(c); }); if (Tool && Tool.cur && !Tool.tryOn) Tool.redraw(); layout(); });
 G.gal = { cells, tool: Tool };
 })();

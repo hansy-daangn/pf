@@ -9,6 +9,7 @@ try:
     H = json.load(open(R / 'data/home.json', encoding='utf-8'))
     D = json.load(open(R / 'data/design.json', encoding='utf-8'))
     X = json.load(open(R / 'data/derived.json', encoding='utf-8'))
+    TX = {k: v['opts'][0] for k, v in json.load(open(R / 'data/words.json', encoding='utf-8'))['words'].items()}
 except Exception as e:
     print('embed: 데이터 읽기 실패, 건너뜀', e); sys.exit(0)
 
@@ -16,7 +17,7 @@ M = D.get('modules', {}); P = D.get('pick', {})
 rng = lambda k: (M.get(k) or {}).get('type') == 'range'
 ATTR = ''.join(f' data-{k}="{v}"' for k, v in P.items() if k in M and not rng(k)) + ' style="' + ''.join(f"--{k}:{v}{M[k].get('unit', '')};" for k, v in P.items() if k in M and rng(k)) + '"'
 XP = {k: {kk: vv for kk, vv in v.items() if kk != 'film'} for k, v in X.items()}
-def blob(edit): return json.dumps({'works': W, 'home': H, 'design': D, 'derived': X if edit else XP}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+def blob(edit): return json.dumps({'works': W, 'home': H, 'design': {**D, 'sets': []}, 'derived': X if edit else XP, 'text': TX}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 def vp(edit):   # 공개 페이지 = 데스크톱 화면 축소(폭 mvw), 편집 화면만 폰 폭
     return 'width=device-width,initial-scale=1,viewport-fit=cover' if edit else f"width={P.get('mvw', 1200)}"
 

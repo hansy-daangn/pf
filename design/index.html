@@ -1,34 +1,68 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><base href="../"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><meta name="robots" content="noindex">
-<title>디자인 — Hansy 포트폴리오</title>
+<title>고르기, 김한결 포트폴리오</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="css/site.css"><script src="js/key.js"></script>
 <style>
-/* 디자인 고르기: 왼쪽 모듈 · 오른쪽 실제 사이트 미리보기 — 고르면 즉시 반영, 자동 저장 */
+/* 고르기: 왼쪽에서 시안 · 글 · 디자인을 고르거나 고칠 점을 적으면 오른쪽 실제 사이트에 바로 보임. 올리기 전까지는 이 브라우저에만 남음 */
 html,body{height:100%}
-body.dz{display:grid;grid-template-columns:360px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:100dvh;overflow:hidden;background:var(--ink-4)}
+body.dz{--radius:10px;display:grid;grid-template-columns:416px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:100dvh;overflow:hidden;background:var(--ink-4)}
+.dz button{font:inherit;color:inherit;cursor:pointer}
 .dz header{grid-column:1/-1;display:flex;align-items:center;gap:var(--s2);padding:var(--s1) var(--s3);background:var(--bg);border-bottom:1px solid var(--ink-3);white-space:nowrap}
-.dz header h1{font-size:var(--t-h);font-weight:700}
-.dz header .seg{display:inline-flex;background:var(--ink-4);border-radius:999px;padding:3px}
-.dz header .seg button{padding:6px 12px;border-radius:999px;font-size:var(--t-sm);font-weight:600;color:var(--ink-2)}
-.dz header .seg button[aria-pressed="true"]{background:var(--bg);color:var(--ink);box-shadow:var(--shadow)}
-.dz header .st{margin-left:auto;font-size:var(--t-sm);color:var(--ink-2)}
-.dz header .st[data-s="ok"]{color:#1e8e5a}.dz header .st[data-s="err"],.dz header .st[data-s="warn"]{color:var(--acc)}
-.dz header a,.dz header .bt{font-size:var(--t-sm);font-weight:600;padding:6px 12px;border-radius:999px;background:var(--ink-4)}
-.dz header .bt:disabled{opacity:.35;cursor:default}
-.dz header .cn{background:var(--acc);color:#fff}
-.dz aside{overflow-y:auto;background:var(--bg);border-right:1px solid var(--ink-3);padding:var(--s2) var(--s2) var(--s8);scrollbar-width:thin}
-.dz .m{padding:var(--s2) 0;border-bottom:1px solid var(--ink-3)}
-.dz .m h3{font-size:var(--t-sm);font-weight:700;margin-bottom:var(--s1)}
-.dz .opts{display:grid;gap:6px}
-.dz .opts button{display:grid;grid-template-columns:28px 1fr;gap:var(--s1);align-items:start;text-align:left;padding:var(--s1);border-radius:var(--r);border:1px solid var(--ink-3);background:var(--bg);color:var(--ink);font-size:var(--t-sm);line-height:1.4;transition:border-color .15s,background .15s}
-.dz .opts button:hover{border-color:var(--ink-2)}
-.dz .opts button[aria-pressed="true"]{border-color:var(--acc);background:color-mix(in oklab,var(--acc) 7%,var(--bg))}
-.dz .opts b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink-4);font-size:var(--t-micro)}
-.dz .opts button[aria-pressed="true"] b{background:var(--acc);color:#fff}
-.dz .opts small{display:block;color:var(--ink-2);font-size:var(--t-micro)}
-.dz .rg{display:grid;grid-template-columns:1fr 64px;gap:var(--s1);align-items:center}
-.dz .rg input[type=range]{width:100%;accent-color:var(--acc)}
-.dz .rg output{font-variant-numeric:tabular-nums;font-size:var(--t-sm);text-align:right}
+.dz h1{font-size:var(--t-h);font-weight:700;letter-spacing:-.02em}
+.dz .seg{display:inline-flex;background:var(--ink-4);border-radius:var(--r);padding:3px}
+.dz .seg button{min-height:32px;padding:0 12px;border-radius:7px;font-size:var(--t-sm);font-weight:600;color:var(--ink-2)}
+.dz .seg button:hover{color:var(--ink)}
+.dz .seg button:is([aria-pressed="true"],[aria-selected="true"]){background:var(--bg);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.dz .st{margin-left:auto;font-size:var(--t-sm);color:var(--ink-2)}
+.dz .st[data-s="ok"]{color:#1c7c4e}.dz .st:is([data-s="err"],[data-s="warn"]){color:var(--acc)}
+.dz header :is(a,.bt){display:inline-flex;align-items:center;min-height:34px;font-size:var(--t-sm);font-weight:600;padding:0 12px;border-radius:var(--r);background:var(--ink-4)}
+.dz header :is(a,.bt):hover{background:var(--ink-3)}
+.dz header .bt:disabled{opacity:.35;cursor:default}.dz header .bt[hidden]{display:none}
+.dz header .cn{background:var(--acc);color:#fff}.dz header .cn:hover{background:color-mix(in oklab,var(--acc) 86%,#000)}
+.dz aside{display:flex;flex-direction:column;min-height:0;background:var(--bg);border-right:1px solid var(--ink-3)}
+.dz aside > .seg{margin:var(--s2) var(--s2) 0;display:grid;grid-template-columns:repeat(4,1fr)}
+.dz aside > .seg button{min-height:40px;padding:0;font-size:var(--t-body)}
+.dz .pn{flex:1;min-height:0;overflow-y:auto;padding:var(--s2) var(--s2) var(--s8);scrollbar-width:thin}
+/* 누른 자리로 갔을 때 위에 붙은 바로가기에 가리지 않게 */
+.dz .w{scroll-margin-top:120px}
+.dz .hint{font-size:var(--t-sm);color:var(--ink-2);line-height:1.5;margin-bottom:var(--s2)}
+.dz h2{font-size:var(--t-body);font-weight:700;margin:var(--s3) 0 var(--s1)}.dz .pn > h2:first-of-type{margin-top:0}
+/* 고를 수 있는 칸: 고른 것은 강조색 테두리 */
+.dz .op{position:relative;display:block;width:100%;text-align:left;padding:10px 12px;border-radius:var(--r);background:var(--bg);box-shadow:inset 0 0 0 1px var(--ink-3);font-size:var(--t-sm);line-height:1.5;transition:box-shadow .15s,background .15s}
+.dz .op:hover{box-shadow:inset 0 0 0 1px var(--ink-2)}
+.dz .op[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--acc);background:color-mix(in oklab,var(--acc) 5%,var(--bg))}
+.dz .op b{font-weight:600}.dz .op small{display:block;font-size:var(--t-micro);color:var(--ink-2)}
+.dz .op img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:0 0;border-radius:6px;margin-bottom:8px;background:var(--ink-4);box-shadow:0 0 0 1px var(--ink-3)}
+.dz .op i{display:inline-block;width:18px;height:18px;border-radius:50%;vertical-align:-4px;margin-right:8px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.dz .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dz .g1{display:grid;gap:8px}
+.dz .sets .op b{font-size:var(--t-body)}
+/* 분류 바로가기 */
+.dz .jp{position:sticky;top:calc(var(--s2) * -1);z-index:3;display:flex;flex-wrap:wrap;gap:4px;margin:calc(var(--s2) * -1) calc(var(--s2) * -1) var(--s2);padding:var(--s1) var(--s2);background:var(--bg);border-bottom:1px solid var(--ink-3)}
+.dz .jp button{min-height:30px;padding:0 10px;border-radius:15px;background:var(--ink-4);font-size:var(--t-micro);font-weight:600;color:var(--ink-2)}.dz .jp button:hover{color:var(--ink);background:var(--ink-3)}
+.dz .two{display:flex;gap:8px}.dz .two button,.dz .memo button{min-height:32px;padding:0 12px;border-radius:var(--r);background:var(--ink-4);font-size:var(--t-micro);font-weight:600}.dz :is(.two,.memo) button:hover{background:var(--ink-3)}
+/* 고칠 점 */
+.dz .memo{padding:var(--s2) 0;border-top:1px solid var(--ink-3);display:grid;gap:8px}.dz .memo b{font-size:var(--t-sm);font-weight:600;line-height:1.5}.dz .memo small{display:block;font-size:var(--t-micro);color:var(--ink-2)}
+.dz .memo div{display:flex;flex-wrap:wrap;gap:4px}.dz .memo .rm{margin-left:auto;background:none;color:var(--ink-2)}
+.dz .lk{display:flex;gap:var(--s2);padding:var(--s2);border-top:1px solid var(--ink-3);font-size:var(--t-sm);color:var(--ink-2)}.dz .lk a:hover{color:var(--ink)}
+/* 디자인 항목 */
+.dz .m{padding:var(--s2) 0}.dz .m + .m{border-top:1px solid var(--ink-3)}
+.dz .m h3{font-size:var(--t-sm);font-weight:600;margin-bottom:8px}
+.dz .rg{display:grid;grid-template-columns:1fr 60px;gap:var(--s1);align-items:center}
+.dz .rg input{width:100%;accent-color:var(--acc)}.dz .rg output{font-variant-numeric:tabular-nums;font-size:var(--t-sm);text-align:right}
+/* 글 항목: 한 번에 하나만 펼침 */
+.dz .w{border-top:1px solid var(--ink-3)}.dz .w:last-of-type{border-bottom:1px solid var(--ink-3)}
+.dz .w > button{display:block;width:100%;text-align:left;padding:11px 24px 11px 0;position:relative}
+.dz .w > button::after{content:"";position:absolute;right:6px;top:17px;width:7px;height:7px;border-right:1.5px solid;border-bottom:1.5px solid;transform:rotate(45deg);opacity:.5}
+.dz .w.on > button::after{transform:rotate(-135deg);top:21px}
+.dz .w > button small{display:block;font-size:var(--t-micro);color:var(--ink-2)}
+.dz .w > button span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:var(--t-sm);line-height:1.5;font-weight:500}
+.dz .w > button .nw{color:var(--acc);margin-left:6px}
+.dz .w > button:hover span{color:var(--acc)}
+.dz .w > div{display:grid;gap:8px;padding:2px 0 var(--s2)}
+.dz textarea,.dz select{width:100%;font:inherit;font-size:var(--t-sm);line-height:1.5;padding:10px 12px;border-radius:var(--r);border:1px solid var(--ink-3);background:var(--bg);color:var(--ink);resize:vertical}
+.dz textarea{min-height:72px}.dz :is(textarea,select):focus-visible{outline:2px solid var(--acc);outline-offset:-1px}
+.dz label.fr{display:grid;gap:4px;font-size:var(--t-micro);color:var(--ink-2)}
 .dz .stage{position:relative;overflow:hidden;display:grid;place-items:start center;padding:var(--s2)}
 .dz .frame{position:relative;background:var(--bg);box-shadow:var(--shadow-lg);border-radius:var(--r);overflow:hidden}
 .dz iframe{display:block;border:0;background:#fff;transform-origin:0 0}
@@ -36,150 +70,220 @@ body.dz{display:grid;grid-template-columns:360px minmax(0,1fr);grid-template-row
 .emodal .box{background:var(--bg);border-radius:var(--r2);box-shadow:var(--shadow-lg);padding:var(--s3);width:min(520px,100%)}
 .emodal h3{font-size:var(--t-h);margin-bottom:var(--s2)}.emodal ol{padding-left:1.2em;display:grid;gap:6px;margin-bottom:var(--s2);line-height:1.5}.emodal ol a{color:var(--acc);font-weight:700}
 .emodal input{width:100%;font:inherit;padding:var(--s1) var(--s2);border-radius:var(--r);border:1px solid var(--ink-3)}
-.emodal .msg{font-size:var(--t-sm);color:var(--acc);min-height:1.4em;margin:6px 0}.emodal .row{display:flex;gap:var(--s1)}
-.emodal .btn:disabled{opacity:.5;cursor:default}
-@media (max-width:900px){body.dz{grid-template-columns:1fr;grid-template-rows:auto 45dvh minmax(0,1fr)}.dz aside{border-right:0}.dz header{flex-wrap:wrap;row-gap:var(--s1);padding:var(--s1) var(--s2)}}
+.emodal .msg{font-size:var(--t-sm);color:var(--acc);min-height:1.4em;margin:6px 0}.emodal .row{display:flex;gap:var(--s1);margin:0;padding:0}
+.emodal .btn:disabled{opacity:.5;cursor:default}.emodal .btn:not(.ghost){color:var(--bg)}.emodal textarea{width:100%;min-height:180px;font:inherit;font-size:var(--t-sm);padding:var(--s1) var(--s2);border-radius:var(--r);border:1px solid var(--ink-3);margin-bottom:var(--s2)}
+@media (max-width:900px){body.dz{grid-template-columns:1fr;grid-template-rows:auto 45dvh minmax(0,1fr)}.dz aside{border-right:0;grid-row:3}.dz .stage{grid-row:2}.dz header{flex-wrap:wrap;row-gap:var(--s1);padding:var(--s1) var(--s2)}}
 </style></head>
 <body class="dz" data-base="./">
-<header><h1>디자인</h1>
- <span class="seg" id="dev"><button data-w="1440" aria-pressed="true">데스크톱</button><button data-w="390">모바일</button></span>
- <span class="seg" id="pg"><button data-p="index.html" aria-pressed="true">홈</button><button data-p="works.html">작업</button><button data-p="tools.html">도구</button><button data-p="resume.html">이력서</button><button data-p="index.html?w=td_declutter">상영관</button></span>
- <span class="st" id="st" role="status" aria-live="polite"></span><button class="bt" id="rt" hidden>다시 시도</button><button class="bt cn" id="cn" hidden>저장 연결</button><button class="bt" id="undo" disabled>되돌리기</button><button class="bt" id="redo" disabled>다시 실행</button><a href="edit/">편집</a><a href="index.html" target="_blank" rel="noopener">사이트 ↗</a>
+<header><h1>내 사이트 고르기</h1>
+ <span class="seg" id="pg" role="group" aria-label="미리볼 화면"><button data-p="home" aria-pressed="true">홈</button><button data-p="works">작업</button><button data-p="tools">도구</button><button data-p="resume">이력서</button><button data-p="theater">작품 화면</button></span>
+ <span class="st" id="st" role="status" aria-live="polite"></span><button class="bt" id="rt" hidden>다시 시도</button><button class="bt" id="undo" disabled>되돌리기</button><button class="bt" id="redo" disabled>다시 실행</button><button class="bt" id="rs" disabled>모두 처음으로</button><button class="bt" id="cp" disabled>복사해서 클로드에게 보내기</button><button class="bt cn" id="cn" disabled>이대로 사이트에 올리기</button>
 </header>
-<aside id="mods"></aside>
+<aside><div class="seg" role="tablist" id="tb"><button role="tab" id="t-set" data-tab="set" aria-selected="true" aria-controls="pn">시안</button><button role="tab" id="t-say" data-tab="say" aria-selected="false" aria-controls="pn">글</button><button role="tab" id="t-pick" data-tab="pick" aria-selected="false" aria-controls="pn">디자인</button><button role="tab" id="t-memo" data-tab="memo" aria-selected="false" aria-controls="pn">고칠 점</button></div><div class="pn" id="pn" role="tabpanel" aria-labelledby="t-set" tabindex="-1"></div><div class="lk"><a href="index.html" target="_blank" rel="noopener">지금 공개된 사이트 ↗</a><a href="edit/">작품 순서와 영상 바꾸기</a></div></aside>
 <div class="stage" id="stage"><div class="frame" id="frame"><iframe id="ifr" title="미리보기" src="index.html"></iframe></div></div>
 <script>
 (() => {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const J = o => JSON.stringify(o);
-  const GH = 'https://api.github.com', R = '/repos/hansy-daangn/pf', TK = 'pf.gh', DK = 'pf.design.draft', HMAX = 200;
-  let token = localStorage.getItem(TK) || '', D = null, saved = null, pick = null, dev = 1440;
-  let saveT = null, retryT = null, fails = 0, saving = false, savedOnce = false, hist = [], fut = [], drag = null;
+  const J = o => JSON.stringify(o), DEV = () => Math.max(1440, cur ? +cur.pick.sitew || 0 : 0);
+  const GH = 'https://api.github.com', R = '/repos/hansy-daangn/pf', TK = 'pf.gh', DK = 'pf.design.draft', MK = 'pf.design.memo', HMAX = 200;
+  const PG = { home: 'index.html', works: 'works.html', tools: 'tools.html', resume: 'resume.html' };
+  let token = localStorage.getItem(TK) || '', D = null, W = null, BY = {}, saved = null, cur = null;   // cur = { pick: 디자인 번호, say: 고른 글 }
+  let tab = 'set', page = 'home', work = 'td_declutter', open = '', hist = [], fut = [], hold = null;
+  let memos = []; try { memos = JSON.parse(localStorage.getItem(MK) || '[]'); } catch (e) { }   // 고칠 점: [{ p 화면, a 구역, t 누른 곳, n 할 말 }]
+  let saveT = null, retryT = null, fails = 0, saving = false, savedOnce = false;
   const st = (t, s = '') => { $('#st').textContent = t; $('#st').dataset.s = s; };
   const api = async (p, o = {}) => { const r = await fetch(GH + p, { ...o, headers: { Authorization: `Bearer ${token}`, Accept: o.raw ? 'application/vnd.github.raw' : 'application/vnd.github+json', ...(o.body ? { 'Content-Type': 'application/json' } : {}) } }); if (!r.ok) { const e = new Error(r.status); e.status = r.status; throw e; } return o.raw ? r.text() : r.json(); };
-  const send = () => { try { $('#ifr').contentWindow.postMessage({ pf: 'design', pick }, location.origin); } catch (e) { } };
 
-  /* 미리보기: 틀을 축소된 크기에 맞추고 왼쪽 위 기준으로 축소 → 잘림 없음 */
-  const fit = () => {
+  /* ---- 고를 수 있는 것: 글은 data/words.json(첫 안이 처음 글), 디자인은 data/design.json modules(old 는 숨김) ---- */
+  const FL = { title: '제목', one: '한 줄 소개', how: '어떻게 만들었나', gain: '무엇이 좋아졌나' };
+  const wk = k => { const m = /^w\.(.+)\.(title|one|how|gain)$/.exec(k); return m && BY[m[1]] ? [BY[m[1]], m[2]] : null; };
+  const base = k => { const x = wk(k); return x ? (x[1] === 'title' ? x[0].title : (x[0].copy || {})[x[1]] || '') : ((W.words[k] || {}).opts || [''])[0]; };
+  const opts = k => { const x = wk(k); return [...new Set(x ? [base(k), ...((W.works[x[0].id] || {})[x[1]] || [])] : (W.words[k] || {}).opts || [])]; };
+  const now = k => k in cur.say ? cur.say[k] : base(k);
+  const name = k => { const x = wk(k); return x ? `${x[0].title}: ${FL[x[1]]}` : (W.words[k] || {}).name || k; };
+  const mods = () => Object.entries(D.modules).filter(([, m]) => !m.old);
+  const known = k => !!(W.words[k] || wk(k));
+
+  /* ---- 미리보기 ---- */
+  const send = (o = {}) => { try { $('#ifr').contentWindow.postMessage({ pf: 'design', pick: cur.pick, say: cur.say, ask: tab === 'say' ? 1 : tab === 'memo' ? 'memo' : 0, ...o }, location.origin); } catch (e) { } };
+  let after = null;   // 화면을 옮긴 뒤 보낼 것
+  const src = p => p !== 'theater' ? PG[p] : BY[work] && BY[work].group === 'tools' ? `tools.html?t=${Date.now()}#${encodeURIComponent(work)}` : `works.html?w=${encodeURIComponent(work)}`;
+  const go = (p, o) => { const same = p === page; page = p; $$('#pg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === p)); if (same && !(o && o.force)) { if (o) send(o); return; } after = o || null; $('#ifr').src = src(p); };
+  const fit = () => {   // 1440(최대 폭을 더 넓히면 그 폭) 화면을 자리에 맞게 줄여 보여 줌(왼쪽 위 기준이라 잘리지 않음)
     const s = $('#stage'), f = $('#frame'), i = $('#ifr'), cs = getComputedStyle(s);
     const aw = s.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), ah = s.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
     if (aw <= 0 || ah <= 0) return;
-    const w = Math.min(dev, Math.floor(aw)), h = Math.floor(ah), sc = w / dev;
+    const dv = DEV(), w = Math.min(dv, Math.floor(aw)), h = Math.floor(ah), sc = w / dv;
     f.style.width = w + 'px'; f.style.height = h + 'px';
-    i.style.width = dev + 'px'; i.style.height = (h / sc) + 'px'; i.style.transform = sc < 1 ? `scale(${sc})` : '';
+    i.style.width = dv + 'px'; i.style.height = (h / sc) + 'px'; i.style.transform = sc < 1 ? `scale(${sc})` : '';
   };
   if ('ResizeObserver' in window) new ResizeObserver(fit).observe($('#stage')); else addEventListener('resize', fit);
 
-  /* 저장 상태 */
-  const changes = () => { const o = {}; if (pick && saved) for (const k of Object.keys(pick)) if (pick[k] !== saved[k]) o[k] = pick[k]; return o; };
-  const dirty = () => Object.keys(changes()).length > 0;
-  const keep = () => { try { const c = changes(); Object.keys(c).length ? localStorage.setItem(DK, J({ pick: c })) : localStorage.removeItem(DK); } catch (e) { } };
-  const show = () => { $('#rt').hidden = true; if (saving) return st('저장 중…'); if (dirty()) return st('저장 안 된 변경', 'warn'); st(savedOnce ? '저장됨 · 사이트 반영까지 약 1분' : '', 'ok'); };
-  const queue = () => { clearTimeout(saveT); clearTimeout(retryT); fails = 0; show(); if (token && dirty() && !saving) saveT = setTimeout(save, 1200); };
+  /* ---- 저장 ---- */
+  const diff = () => { const p = {}, s = {}; if (cur && saved) { for (const k in cur.pick) if (cur.pick[k] !== saved.pick[k]) p[k] = cur.pick[k]; for (const k of new Set([...Object.keys(cur.say), ...Object.keys(saved.say)])) if (cur.say[k] !== saved.say[k]) s[k] = k in cur.say ? cur.say[k] : null; } return { pick: p, say: s }; };   // say null = 처음 글로
+  const size = d => Object.keys(d.pick).length + Object.keys(d.say).length;
+  const dirty = () => size(diff()) > 0;
+  const put = (o, d) => { const r = { pick: { ...o.pick, ...d.pick }, say: { ...o.say } }; for (const k in d.say) if (d.say[k] === null) delete r.say[k]; else r.say[k] = d.say[k]; return r; };
+  const keep = () => { try { const d = diff(); size(d) ? localStorage.setItem(DK, J(d)) : localStorage.removeItem(DK); } catch (e) { } };
+  const show = () => { $('#rt').hidden = true; $('#cp').disabled = !dirty() && !memos.some(m => m.n); $('#cn').disabled = !dirty() || saving; if (saving) return st('올리는 중'); const n = size(diff()); if (n) return st(`바꾼 것 ${n}개. 아직 사이트에는 올리지 않았습니다`, 'warn'); st(savedOnce ? '올렸습니다. 1분 안에 사이트에 보입니다' : '', 'ok'); };
+  const queue = () => { clearTimeout(saveT); clearTimeout(retryT); fails = 0; show(); };
   const save = async () => {
     clearTimeout(saveT); clearTimeout(retryT);
     if (saving || !token || !dirty()) return void (!saving && show());
     saving = true; show();
-    const ch = changes(); let err = null;
+    const ch = diff(); let err = null;
     try {
       for (let t = 0; ; t++) {
         const head = (await api(`${R}/git/ref/heads/main`)).object.sha;
-        const txt = await api(`${R}/contents/data/design.json?ref=${head}`, { raw: true });
-        const remote = JSON.parse(txt), before = J(remote.pick); remote.pick = Object.assign({}, remote.pick, ch);
-        if (J(remote.pick) === before) break;
-        const out = JSON.stringify(remote, null, 1) + '\n';
+        const remote = JSON.parse(await api(`${R}/contents/data/design.json?ref=${head}`, { raw: true })), a = { pick: remote.pick || {}, say: remote.say || {} }, b0 = put(a, ch);
+        if (J(b0) === J(a)) break;
+        Object.assign(remote, b0);
         const c = await api(`${R}/git/commits/${head}`);
-        const b = await api(`${R}/git/blobs`, { method: 'POST', body: J({ content: out, encoding: 'utf-8' }) });
+        const b = await api(`${R}/git/blobs`, { method: 'POST', body: J({ content: JSON.stringify(remote, null, 1) + '\n', encoding: 'utf-8' }) });
         const tr = await api(`${R}/git/trees`, { method: 'POST', body: J({ base_tree: c.tree.sha, tree: [{ path: 'data/design.json', mode: '100644', type: 'blob', sha: b.sha }] }) });
-        const cm = await api(`${R}/git/commits`, { method: 'POST', body: J({ message: '디자인: ' + Object.keys(ch).map(k => `${D.modules[k] ? D.modules[k].name : k} ${ch[k]}`).join(' · '), tree: tr.sha, parents: [head] }) });
+        const cm = await api(`${R}/git/commits`, { method: 'POST', body: J({ message: '고르기: ' + [...Object.keys(ch.pick).map(k => `${D.modules[k] ? D.modules[k].name : k} ${ch.pick[k]}`), ...Object.keys(ch.say).map(k => `글 ${name(k)}`)].join(' · ').slice(0, 300), tree: tr.sha, parents: [head] }) });
         try { await api(`${R}/git/refs/heads/main`, { method: 'PATCH', body: J({ sha: cm.sha, force: false }) }); break; } catch (e) { if (e.status === 422 && t < 2) continue; throw e; }
       }
     } catch (e) { err = e; }
     saving = false;
     if (err) {
-      if (err.status === 401 || err.status === 403) { token = ''; localStorage.removeItem(TK); $('#cn').hidden = false; st('연결 만료 — 다시 연결', 'err'); return; }
-      fails++; st('저장 실패', 'err'); $('#rt').hidden = false;
+      if (err.status === 401 || err.status === 403) { token = ''; localStorage.removeItem(TK); show(); st('연결이 끝났습니다. 다시 연결해 주세요', 'err'); return; }
+      fails++; st('저장하지 못했습니다', 'err'); $('#rt').hidden = false;
       if (fails <= 3) retryT = setTimeout(save, 1000 * 2 ** fails);
       return;
     }
-    saved = Object.assign({}, saved, ch); savedOnce = true; fails = 0; keep();
-    dirty() ? queue() : show();
+    saved = put(saved, ch); savedOnce = true; fails = 0; keep();
+    show();
   };
   $('#rt').addEventListener('click', () => { fails = 0; save(); });
-  addEventListener('beforeunload', e => { if (pick && (dirty() || saving)) { e.preventDefault(); e.returnValue = ''; } });
+  const report = () => { const L = memos.filter(m => m.n), d = diff(); return ['포트폴리오에서 고른 것과 고칠 점', ...L.map((m, i) => `${i + 1}. [${[m.p, m.a].filter(Boolean).join(', ')}] ${m.t ? `「${m.t}」 ` : ''}→ ${m.n}`), ...(size(d) ? ['```pf-edit\n' + J({ design: d }) + '\n```'] : [])].join('\n'); };
+  $('#cp').addEventListener('click', async () => { const tx = report(); try { await navigator.clipboard.writeText(tx); st('복사했습니다. 클로드 대화창에 붙여 넣으면 됩니다', 'ok'); } catch (e) { const m = modal('<h3 id="cnt">아래 글을 복사해서 클로드에게 보내 주세요</h3><textarea readonly></textarea><div class="row"><button class="btn" data-x>닫기</button></div>', $('#cp')), t = $('textarea', m); t.value = tx; t.focus(); t.select(); } });
+  $('#rs').addEventListener('click', () => edit(() => { cur = JSON.parse(J(saved)); }));
+  addEventListener('beforeunload', e => { if (saving) { e.preventDefault(); e.returnValue = ''; } });
 
-  /* 되돌리기 · 다시 실행 */
-  const btns = () => { $('#undo').disabled = !hist.length && drag === null; $('#redo').disabled = !fut.length; };
+  /* ---- 되돌리기 ---- */
+  const btns = () => { $('#rs').disabled = !dirty(); $('#undo').disabled = !hist.length && hold === null; $('#redo').disabled = !fut.length; };
   const push = s => { hist.push(s); if (hist.length > HMAX) hist.shift(); fut = []; };
-  const commit = () => { if (drag === null) return; if (drag !== J(pick)) push(drag); drag = null; btns(); };
-  const changed = () => { send(); keep(); btns(); queue(); };
-  const sync = () => {
-    $$('#mods button[data-k]').forEach(b => b.setAttribute('aria-pressed', String(pick[b.dataset.k]) === b.dataset.v));
-    $$('#mods input[type=range]').forEach(i => { i.value = pick[i.dataset.k]; i.nextElementSibling.textContent = pick[i.dataset.k] + (D.modules[i.dataset.k].unit || ''); });
-    btns();
-  };
-  const set = (k, v) => { commit(); if (pick[k] === v) return; push(J(pick)); pick[k] = v; sync(); changed(); };
-  const undo = () => { commit(); if (!hist.length) return; fut.push(J(pick)); pick = JSON.parse(hist.pop()); sync(); changed(); };
-  const redo = () => { commit(); if (!fut.length) return; hist.push(J(pick)); pick = JSON.parse(fut.pop()); sync(); changed(); };
-  $('#undo').addEventListener('click', undo); $('#redo').addEventListener('click', redo);
-  const MAC = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
-  $('#undo').title = MAC ? '⌘Z' : 'Ctrl+Z'; $('#redo').title = MAC ? '⇧⌘Z' : 'Ctrl+Shift+Z';
-  const typing = el => !!el && (el.isContentEditable || /^(TEXTAREA|SELECT)$/.test(el.tagName) || (el.tagName === 'INPUT' && !/^(range|checkbox|radio|button|submit|reset|color)$/i.test(el.type)));
+  const commit = () => { if (hold === null) return; if (hold !== J(cur)) push(hold); hold = null; btns(); };   // 끄는 중·입력 중인 것은 끝날 때 한 번만 기록
+  const changed = o => { fit(); send(o); keep(); btns(); queue(); };
+  const edit = (f, o) => { commit(); const b = J(cur); f(); if (J(cur) === b) return; push(b); draw(); changed(o); };
+  const say = (k, v) => { if (v === base(k)) delete cur.say[k]; else cur.say[k] = v; };
+  const step = (a, b) => { commit(); if (!a.length) return; b.push(J(cur)); cur = JSON.parse(a.pop()); draw(); changed(); };
+  $('#undo').addEventListener('click', () => step(hist, fut)); $('#redo').addEventListener('click', () => step(fut, hist));
+  const typing = el => !!el && (el.isContentEditable || /^(TEXTAREA|SELECT)$/.test(el.tagName) || (el.tagName === 'INPUT' && !/^(range|button)$/i.test(el.type)));
   const onKey = e => {
-    if (e.key === 'Escape' || e.key === 'Esc') { const ms = $$('.emodal'); if (ms.length) { e.preventDefault(); closeModal(ms[ms.length - 1]); } return; }
-    if (!pick || $('.emodal') || !(e.ctrlKey || e.metaKey) || e.altKey || e.isComposing || typing(e.target)) return;
+    if (e.key === 'Escape') { const m = $('.emodal'); if (m) { e.preventDefault(); closeModal(m); } return; }
+    if (!cur || $('.emodal') || !(e.ctrlKey || e.metaKey) || e.altKey || e.isComposing || typing(e.target)) return;
     const k = /^[a-z]$/i.test(e.key) ? e.key.toLowerCase() : (e.code || '').replace(/^Key/, '').toLowerCase();
-    if (k === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); }
-    else if (k === 'y' && e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); redo(); }
+    if (k === 'z') { e.preventDefault(); e.shiftKey ? step(fut, hist) : step(hist, fut); } else if (k === 'y') { e.preventDefault(); step(fut, hist); }
   };
   document.addEventListener('keydown', onKey);
 
-  /* 미리보기 · 모듈 */
-  $('#ifr').addEventListener('load', () => { send(); try { $('#ifr').contentWindow.addEventListener('keydown', onKey); } catch (e) { } });
-  $$('#dev button').forEach(b => b.addEventListener('click', () => { $$('#dev button').forEach(x => x.setAttribute('aria-pressed', x === b)); dev = +b.dataset.w; fit(); }));
-  $$('#pg button').forEach(b => b.addEventListener('click', () => { $$('#pg button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#ifr').src = b.dataset.p; }));
-  const draw = () => {
-    $('#mods').innerHTML = Object.entries(D.modules).map(([k, m]) => m.type === 'range'
-      ? `<div class="m"><h3>${esc(m.name)}</h3><div class="rg"><input type="range" aria-label="${esc(m.name)}" data-k="${k}" min="${m.min}" max="${m.max}" step="${m.step}" value="${pick[k]}"><output>${pick[k]}${esc(m.unit || '')}</output></div></div>`
-      : `<div class="m"><h3>${esc(m.name)}</h3><div class="opts">${Object.entries(m.options).map(([v, t]) => { const [n, d] = String(t).split(' — '); return `<button data-k="${k}" data-v="${v}" aria-pressed="${String(pick[k]) === v}"><b>${v}</b><span>${esc(n)}${d ? `<small>${esc(d)}</small>` : ''}</span></button>`; }).join('')}</div></div>`).join('');
-    $$('#mods button[data-k]').forEach(b => b.addEventListener('click', () => set(b.dataset.k, +b.dataset.v)));
-    $$('#mods input[type=range]').forEach(i => {
-      /* 끄는 동안엔 미리보기만, 손 뗄 때 한 번만 기록 */
-      i.addEventListener('input', () => { if (drag === null) drag = J(pick); pick[i.dataset.k] = +i.value; i.nextElementSibling.textContent = i.value + (D.modules[i.dataset.k].unit || ''); changed(); });
-      i.addEventListener('change', commit);
-    });
+  /* ---- 시안: 디자인과 글을 한 번에 바꿈. 내가 따로 고른 글은 그대로 둠 ---- */
+  const setKeys = () => [...new Set(D.sets.flatMap(s => Object.keys(s.say)))];
+  const mine = k => k in cur.say && !D.sets.some(x => x.say[k] === cur.say[k]);   // 직접 고르거나 쓴 글
+  const isSet = s => mods().every(([k, m]) => cur.pick[k] === (s.pick[k] ?? m.def)) && setKeys().every(k => mine(k) || (k in s.say ? now(k) === s.say[k] : !D.sets.some(x => k in x.say && x.say[k] === now(k))));
+  const useSet = s => edit(() => { mods().forEach(([k, m]) => { cur.pick[k] = s.pick[k] ?? m.def; }); setKeys().forEach(k => { if (mine(k)) return; if (k in s.say) say(k, s.say[k]); else delete cur.say[k]; }); });
+  const setsH = () => `<p class="hint">하나를 누르면 오른쪽 사이트가 통째로 바뀝니다. 직접 고르거나 쓴 글은 그대로 남습니다.</p><div class="g1 sets">${D.sets.map((s, i) => `<button class="op" data-set="${i}" aria-pressed="${isSet(s)}"><img src="assets/pick/set_${esc(s.id)}.webp" alt=""><b>${esc(s.name)}</b><small>${esc(s.desc)}</small></button>`).join('')}</div>`;
+
+  /* ---- 글 ---- */
+  const CP = { jjin: '찐당근', open: '개업 인터뷰', keyword: '당근가', '10y': '달라진 일상', nayeon: '나연', bogum: '카페 사장님' };
+  const sec = (k, p) => p === 'nav' ? '메뉴와 맨 아래' : p === 'works' ? '작업 탭' : p === 'tools' ? '도구 탭' : p === 'theater' ? '작품 화면 제목' : p === 'resume' ? (k.startsWith('cv.p') ? '이력서 성과' : k.startsWith('cv.h.') ? '이력서 제목' : '이력서') : /^[de]\./.test(k) ? '캠페인: ' + CP[k.split('.')[1]] : k.startsWith('make') || k === 'h.make' ? 'AI 영상 과정' : /^k\.|^h\.more|^u\.all/.test(k) ? '다른 작업' : /^l\.|^u\./.test(k) ? '작은 제목' : k === 'h.deck' ? '캠페인' : '첫 화면';
+  const groups = p => { const G = {}; Object.entries(W.words).filter(([, x]) => x.page === p).forEach(([k]) => (G[sec(k, p)] = G[sec(k, p)] || []).push(k)); const at = h => h === '첫 화면' ? 0 : /^캠페인/.test(h) ? 1 : h === 'AI 영상 과정' ? 2 : h === '다른 작업' ? 3 : /작은 제목|이력서 제목/.test(h) ? 9 : 4; return Object.entries(G).sort((a, b) => at(a[0]) - at(b[0])); };
+  const row = (k, n) => { const v = now(k), on = open === k, o = opts(k), mine = !o.includes(v);
+    return `<div class="w${on ? ' on' : ''}" data-w="${esc(k)}"><button type="button" data-open="${esc(k)}" aria-expanded="${on}"><small>${esc(n)}${k in cur.say ? '<b class="nw">바꿈</b>' : ''}</small><span>${esc(v) || '비워 둠'}</span></button>${on ? `<div>${o.map((x, i) => `<button type="button" class="op" data-i="${i}" aria-pressed="${x === v}">${esc(x) || '비워 두기'}</button>`).join('')}${o.includes('') || !v || /\.title$|^nav|^tab|^me\./.test(k) ? '' : `<div class="two"><button type="button" data-z="1">비워 두기</button></div>`}${v !== base(k) ? `<div class="two"><button type="button" data-z="0">처음 글로</button></div>` : ''}<label class="fr">직접 쓰기<textarea data-own rows="3" placeholder="여기에 쓰면 바로 보입니다">${mine ? esc(v) : ''}</textarea></label></div>` : ''}</div>`; };
+  const jump = L => L.length < 2 ? '' : `<div class="jp">${L.map((x, i) => `<button type="button" data-j="g${i}">${esc(x)}</button>`).join('')}</div>`;
+  const sayH = () => {
+    const G = [...groups(page), ...(page === 'theater' ? [] : groups('nav'))];
+    const ids = (D0.works || []).filter(w => (w.grade ?? 3) <= 2);
+    return jump(G.map(x => x[0])) + `<p class="hint">오른쪽 화면에서 글이나 작품을 누르면 그 글의 여러 안이 여기 열립니다. 마음에 드는 안을 고르거나 직접 쓰세요.</p>` +
+      (page === 'theater' || page === 'works' || page === 'tools' ? `<label class="fr">작품 글 고르기<select id="wk"><option value="">작품을 골라 주세요</option>${ids.map(w => `<option value="${esc(w.id)}"${page === 'theater' && w.id === work ? ' selected' : ''}>${esc(w.title)}</option>`).join('')}</select></label>` : '') +
+      (page === 'theater' && BY[work] ? `<h2>${esc(now(`w.${work}.title`))}</h2>` + Object.keys(FL).map(f => row(`w.${work}.${f}`, FL[f])).join('') : '') +
+      G.map(([h, ks], i) => `<h2 id="g${i}">${h}</h2>` + ks.map(k => row(k, W.words[k].name)).join('')).join('');
+  };
+  const toWork = id => { if (!BY[id]) return; const same = page === 'theater' && work === id; work = id; if (!open.startsWith(`w.${id}.`)) open = `w.${id}.one`; go('theater', { go: open, force: !same }); draw(); };
+  const toText = k => {   // 미리보기에서 누른 글 열기
+    if (!known(k)) return; const x = wk(k); open = k;
+    if (x) return toWork(x[0].id);
+    draw(); send({ go: k }); const n = $$('#pn .w').find(e => e.dataset.w === k); if (n) n.scrollIntoView({ block: 'center' });
   };
 
-  /* 저장 연결 창 */
+  /* ---- 디자인 ---- */
+  const pickH = () => { const G = {}; mods().forEach(([k, m]) => (G[m.group] = G[m.group] || []).push([k, m]));
+    return jump(Object.keys(G)) + Object.entries(G).map(([g, ms], i) => `<h2 id="g${i}">${esc(g)}</h2>` + ms.map(([k, m]) => m.type === 'range'
+      ? `<div class="m"><h3>${esc(m.name)}</h3><div class="rg"><input type="range" aria-label="${esc(m.name)}" data-r="${k}" min="${m.min}" max="${m.max}" step="${m.step}" value="${cur.pick[k]}"><output>${cur.pick[k]}${esc(m.unit || '')}</output></div></div>`
+      : `<div class="m"><h3>${esc(m.name)}</h3><div class="g2">${Object.entries(m.options).map(([v, t]) => { const [n, d] = String(t).split(' — '); return `<button class="op" data-k="${k}" data-v="${v}" aria-pressed="${String(cur.pick[k]) === v}">${(m.th || []).includes(+v) ? `<img src="assets/pick/${k}_${v}.webp" alt="" loading="lazy">` : ''}${m.sw ? `<i style="background:${m.sw[v - 1]}"></i>` : ''}<b>${esc(n)}</b>${d ? `<small>${esc(d)}</small>` : ''}</button>`; }).join('')}</div></div>`).join('')).join(''); };
+
+  /* ---- 고칠 점: 오른쪽 화면에서 누른 곳에 한 줄씩. 복사해서 클로드에게 보내면 어디를 어떻게 고칠지 그대로 전해짐 ---- */
+  const QK = ['빼기', '더 크게', '더 작게', '글 바꾸기', '위로 올리기', '아래로 내리기', '다른 안 보여 주기', '이건 좋음'];
+  const keepM = () => { try { memos.length ? localStorage.setItem(MK, J(memos)) : localStorage.removeItem(MK); } catch (e) { } show(); };
+  const memoH = () => `<p class="hint">오른쪽 화면에서 마음에 안 드는 곳을 누르고 한 줄만 쓰세요. 단추만 눌러도 됩니다. 다 쓰면 위의 「복사해서 클로드에게 보내기」를 누르고 클로드 대화창에 붙여 넣으세요.</p>` + memos.map((m, i) => `<div class="memo" data-m="${i}"><b><small>${esc([m.p, m.a].filter(Boolean).join(', '))}</small>${esc(m.t || '화면 전체')}</b><div>${QK.map(q => `<button type="button" data-q="${q}">${q}</button>`).join('')}</div><textarea data-memo rows="2" aria-label="고칠 점" placeholder="예: 너무 작아서 안 보임">${esc(m.n)}</textarea><div><button type="button" class="rm" data-rm>지우기</button></div></div>`).join('') + `<div class="two"><button type="button" data-whole>화면 전체에 대해 쓰기</button></div>`;
+  const addMemo = m => { memos = memos.filter(x => x.n); memos.unshift({ p: ($('#pg [aria-pressed="true"]') || {}).textContent || '', n: '', ...m }); draw(); const t = $('#pn textarea'); $('#pn').scrollTop = 0; if (t) t.focus(); };
+
+  let D0 = { works: [] };
+  const draw = () => { const p = $('#pn'), y = p.scrollTop, f = document.activeElement, own = f && f.matches && f.matches('[data-own]') && f.closest('.w').dataset.w; if (own && own === open) { const o = opts(open), v = now(open); $$('.op', f.closest('.w')).forEach((b, i) => b.setAttribute('aria-pressed', o[i] === v)); const s = $('button span', f.closest('.w')); s.textContent = v || '비워 둠'; return; }   // 쓰는 중에는 입력 칸을 다시 그리지 않음
+    const sel = f && p.contains(f) ? ['data-set', 'data-open', 'data-r'].map(a => f.hasAttribute(a) && `[${a}="${CSS.escape(f.getAttribute(a))}"]`).find(Boolean) || (f.dataset.k ? `[data-k="${f.dataset.k}"][data-v="${f.dataset.v}"]` : f.dataset.i ? `[data-w="${CSS.escape(f.closest('.w').dataset.w)}"] [data-i="${f.dataset.i}"]` : '') : '';
+    p.innerHTML = tab === 'set' ? setsH() : tab === 'say' ? sayH() : tab === 'memo' ? memoH() : pickH(); p.scrollTop = y; if (sel) { const n = $(sel, p); if (n) n.focus({ preventScroll: true }); } btns(); };
+  const pn = $('#pn');
+  pn.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.j) { const h = $('#' + b.dataset.j, pn), jp = $('.jp', pn); pn.scrollTop += h.getBoundingClientRect().top - pn.getBoundingClientRect().top - jp.offsetHeight - 12; return; }
+    if (b.dataset.z) { const k = b.closest('.w').dataset.w; edit(() => say(k, +b.dataset.z ? '' : base(k)), { go: k }); return; }
+    if ('whole' in b.dataset) { addMemo({ a: '', t: '' }); return; }
+    if (b.closest('.memo')) { const i = +b.closest('.memo').dataset.m; if ('rm' in b.dataset) memos.splice(i, 1); else memos[i].n = [memos[i].n.trim(), b.dataset.q].filter(Boolean).join(', '); keepM(); draw(); return; }
+    if (b.dataset.set) { useSet(D.sets[+b.dataset.set]); return; }
+    if (b.dataset.open) { const k = b.dataset.open; open = open === k ? '' : k; draw(); send({ go: open }); return; }
+    if (b.dataset.i) { const k = b.closest('.w').dataset.w; edit(() => say(k, opts(k)[+b.dataset.i]), { go: k }); return; }
+    if (b.dataset.k) { const k = b.dataset.k, m = D.modules[k], o = m.sel && m.page !== 'theater' ? { at: m.sel } : {}; edit(() => { cur.pick[k] = +b.dataset.v; }); m.page === page || m.group === '색과 글꼴' ? send(m.page === page ? o : {}) : go(m.page, o); }
+  });
+  pn.addEventListener('input', e => {
+    const t = e.target; if ('memo' in t.dataset) { memos[+t.closest('.memo').dataset.m].n = t.value; keepM(); return; } if (hold === null) hold = J(cur);
+    if (t.dataset.r) { cur.pick[t.dataset.r] = +t.value; t.nextElementSibling.textContent = t.value + (D.modules[t.dataset.r].unit || ''); changed(); }
+    else if ('own' in t.dataset) { const k = t.closest('.w').dataset.w; say(k, t.value.trim() || base(k)); draw(); changed(); }
+  });
+  pn.addEventListener('change', e => { if (e.target.id === 'wk') { if (e.target.value) { hold = null; toWork(e.target.value); } } else commit(); });
+  pn.addEventListener('focusout', e => { if (e.target.matches('[data-own]')) commit(); });
+
+  /* ---- 탭 · 화면 ---- */
+  const setTab = x => { tab = x; $$('#tb button').forEach(b => { const on = b.dataset.tab === x; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; }); pn.setAttribute('aria-labelledby', `t-${x}`); pn.scrollTop = 0; draw(); send(); };
+  $('#tb').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setTab(b.dataset.tab); });
+  $('#tb').addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; const bs = $$('#tb button'), n = bs[(bs.findIndex(b => b.dataset.tab === tab) + d + 4) % 4]; n.focus(); setTab(n.dataset.tab); });
+  $('#pg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; open = ''; go(b.dataset.p, { force: true }); draw(); });
+  $('#ifr').addEventListener('load', () => { let p = page; try { const l = $('#ifr').contentWindow.location, f = l.pathname.split('/').pop() || 'index.html'; p = new URLSearchParams(l.search).get('w') || (f === 'tools.html' && l.hash.length > 1) ? 'theater' : Object.keys(PG).find(k => PG[k] === f) || page; $('#ifr').contentWindow.addEventListener('keydown', onKey); } catch (e) { } if (p !== page) { page = p; $$('#pg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === p)); if (tab === 'say') draw(); } if (!cur) return; send(); const a = after; after = null; if (a) setTimeout(() => send(a), 350); });
+  addEventListener('message', e => { if (e.origin !== location.origin || !e.data || e.data.pf !== 'ask') return; if (tab === 'memo' && e.data.memo) return addMemo(e.data.memo); if (tab !== 'say') return; const k = String(e.data.key), m = /^w\.([^.]+)$/.exec(k); m ? toWork(m[1]) : toText(k); });
+
+  /* ---- 저장 연결 창 ---- */
   let opener = null;
+  const modal = (h, from) => { opener = from; const m = document.createElement('div'); m.className = 'emodal'; m.innerHTML = `<div class="box" role="dialog" aria-modal="true" aria-labelledby="cnt">${h}</div>`; document.body.appendChild(m); m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-x]')) closeModal(m); }); return m; };
   const closeModal = m => { m.remove(); if (opener && document.contains(opener) && !opener.hidden) opener.focus(); opener = null; };
   $('#cn').addEventListener('click', () => {
+    if (token) { save(); return; }
     const old = $('.emodal'); if (old) { const x = $('input', old); if (x) x.focus(); return; }
-    opener = $('#cn');
-    const m = document.createElement('div'); m.className = 'emodal'; m.innerHTML = `<div class="box" role="dialog" aria-modal="true" aria-labelledby="cnt"><h3 id="cnt">저장 연결 (처음 한 번)</h3><ol><li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub 토큰 만들기 ↗</a></li><li>이름 <b>pf-edit</b> · 만료 <b>1년</b></li><li>Repository access → <b>Only select repositories</b> → <b>hansy-daangn/pf</b></li><li>Repository permissions → <b>Contents</b> → <b>Read and write</b></li><li>Generate token → 복사해서 붙여넣기</li></ol><input type="password" placeholder="github_pat_…" autocomplete="off" spellcheck="false"><p class="msg"></p><div class="row"><button class="btn" data-go>연결</button><button class="btn ghost" data-x>닫기</button></div></div>`;
-    document.body.appendChild(m);
-    m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-x]')) closeModal(m); });
-    const inp = $('input', m), go = $('[data-go]', m), msg = $('.msg', m);
+    const m = modal(`<h3 id="cnt">사이트에 올리는 방법</h3><p class="hint"><b>가장 쉬운 방법</b><br>고른 것을 복사해서 클로드 대화창에 붙여 넣으면 클로드가 올립니다.</p><div class="row"><button class="btn" data-cp>복사하기</button></div><h3 style="margin-top:var(--s3)">버튼 하나로 바로 올리기 (처음 한 번만 연결)</h3><ol><li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub 토큰 만들기 ↗</a></li><li>이름 <b>pf-edit</b>, 만료 <b>1년</b></li><li>Repository access에서 <b>Only select repositories</b>, <b>hansy-daangn/pf</b></li><li>Repository permissions에서 <b>Contents</b>를 <b>Read and write</b>로</li><li>Generate token을 누르고 복사해서 붙여넣기</li></ol><input type="password" placeholder="github_pat_…" aria-label="GitHub 토큰" autocomplete="off" spellcheck="false"><p class="msg" role="alert"></p><div class="row"><button class="btn ghost" data-go>연결하고 올리기</button><button class="btn ghost" data-x>닫기</button></div>`, $('#cn'));
+    $('[data-cp]', m).addEventListener('click', () => { closeModal(m); $('#cp').click(); });
+    const inp = $('input', m), ok = $('[data-go]', m), msg = $('.msg', m);
     const connect = async () => {
       const v = inp.value.trim(); if (!v) { inp.focus(); return; }
-      if (go.disabled) return; go.disabled = true; msg.textContent = ''; token = v;
-      try { const r = await api(R); if (!r.permissions || !r.permissions.push) throw 0; localStorage.setItem(TK, token); m.remove(); opener = null; $('#cn').hidden = true; fails = 0; save(); }
-      catch (e) { token = ''; msg.textContent = '연결 실패 — 저장소·Contents 권한을 확인해 주세요'; go.disabled = false; inp.focus(); inp.select(); }
+      if (ok.disabled) return; ok.disabled = true; msg.textContent = ''; token = v;
+      try { const r = await api(R); if (!r.permissions || !r.permissions.push) throw 0; localStorage.setItem(TK, token); m.remove(); opener = null; fails = 0; save(); }
+      catch (e) { token = ''; msg.textContent = '연결하지 못했습니다. 저장소와 Contents 권한을 확인해 주세요'; ok.disabled = false; inp.focus(); inp.select(); }
     };
-    go.addEventListener('click', connect);
+    ok.addEventListener('click', connect);
     inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); connect(); } });
-    inp.focus();
+    $('[data-cp]', m).focus();
   });
 
-  /* 시작: 원격(또는 사이트) 값 위에 초안 복원 */
+  /* ---- 시작: 저장된 값 위에 이 브라우저에 남은 초안을 되살림 ---- */
   (async () => {
-    try { D = token ? JSON.parse(await api(`${R}/contents/data/design.json?ref=main`, { raw: true })) : null; } catch (e) { D = null; }
-    if (!D) D = await (await fetch('data/design.json', { cache: 'no-cache' })).json();
-    saved = Object.assign({}, D.pick); pick = Object.assign({}, saved);
-    try { const d = JSON.parse(localStorage.getItem(DK) || 'null'); if (d && d.pick) for (const [k, v] of Object.entries(d.pick)) if (D.modules[k] && typeof v === 'number') pick[k] = v; } catch (e) { }
-    draw(); sync(); fit(); send(); keep(); $('#cn').hidden = !!token; queue();
+    const get = async f => { if (token) try { return JSON.parse(await api(`${R}/contents/data/${f}.json?ref=main`, { raw: true })); } catch (e) { } return (await fetch(`data/${f}.json`, { cache: 'no-cache' })).json(); };
+    const [d, w, x] = await Promise.all([get('design'), fetch('data/words.json', { cache: 'no-cache' }).then(r => r.json()), get('works')]);
+    if (!d.sets || !d.sets.length) d.sets = (await (await fetch('data/design.json', { cache: 'no-cache' })).json()).sets || [];
+    D = d; W = w; D0 = { works: x }; BY = Object.fromEntries(x.map(y => [y.id, y]));
+    saved = { pick: { ...D.pick }, say: { ...(D.say || {}) } }; cur = JSON.parse(J(saved));
+    try { const k = JSON.parse(localStorage.getItem(DK) || 'null'); if (k) { for (const [a, v] of Object.entries(k.pick || {})) if (D.modules[a] && !D.modules[a].old && typeof v === 'number') cur.pick[a] = v; for (const [a, v] of Object.entries(k.say || {})) if (known(a)) { if (v === null) delete cur.say[a]; else if (typeof v === 'string') cur.say[a] = v; } } } catch (e) { }
+    draw(); fit(); send(); keep(); queue();
   })();
 })();
 </script></body></html>

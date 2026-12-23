@@ -19,6 +19,8 @@ print('누락 파일', len(miss), miss[:10])
 if '--no-browser' in sys.argv: sys.exit(1 if miss else 0)
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
-srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Q, directory=str(REPO))); threading.Thread(target=srv.serve_forever, daemon=True).start()
+class Srv(http.server.ThreadingHTTPServer):
+    def handle_error(self, *a): pass   # 영상을 받다 끊는 것은 정상(다른 장면으로 넘어갈 때)
+srv = Srv(('127.0.0.1', 0), functools.partial(Q, directory=str(REPO))); threading.Thread(target=srv.serve_forever, daemon=True).start()
 r = subprocess.run(['node', str(REPO / 'src/check.js'), f'http://127.0.0.1:{srv.server_port}/'], env=os.environ)   # 브라우저 점검(playwright) — 페이지를 동시에 열어 약 15초
 sys.exit(1 if (r.returncode or miss) else 0)

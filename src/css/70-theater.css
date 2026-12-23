@@ -125,6 +125,9 @@
 .theater .sg .sgf img:not(.bg){object-fit:contain}
 @media (max-width:760px){.theater .gg img{height:calc(var(--u)*13)}.theater .sg{grid-template-columns:repeat(2,1fr)}}
 
+.theater .sg{align-items:start}
+/* 세로 영상: 제목도 영상과 같은 가운데 줄에 맞춤 */
+.theater .lay[data-tall] .meta{justify-content:center;text-align:center}
 /* ---- 넓은 화면(1100px~): 영상 오른쪽에 정보 패널 (유튜브) ---- */
 @media (min-width:1100px){
   .theater .lay{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:var(--s3);overflow:hidden;padding-bottom:var(--s3)}

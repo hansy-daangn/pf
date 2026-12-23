@@ -1,0 +1,20 @@
+/* 색과 글꼴 고르기 — 토큰만 바꾼다(나머지 색은 토큰에서 저절로 계산됨). 작품 화면(.theater)은 늘 어두운 바탕 */
+body[data-tone="2"]{--bg:#f5f0e6;--ink:#211d17}
+body[data-tone="3"]{--bg:#eff1f3;--ink:#12161c}
+body:is([data-tone="2"],[data-tone="3"]){--ink-2:color-mix(in oklab,var(--ink) 68%,transparent)}
+body[data-accc="5"] .theater{--acc:#cfcac0}
+body[data-tone="4"]{--bg:#0e0e10;--ink:#f2f0ea}
+body[data-accc="2"]{--acc:#c2410c}
+body[data-accc="3"]{--acc:#1d4ed8}
+body[data-accc="4"]{--acc:#15703f}
+body[data-accc="5"]{--acc:#3d3a36}
+body[data-tone="4"]{--acc:#f0566f}
+body[data-tone="4"][data-accc="2"]{--acc:#ff7a2f}
+body[data-tone="4"][data-accc="3"]{--acc:#7ba0ff}
+body[data-tone="4"][data-accc="4"]{--acc:#4cc48a}
+body[data-tone="4"][data-accc="5"]{--acc:#cfcac0}
+body[data-tone="4"] .btn.acc{color:var(--bg)}
+body[data-face="2"]{--font:"SUIT Variable","Pretendard Variable",sans-serif}
+body[data-face="3"]{--font:"IBM Plex Sans KR","Pretendard Variable",sans-serif}
+body[data-face="4"] :is(h1,h2,h3,h4,.lg,.nm,.tag){font-family:"Noto Serif KR","Pretendard Variable",serif}
+body[data-face="5"]{--font:"Gowun Batang","Pretendard Variable",serif}
