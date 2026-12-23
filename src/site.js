@@ -1,4 +1,4 @@
-/* HANSY portfolio — site.js (vanilla, 외부 의존 없음)
+/* 김한결 포트폴리오 — site.js (vanilla, 외부 의존 없음)
    데이터 한 곳: data/works·home·design·derived.json → 홈(피처드·줄)·작업 그리드를 이 파일이 그림
    순서: 공통 → 데이터 → 디자인 → 그리기 → 확장 카드 → 줄 화살표 → 피처드 → 상영관 → 작업 목록 → 도구 → 시작 */
 (() => {
@@ -9,7 +9,7 @@
   const SAVE = !!(navigator.connection && navigator.connection.saveData);
   const HOVER = matchMedia('(hover:hover) and (pointer:fine)').matches;
   const EDIT = document.body.dataset.edit === '1';
-  const KINDS = { '3d': '3D 영상', ai: 'AI 영상', motion: '모션 영상', owned: '온드 콘텐츠', image: '이미지 소재', personal: '개인 작업', tools: '도구 · 자동화' };
+  const KINDS = { '3d': '3D', ai: 'AI 영상', motion: '모션그래픽', live: '실사 영상', image: '이미지', tools: '도구' };   // 종류는 작품마다 하나. 화면에 쓰는 이름은 words.json 의 k.* (없으면 여기)
   const BASE = document.body.dataset.base || './';
   const url = p => (!p ? '' : S.blob[p] ? S.blob[p] : /^(https?:|data:|blob:)/.test(p) ? p : BASE + p);
   // 공개 조회수 — 허브가 하루 한 번 인스타 릴스 조회수를 기록해 pf-media/views.json 으로 내보냄(숫자·날짜만). 못 받으면 조용히 생략
@@ -20,12 +20,12 @@
   const likesOf = w => { const a = postsOf(w).filter(v => v.st); return a.length ? { n: a.reduce((t, v) => t + v.st.l, 0), c: a.length } : null; };
   const viewsOf = w => { if (!VW) return null; let n = 0, c = 0, d = ''; postsOf(w).forEach(v => { const x = (v.ig && VW.ig && VW.ig[v.ig]) || (v.yt && VW.yt && VW.yt[v.yt]); if (x) { n += x.v; c++; if (x.d > d) d = x.d; } }); return c ? { n, c, d } : null; };
   const fmtViews = n => n >= 1e4 ? (n / 1e4).toFixed(1).replace(/\.0$/, '') + '만' : n.toLocaleString('ko-KR');
-  /* 조회수 표시(카드 오른쪽 아래 검은 칸) — 공개 조회수가 VB_MIN 이상인 게시 영상만. 값은 인스타에 보이는 그대로, 늦게 오면 도착할 때 채움 */
-  const VB_MIN = 1e4, vbN = (c, w) => { if (!VW) return 0; if (w) return (viewsOf(w) || { n: 0 }).n; const x = (VW.ig && VW.ig[c]) || (VW.yt && VW.yt[c]); return x ? x.v : 0; };
+  /* 조회수 표시(카드 오른쪽 아래 검은 칸) — 공개 조회수가 1만 이상인 게시 영상만(고르기 vbs 2 = 있으면 모두). 값은 인스타에 보이는 그대로, 늦게 오면 도착할 때 채움 */
+  const vbMin = () => +document.body.dataset.vbs === 2 ? 1 : 1e4, vbN = (c, w) => { if (!VW) return 0; if (w) return (viewsOf(w) || { n: 0 }).n; const x = (VW.ig && VW.ig[c]) || (VW.yt && VW.yt[c]); return x ? x.v : 0; };
   const vbTxt = (n, sum) => `<em>조회수 ${sum ? '합계 ' : ''}</em>${fmtViews(n)}`;
-  const vbH = (v, w) => { const c = v ? v.ig || v.yt || '' : '', m = w ? postsOf(w).filter(x => x.ig || x.yt).length : 0; if (!c && !m) return ''; const n = vbN(c, w); return `<i class="vb num" ${w ? `data-w="${esc(w.id)}" data-sum="${m > 1 ? 1 : ''}"` : `data-c="${esc(c)}"`}${n >= VB_MIN ? '' : ' hidden'}>${n >= VB_MIN ? vbTxt(n, m > 1) : ''}</i>`; };
-  vwReady.then(() => $$('.vb[hidden]').forEach(e => { const n = vbN(e.dataset.c, e.dataset.w && BY[e.dataset.w]); if (n >= VB_MIN) { e.innerHTML = vbTxt(n, e.dataset.sum); e.hidden = false; } }));
-  const viewsLine = w => { const x = viewsOf(w); return x ? `<div class="hl hlv">인스타그램 조회수 ${fmtViews(x.n)}회${x.c > 1 ? `(${x.c}편 합계)` : ''}${likesOf(w) ? ` · 좋아요 ${fmtViews(likesOf(w).n)}` : ''} · ${+x.d.slice(5, 7)}월 ${+x.d.slice(8, 10)}일 기준</div>` : ''; };   // S.blob: 편집기에서 아직 올리지 않은 새 이미지
+  const vbH = (v, w) => { const c = v ? v.ig || v.yt || '' : '', m = w ? postsOf(w).filter(x => x.ig || x.yt).length : 0; if (!c && !m) return ''; const n = vbN(c, w); return `<i class="vb num" ${w ? `data-w="${esc(w.id)}" data-sum="${m > 1 ? 1 : ''}"` : `data-c="${esc(c)}"`}${n >= vbMin() ? '' : ' hidden'}>${n >= vbMin() ? vbTxt(n, m > 1) : ''}</i>`; };
+  const vbAll = () => $$('.vb').forEach(e => { const n = vbN(e.dataset.c, e.dataset.w && BY[e.dataset.w]), ok = n >= vbMin(); if (ok) e.innerHTML = vbTxt(n, e.dataset.sum); e.hidden = !ok; }); vwReady.then(vbAll);
+  const viewsLine = w => { const x = viewsOf(w); return x && x.n >= vbMin() ? `<div class="hl hlv">인스타그램 조회수 ${fmtViews(x.n)}회${x.c > 1 ? `(${x.c}편 합계)` : ''}${likesOf(w) ? ` · 좋아요 ${fmtViews(likesOf(w).n)}` : ''} · ${+x.d.slice(5, 7)}월 ${+x.d.slice(8, 10)}일 기준</div>` : ''; };   // S.blob: 편집기에서 아직 올리지 않은 새 이미지
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const nb = s => esc(s).split(' ').map(x => `<span class="nb">${x}</span>`).join(' ');
   const ico = (n, cls = '') => `<svg class="ic ${cls}" aria-hidden="true"><use href="#i-${n}"></use></svg>`;
@@ -38,28 +38,50 @@
   const byPrio = (a, b) => pr(a) - pr(b) || (a.grade || 2) - (b.grade || 2) || (a.sort || 99) - (b.sort || 99);
 
   /* ---------- 데이터: 페이지에 들어 있는 것으로 바로 그리고, 최신 파일을 받아 바뀌었으면 다시 그림 ---------- */
-  const S = { all: [], H: {}, D: { pick: {}, modules: {} }, X: {}, blob: {} };
+  const S = { all: [], H: {}, D: { pick: {}, modules: {} }, X: {}, T: {}, blob: {} };
   let DATA = [], MDATA = [], BY = {};
   const isTool = w => w.group === 'tools' || w.group === 'research';   // 도구는 도구 탭에서만
+  /* 글: 화면의 글은 이름표(data-t)로 찾고, 고르기 화면(/design/)에서 고르거나 직접 쓴 글이 design.json say 에 있으면 그것을 씀. 작품 글은 「w.<id>.<칸>」 */
+  const t = k => { const m = S.D.say || {}; return k in m ? m[k] : (S.T[k] ?? ''); };
+  const tt = (tag, k) => `<${tag} data-t="${k}">${esc(t(k))}</${tag}>`;
+  const said = w => { const m = S.D.say || {}, g = k => m[`w.${w.id}.${k}`], c = {}; ['one', 'how', 'gain'].forEach(k => { if (g(k) !== undefined) c[k] = g(k); }); return g('title') === undefined && !Object.keys(c).length ? w : { ...w, title: g('title') ?? w.title, copy: { ...w.copy, ...c } }; };
+  /* 종류 이름과 맡은 일: 모든 화면이 이것만 씀(홈 카드, 작업 탭, 작품 화면) */
+  const kindT = w => { const k = (w.kinds || [])[0]; return !k || k === 'tools' ? w.type || '' : t(`k.${k}`) || KINDS[k] || ''; };
+  const own = w => w.group === 'personal' ? t('g.own') : '';
+  const subT = (w, ep) => `<small>${ep ? `<span class="ep1">${esc(ep)}</span>` : ''}<span class="c1">${w.mine ? `<i>${esc(t('u.role'))}</i> ${esc(w.mine)}` : ''}</span><span class="c2">${esc([kindT(w), own(w)].filter(Boolean).join(', '))}</span><span class="c3">${esc((w.tools || []).slice(0, 3).join(', '))}</span></small>`;   // 카드 아래 작은 글: 고르기 「cs」(홈) · 「gcap」(작업 탭)이 하나만 보여 줌
+  const sayAll = (root = document) => $$('[data-t]', root).forEach(e => { const v = t(e.dataset.t); if (e.textContent !== v) e.textContent = v; });
   const setData = blob => {
-    if (blob.works) S.all = blob.works; if (blob.home) S.H = blob.home; if (blob.design) S.D = blob.design; if (blob.derived) S.X = blob.derived;
-    DATA = S.all.filter(w => (w.grade ?? 3) <= 2 && posterOf(w)).sort(byPrio); MDATA = DATA.filter(w => !isTool(w)); BY = Object.fromEntries(S.all.map(w => [w.id, w]));
+    if (blob.works) S.all = blob.works; if (blob.home) S.H = blob.home; if (blob.design) S.D = blob.design; if (blob.derived) S.X = blob.derived; if (blob.text) S.T = blob.text;
+    const all = EDIT ? S.all : S.all.map(said); DATA = all.filter(w => (w.grade ?? 3) <= 2 && posterOf(w)).sort(byPrio); MDATA = DATA.filter(w => !isTool(w)); BY = Object.fromEntries(all.map(w => [w.id, w]));
   };
   try { setData(JSON.parse($('#pf-data').textContent)); } catch (e) { }
 
   /* ---------- 디자인 모듈: 선택지는 body data-<키>="번호" · 슬라이더는 --<키> 변수 ---------- */
+  const FACES = { 2: ['SUIT Variable', 'https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css'], 3: ['IBM Plex Sans KR', 'https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-kr@5/'], 4: ['Noto Serif KR', 'https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5/'], 5: ['Gowun Batang', 'https://cdn.jsdelivr.net/npm/@fontsource/gowun-batang@5/'] };   // 고른 글꼴만 내려받음
+  const face = n => { const f = FACES[n]; if (!f || $(`link[data-face="${n}"]`)) return; (/\.css$/.test(f[1]) ? [f[1]] : ['400', '700'].map(w => `${f[1]}${w}.css`)).forEach(h => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = h; l.dataset.face = n; document.head.append(l); }); };
   const applyDesign = pick => {
-    const M = S.D.modules || {}, e0 = document.body.dataset.eps, k0 = document.body.dataset.deck, g0 = document.body.dataset.stage;
+    const M = S.D.modules || {}, e0 = document.body.dataset.eps;
     Object.entries(pick || {}).forEach(([k, v]) => { if (!M[k]) return; if (M[k].type === 'range') document.body.style.setProperty(`--${k}`, v + (M[k].unit || '')); else document.body.dataset[k] = v; });
     if (!EDIT && document.body.dataset.eps !== e0) { try { renderRows(); } catch (e) { } }   // eps: 카드 모양이 바뀌므로 줄·그리드를 다시 그림
-    if (!EDIT && (document.body.dataset.deck !== k0 || document.body.dataset.stage !== g0)) { try { renderAll(); } catch (e) { } }
     const P = { ...(S.D.pick || {}), ...(pick || {}) }, vm = document.querySelector('meta[name="viewport"]');   // 모바일: 데스크톱 화면을 비율 그대로 축소(편집 화면만 폰 폭)
     if (vm && !EDIT) vm.content = `width=${P.mvw || 1200}`;
-    Auto.ui(); onSc();   // apswitch 스위치 보이기 · navhide 바뀌면 내비 바로 반영
-    dispatchEvent(new Event('resize'));
+    face(P.face); vbAll(); if (pick && pick.hwv) $$('.theater .hw').forEach(h => { h.open = +pick.hwv !== 2; }); onSc(); dispatchEvent(new Event('resize'));
   };
-  let previewing = false;   // /design 미리보기 안에서는 저장된 값 대신 고르는 중인 값을 씀
-  addEventListener('message', e => { if (e.origin === location.origin && e.data && e.data.pf === 'design') { previewing = true; applyDesign(e.data.pick); } });
+  /* 고르기 화면(/design/)의 미리보기: 고르는 중인 디자인·글을 바로 보여 줌. ask 면 글을 눌렀을 때 그 글의 안을 띄우라고 알림 */
+  let previewing = false, ask = false;
+  addEventListener('message', e => {
+    const d = e.data; if (e.origin !== location.origin || !d || d.pf !== 'design') return; previewing = true; ask = d.ask || false; document.documentElement.classList.toggle('ask', !!ask); document.documentElement.classList.toggle('memo', ask === 'memo');
+    if (d.pick) applyDesign(d.pick); if (d.top) scrollTo(0, 0);
+    if (d.say && JSON.stringify(d.say) !== JSON.stringify(S.D.say || {})) { S.D = { ...S.D, say: d.say }; setData({}); sayAll(); const y = scrollY; renderAll(); scrollTo(0, y); if (window.Theater.redraw) window.Theater.redraw(); document.dispatchEvent(new CustomEvent('pf:say')); }
+    if (d.go !== undefined) { $$('.ask-on').forEach(x => x.classList.remove('ask-on')); const n = $$('[data-t],[data-w]').find(x => (x.dataset.t || x.dataset.w) === d.go); if (n) { n.scrollIntoView({ block: 'center' }); n.classList.add('ask-on'); } }
+    if (d.at) { const n = $(d.at); if (n) scrollTo({ top: Math.max(0, n.getBoundingClientRect().top + scrollY - 100), behavior: 'instant' }); }
+  });
+  const spot = el => {   // 누른 곳을 말로: 무엇(글이나 작품 이름) + 어느 구역
+    const n = el.closest('.fc,.pc,.gc,.mk .bx') || el.closest('[data-t],[data-w],button,a,h1,h2,h3,p,dd,dt,small,img,video,figure') || el, one = s => String(s || '').replace(/\s+/g, ' ').trim().slice(0, 40), s = n.closest('.dk,.mk,.mo,.pk,.me,.gs,.theater,.cv,header,footer,section'), h = s && s !== n && $('h1,h2,h3', s);
+    return [n, { t: one(n.getAttribute('aria-label') || n.innerText || n.alt || (n.closest('[aria-label]') || n).getAttribute('aria-label')), a: s && s.matches('header') ? '상단 메뉴' : s && s.matches('footer') ? '맨 아래' : one(h && h.innerText) }];
+  };
+  addEventListener('click', e => { if (ask !== 'memo') return; e.preventDefault(); e.stopImmediatePropagation(); const [n, m] = spot(e.target); $$('.ask-on').forEach(x => x.classList.remove('ask-on')); n.classList.add('ask-on'); parent.postMessage({ pf: 'ask', memo: m }, location.origin); }, true);
+  addEventListener('click', e => { if (!ask || ask === 'memo') return; const n = e.target.closest('[data-t],[data-w]'), w = !n && e.target.closest('.pc,.fc,.gc,.mk .tri,.pf3 a,.cvt'); if (!n && !w) return; e.preventDefault(); e.stopImmediatePropagation(); const id = w && (w.dataset.id || new URLSearchParams((w.getAttribute('href') || '').split('?')[1] || '').get('w') || (w.getAttribute('href') || '').replace('#', '')); parent.postMessage({ pf: 'ask', key: n ? n.dataset.t || n.dataset.w : `w.${id}` }, location.origin); }, true);
 
   /* ---------- 영상 화질: 1080p(hd) · 720p(sd) ---------- */
   const slowNet = () => { const c = navigator.connection; return !!c && (/(^|-)[23]g$/.test(c.effectiveType || '') || (c.downlink > 0 && c.downlink < 2)); };   // P18: 느린 망이면 720p부터
@@ -209,24 +231,9 @@
     },
     closed: v => { if (dm('sound') < 2) return; if (v && v.currentSrc) Snd.set(v.muted); Snd.featSync(); },   // 상영관을 닫을 때: 그 소리 상태를 피처드로
   };
-  // P39 미리보기 자동 재생(apswitch): 1 없음(지금) · 2 푸터 스위치 · 3 내비 아이콘 — 끄면 피처드는 정지 화면 + 재생 버튼, 확장 카드는 그림만(브라우저에 기억 localStorage pf.auto)
-  const Auto = {
-    on: () => { if (dm('apswitch') < 2) return true; try { return localStorage.getItem('pf.auto') !== '0'; } catch (e) { return true; } },
-    ui: () => {
-      const m = dm('apswitch'); $$('.aps').forEach(b => { b.hidden = !((m === 2 && b.classList.contains('f')) || (m === 3 && b.classList.contains('n'))); b.setAttribute('aria-checked', String(Auto.on())); });
-      const pp = $('.feat .pp'); if (!Auto.on() && pp && pp.getAttribute('aria-label') !== '재생') pp.click();   // 꺼 둔 방문자에게 스위치가 새로 생기면(디자인 변경) 피처드도 멈춤
-    },
-    set: on => {
-      try { localStorage.setItem('pf.auto', on ? '1' : '0'); } catch (e) { } Auto.ui();
-      const pp = $('.feat .pp'); if (pp && (pp.getAttribute('aria-label') === '재생') === on) pp.click();   // 피처드: 끄면 일시정지 상태로, 켜면 다시 재생
-    },
-  };
-  $$('.aps').forEach(b => b.addEventListener('click', () => Auto.set(!Auto.on())));
+  const Auto = { on: () => true };   // 미리보기는 늘 소리 없이 자동 재생(움직임 줄이기·데이터 절약이면 쓰는 곳에서 멈춤)
   const featMount = F => {   // 피처드 붙이기 — 자동 재생을 끈 방문자는 정지 상태(재생 버튼)로 시작 · 소리 공유(sound 2·3)
-    const off = !Auto.on(); if (off) Feat.hold('auto');
-    Feat.mount(F); const pp = $('.pp', F), snd = $('.snd', F), box = $('.fbox', F);
-    if (off) for (let k = 0; k < 2 && pp && pp.getAttribute('aria-label') !== '재생'; k++) pp.click();
-    Feat.release('auto');
+    Feat.mount(F); const snd = $('.snd', F), box = $('.fbox', F);
     if (!snd || !box) return;
     if (!Snd.feat()) { snd.innerHTML = ico('vol', 'sm'); snd.setAttribute('aria-label', '소리 끄기'); }
     snd.addEventListener('click', () => { if (dm('sound') > 1 && !Snd.lock) Snd.set(snd.getAttribute('aria-label') === '소리 켜기'); });
@@ -236,7 +243,7 @@
   /* ---------- 그리기: 파생 이미지는 지금 데이터와 같을 때만, 아니면 원본 + CSS 블러 채움 ---------- */
   const sigWide = w => { const m = w.media || {}; return `${m.poster_w || ''}|${posterOf(w)}|${m.poster_w_t ?? ''}`; };
   const feVideo = w => { const vs = vidsOf(w).filter(v => v.w && v.h); return vs.length ? vs.reduce((a, b) => (b.w / b.h > a.w / a.h ? b : a)) : null; };
-  const segOf = w => { const v = feVideo(w), m = w.media || {}, dur = (v && v.dur) || 8, s2 = dm('stage') === 2, s0 = s2 ? (((S.X[w.id] || {}).st || {})[0] || {}).at || 0 : m.start || 0; let [a, b] = m.billboard || [s0, s0 + (s2 ? 6 : 8)]; a = Math.max(0, Math.min(+a, dur - 1)); b = Math.min(+b, dur); if (b - a < 3 - 1e-6) b = Math.min(dur, a + 6); return [+a.toFixed(2), +b.toFixed(2)]; };
+  const segOf = w => { const v = feVideo(w), m = w.media || {}, dur = (v && v.dur) || 8, s2 = !EDIT, s0 = s2 ? (((S.X[w.id] || {}).st || {})[0] || {}).at || 0 : m.start || 0; let [a, b] = m.billboard || [s0, s0 + (s2 ? 6 : 8)]; a = Math.max(0, Math.min(+a, dur - 1)); b = Math.min(+b, dur); if (b - a < 3 - 1e-6) b = Math.min(dur, a + 6); return [+a.toFixed(2), +b.toFixed(2)]; };
   const orientOf = w => { const x = S.X[w.id]; if (x && x.pw && x.ph && x.tall && x.tall.from === posterOf(w)) return x.ph / x.pw > 1.2 ? 'tall' : 'wide'; const v = vidsOf(w)[0]; return v && v.h / v.w > 1.2 ? 'tall' : 'wide'; };
   const arOf = w => { const x = S.X[w.id], v = vidsOf(w)[0]; const r = x && x.pw && x.ph ? x.pw / x.ph : v && v.w && v.h ? v.w / v.h : 16 / 9; return +Math.max(.5, Math.min(2.2, r)).toFixed(4); };   // 표지 원비율(폭/높이)
   const thumbOf = (w, cls) => {
@@ -265,7 +272,7 @@
     const mk = !E ? '' : stk ? `<span class="epn">${I_STK}${E.length}편</span>` : dm('eps') === 4 ? `<span class="epc">${I_STK}</span>` : '';
     return `<a class="card ${cls}${(w.group === 'tools' || w.group === 'research') ? ' ui' : ''}${stk ? ' stk' : ''}" href="?w=${esc(w.id)}" data-id="${esc(w.id)}"${nat ? ` style="--ar:${arOf(w)}"` : ''}${E ? ` aria-label="${esc(w.title)} · ${E.length}편"` : ''}>${lay}<div class="art${t.fill ? ' fill' : ''}"${/^#[0-9a-f]{6}$/i.test(t.c || '') ? ` style="--c:${t.c}"` : ''}>${t.fill ? `<img class="bg" src="${esc(url(t.src))}" alt="" loading="lazy">` : ''}${img}${mk}${vbH(null, w)}</div><div class="t">${esc(cls === 'nat' && $('.decks') ? short(w) : w.title)}</div><div class="s">${esc((cls === 'nat' && $('.decks') && String(w.title).split(' — ').slice(1).join(' — ')) || w.type || w.subtitle || '')}${E && dm('eps') === 4 ? ` · ${E.length}편` : ''}</div></a>`;
   };
-  const dm = k => EDIT ? 1 : +(document.body.dataset[k] || 1);   // 디자인 모듈 번호(편집 화면은 늘 1)
+  const dm = k => EDIT ? 1 : +(document.body.dataset[k] || 1), modN = dm;   // 디자인 모듈 번호(편집 화면은 늘 1)
   const playable = w => !!(w && (w.__ep || vidsOf(w).length || (w.media && w.media.youtube)));
   const short = w => String(w.title).split(' — ')[0];
   const josa = s => { const c = String(s).trim().slice(-1), h = c.charCodeAt(0) - 0xAC00; return (h >= 0 && h < 11172) ? (h % 28 ? '과' : '와') : /[013678lmnLMN]/.test(c) ? '과' : '와'; };
@@ -284,20 +291,7 @@
     Object.entries(g).filter(([, ws]) => ws.length >= 2).sort((a, b) => b[1].length - a[1].length).forEach(([t, ws]) => out.push({ title: t, eps: ws.map(w => { const v = feVideo(w); return { id: w.id, t: String(w.title).split(' — ').slice(1).join(' — '), s: w.type || '', dur: v.dur, v, w }; }) }));
     return out;
   };
-  const v2 = () => dm('deck') > 1 && (S.H.decks || []).length > 0;
-  const rowList2 = () => {   // v2 홈의 아래 줄: 위에서 이미 보여 준 작품은 빼고, 작품마다 한 번만(개인 작업은 개인 줄에서). 편집기로 고정한 줄은 그대로
-    const pick = (S.H.more || []).filter(i => BY[i]), seen = new Set([...Deck.used(), ...picksOf().map(w => w.id), (S.H.make || {}).w]), own = MDATA.filter(w => (w.kinds || []).includes('personal')).map(w => w.id), rows = [];
-    (S.H.rows || []).forEach((r, i) => {
-      if (r.hidden) return; const items = (r.ids ? r.ids.map(id => BY[id]).filter(w => w && posterOf(w) && (w.grade ?? 3) <= 2 && !isTool(w)) : MDATA.filter(w => (w.kinds || []).includes(r.kind) && !seen.has(w.id) && (r.kind === 'personal' || !own.includes(w.id))));
-      if (!items.length) return; items.forEach(w => seen.add(w.id));
-      if (!r.ids && r.kind !== 'personal') { let m = rows.find(x => x.key === 'more'); if (!m) rows.push(m = { key: 'more', title: '다른 작업', items: [], cls: 'nat', more: 'works.html' }); m.items.push(...(pick.length ? items.filter(w => pick.includes(w.id)) : items)); return; }   // 자동 분류 줄은 한데 모아 한눈에(종류는 카드 아래 글자로)
-      rows.push({ key: `rows.${i}`, title: r.title || KINDS[r.kind] || '', items, cls: 'nat', more: r.more || (r.kind ? `works.html#${r.kind}` : 'works.html') });
-    });
-    const mr = rows.find(x => x.key === 'more'); if (mr && pick.length) mr.items.sort((a, b) => pick.indexOf(a.id) - pick.indexOf(b.id));   // home.json more: 홈에 보일 것만, 이 순서로. 나머지는 작업 탭에서
-    return rows;
-  };
   const rowList = () => {
-    if (v2()) return rowList2();
     const H = S.H, rows = [], dd = dm('dedup'), seen = new Set();
     const ok = w => w && posterOf(w) && (w.grade ?? 3) <= 2 && !isTool(w);
     const rep = (H.rep || []).map(id => BY[id]).filter(ok);
@@ -322,7 +316,7 @@
   };
   const hubsHTML = () => {   // hubs: 분류 바로가기(2 타일 · 3 알약). 타일 그림은 피처드·대표 작업과 겹치지 않는 그 분류 첫 작품
     const used = new Set([...(S.H.billboard || []), ...(S.H.rep || [])]);
-    const t = ['3d', 'ai', 'motion', 'owned', 'personal'].map(k => { const ws = MDATA.filter(w => (w.kinds || []).includes(k)); if (!ws.length) return '';
+    const t = ['3d', 'ai', 'motion', 'live', 'image'].map(k => { const ws = MDATA.filter(w => (w.kinds || []).includes(k)); if (!ws.length) return '';
       const w = ws.find(x => !used.has(x.id)) || ws[0]; used.add(w.id); const th = thumbOf(w, 'wide');
       return `<a class="hub" href="works.html#${k}"><span class="ha${th.fill ? ' fill' : ''}">${th.fill ? `<img class="bg" src="${esc(url(th.src))}" alt="" loading="lazy">` : ''}<img src="${esc(url(th.src))}" alt="" loading="lazy"></span><b>${esc(KINDS[k])}</b><small class="num">${ws.length}</small></a>`; }).join('');
     return `<section class="row hubs" data-row="hubs" aria-label="분류"><div class="wrap"><nav class="hbx">${t}</nav></div></section>`;
@@ -352,100 +346,84 @@
     return `<div class="fbox"><div class="fv">${frames}</div><div class="ft"><div class="fxs">${texts}</div><div class="fctl"><div class="fdots" role="tablist" aria-label="피처드 전환">${dots}</div><button class="pp" aria-label="일시정지">${ico('pause', 'sm')}</button><button class="snd" aria-label="소리 켜기">${ico('mute', 'sm')}</button></div></div></div>`;
   };
   const renderHome = () => {
+    if (v2()) { const D = $('.decks'); if (D) Home.render(D); return; }
     const F = $('.feat'), R = $('.rows'); if (!F || !R) return;
-    Deck.render($('.decks'));
-    if (v2()) { Feat.unmount(); F.innerHTML = ''; R.innerHTML = rowList().map(rowHTML).join(''); mountRows(R); return; }
     Feat.unmount(); F.innerHTML = featHTML(featItems()); featMount(F);
     R.innerHTML = rowList().map(rowHTML).join(''); mountRows(R);
   };
-  const renderRows = () => { const R = $('.rows'); if (!R) return; R.innerHTML = rowList().map(rowHTML).join(''); mountRows(R); };   // 편집기: 줄만 다시 그리기(피처드는 그대로 재생)
+  const renderRows = () => { const R = $('.rows'); if (!R || v2()) return; R.innerHTML = rowList().map(rowHTML).join(''); mountRows(R); };   // 편집기: 줄만 다시 그리기(피처드는 그대로 재생)
 
-  /* ---------- 홈: 3D로 먼저 지은 빵집 — home.json make. 완성 영상에 실제로 쓰인 장면만 「3D 구도 → 고른 이미지 → 완성 영상」으로 나란히.
-     오른쪽은 같은 자리를 세 번씩 뽑아 본 시험(3D 없이 / 3D로 지은 뒤) — 문장 대신 증거 */
-  const MAKE = S.H.make, makeHTML = () => { const w = MAKE && BY[MAKE.w]; if (!w || !(MAKE.sc || []).length) return ''; const B = 'demos/seedance-board-v4/', go = `href="?w=${esc(w.id)}" data-mk`;
-    const fig = (cls, cap, inner) => `<figure class="${cls}"><span class="fa">${inner}</span><figcaption>${cap}</figcaption></figure>`, row = (k, t, d) => `<div class="${k}"><p><b>${esc(t)}</b><small>${esc(d)}</small></p><div>${[1, 2, 3].map(i => `<img src="${url(`assets/make/${k}${i}.jpg`)}" alt="" loading="lazy">`).join('')}</div></div>`;
-    return `<section class="mkw" aria-labelledby="mk-h"><div class="wrap"><div class="mh"><h2 id="mk-h">${esc(MAKE.title)}</h2><p class="one">${esc(MAKE.one)}</p></div>
-<div class="mb"><div class="tri"><a ${go} aria-label="${esc(w.title.split(' — ')[0])} 완성 영상 보기" draggable="false">${fig('p', '3D로 잡은 구도', `<img class="i0" src="${url(`${B}pv/${MAKE.sc[0].pv}.jpg`)}" alt="">`)}${fig('i', '그 구도로 뽑은 이미지', `<img class="i1" src="${url(`${B}th/${MAKE.sc[0].im}.jpg`)}" alt="">`)}${fig('v', '광고에 나간 영상', '')}</a>
-<div class="sc" role="group" aria-label="장면 고르기">${MAKE.sc.map((x, i) => `<button type="button" data-k="${i}" aria-pressed="${!i}">${esc(x.t)}</button>`).join('')}</div></div>
-<div class="pr">${row('a', MAKE.a[0], MAKE.a[1])}${row('b', MAKE.b[0], MAKE.b[1])}</div></div></div></section>`; };
-  const makeMount = (root, sig) => { const box = $('.mkw', root); if (!box) return; const w = BY[MAKE.w], v = vidsOf(w)[0], B = 'demos/seedance-board-v4/', vid = document.createElement('video'), bs = $$('.sc button', box); let k = 0, on = false;
-    vid.muted = true; vid.playsInline = true; vid.preload = 'auto'; vid.setAttribute('aria-hidden', 'true'); const st = i => url(`assets/make/v${i}.jpg`), vf = $('.v .fa', box); vf.innerHTML = `<img class="i2" src="${st(0)}" alt="">`; vf.append(vid);
-    const run = () => { const [a] = MAKE.sc[k].at; vid.classList.remove('on'); if (!on || RM || SAVE || !Auto.on() || document.hidden || $('.theater.on')) { vid.pause(); return; } if (!vid.src) { vid.src = url(v.sd || v.hd); vid.load(); }
-      const go = () => { vid.currentTime = a; vid.play().then(() => vid.classList.add('on')).catch(() => { }); }; vid.readyState ? go() : vid.addEventListener('loadedmetadata', go, { once: true }); };
-    vid.addEventListener('timeupdate', () => { const [a, b] = MAKE.sc[k].at; if (vid.currentTime > b || vid.currentTime < a - .3) vid.currentTime = a; });
-    const set = i => { if (i === k) return; k = i; bs.forEach((b, n) => b.setAttribute('aria-pressed', n === i)); const x = MAKE.sc[i]; $('.i0', box).src = url(`${B}pv/${x.pv}.jpg`); $('.i1', box).src = url(`${B}th/${x.im}.jpg`); $('.i2', box).src = st(i); run(); };
-    bs.forEach((b, i) => b.addEventListener('click', () => set(i), sig));
-    $('[data-mk]', box).addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); Theater.open(w.id, { autoplay: true }); }, sig);
-    const io = new IntersectionObserver(es => es.forEach(e => { const o = e.intersectionRatio > .4 && !EDIT; if (o !== on) { on = o; run(); } }), { threshold: [0, .4, 1] }); io.observe($('.tri', box)); sig.signal.addEventListener('abort', () => { io.disconnect(); vid.pause(); });
-    document.addEventListener('visibilitychange', run, sig); makeMount.run = run; };
-
-  /* ---------- 캠페인 묶음(deck 2) — data/home.json decks. 겹친 카드(.fan)에 올리거나 목록에서 고르면 옆으로 펼쳐지고, 고른 편이 무음으로 재생. 누르면 그 편부터 상영관 ---------- */
-  const picksOf = () => (S.H.billboard || []).map(id => BY[id]).filter(w => w && posterOf(w) && !isTool(w) && (w.grade ?? 3) <= 2 && !Deck.used().has(w.id) && !(MAKE && w.id === MAKE.w)).slice(0, 4);   // 바로 위에서 보여 준 빵집은 빼고, 대표 작업 = 피처드 목록에서 묶음에 없는 작품
-  const Deck = (() => {
-    const list = () => (S.H.decks || []).map(d => {
-      const cards = (d.cards || []).map(c => { const w = BY[c.w], v = w && vidsOf(w)[c.v || 0]; if (!v || (w.grade ?? 3) > 2) return null; const x = ((S.X[w.id] || {}).dk || {})[c.v || 0], ep = String(v.label || '').split(' — ');
-        return { w, v, vi: c.v || 0, at: +c.at || 0, t: c.t || ep[0], s: c.t ? '' : ep.slice(1).join(' — ').replace(/\s*·?\s*\d+초$/, ''), img: x && x.from === `${v.sd || v.hd}@${c.at ?? ''}` ? x.src : v.thumb || posterOf(w), sx: +c.sx || 0, ar: +((v.w || 16) / (v.h || 9)).toFixed(4) }; }).filter(Boolean);
-      return { ...d, cards }; }).filter(d => d.cards.length > 1);
-    const used = () => new Set(v2() ? list().flatMap(d => d.cards.map(c => c.w.id)) : []);
-    const vOf = v => (v.ig && VW && VW.ig && VW.ig[v.ig]) || null;
-    const flip = d => `<div class="fan flip" data-deck="${esc(d.id)}" data-at="0" style="--ar:${d.cards[0].ar}"><div class="in">${d.cards.map((x, i) => `<a class="fc" href="?w=${esc(x.w.id)}" draggable="false" data-i="${i}" tabindex="-1" aria-hidden="true"><span class="fa"><img src="${esc(url(x.img))}" alt=""${i ? '' : ' fetchpriority="high"'}></span></a>`).join('')}</div>${['p', 'n'].map(k => `<button type="button" class="ar ${k}" aria-label="${k === 'p' ? '이전 편' : '다음 편'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${k === 'p' ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'}"/></svg><span></span></button>`).join('')}</div>`;   // 두 편짜리: 한 편을 크게, 올리면 재생 + 화살표로 옆 편
-    const fan = (d, c) => { if (d.flip) return flip(d); const n = d.cards.length, m = (n - 1) / 2, mx = Math.max(...d.cards.map(x => x.ar)), l = d.size === 'l';
-      const ch = l ? (mx > 1.2 ? 'clamp(230px,25vw,360px)' : 'clamp(300px,32.5vw,468px)') : mx > .9 ? 'clamp(220px,22.9vw,330px)' : 'clamp(260px,27.8vw,400px)';
-      return `<div class="fan${c ? ' c' : ''}" data-deck="${esc(d.id)}" style="--n:${n};--ch:${ch};--cw:calc(var(--ch) * ${mx})"><div class="in">${d.cards.map((x, i) => `<a class="fc" href="?w=${esc(x.w.id)}${x.vi ? `&amp;v=${x.vi}` : ''}" draggable="false" data-i="${i}"${l ? ' tabindex="-1" aria-hidden="true"' : ` aria-label="${esc(x.t)} 재생"`} style="--i:${i};--k:${i - m};--a:${(i - m) ** 2};--ar:${x.ar}${x.sx ? ';--c:#fff' : ''}"><span class="fa"><img src="${esc(url(x.img))}" alt=""${x.sx ? ` style="--sx:${x.sx}%"` : ''}${l ? ' fetchpriority="high"' : ' loading="lazy"'}>${vbH(x.v)}</span></a>`).join('')}</div></div>`; };
-    const large = (d, i) => `<section class="dk" aria-labelledby="dk-${esc(d.id)}"><div class="wrap bx"><div><h2 id="dk-${esc(d.id)}">${esc(d.title)}</h2><p class="one">${esc(d.one)}</p>
-<ol class="ls">${d.cards.map((x, k) => `<li><a href="?w=${esc(x.w.id)}${x.vi ? `&amp;v=${x.vi}` : ''}" data-i="${k}"><b>${esc(x.t)}${x.s ? `<small>${esc(x.s)}</small>` : ''}</b><span class="vw" data-ig="${esc(x.v.ig || '')}">${fmtT(x.v.dur)}</span></a></li>`).join('')}${[...new Set(d.cards.map(x => x.w))].flatMap(w => (w.media || {}).more || []).map(v => `<li><a class="ext" href="${esc(v.src)}" target="_blank" rel="noopener"><b>${esc(v.label)}<small>인스타그램에서 보기 ↗</small></b><span class="vw" data-ig="${esc(v.ig || '')}"></span></a></li>`).join('')}</ol>${d.win ? `<p class="wn"><b>${esc(d.win[0])}</b><span>${esc(d.win[1])}</span></p>` : ''}<p class="src" hidden data-w="${esc([...new Set(d.cards.map(x => x.w.id))].join(' '))}"></p></div>${fan(d, true)}</div></section>`;
-    const small = d => `<article>${fan(d, false)}<h3>${esc(d.title)}<small>${d.cards.length}편</small></h3><p class="one" data-one="${esc(d.one)}">${esc(d.one)}</p>${d.win ? `<p class="wn"><b>${esc(d.win[0])}</b><span>${esc(d.win[1])}</span></p>` : ''}</article>`;
-    const pick = w => { const v = vidsOf(w)[0], x = (S.X[w.id] || {}).tall, src = x && x.from === posterOf(w) && x.srcset ? x.srcset.split(', ').map(s => url(s.split(' ')[0]) + ' ' + s.split(' ')[1]).join(', ') : '';
-      return `<a class="pc" href="?w=${esc(w.id)}" data-id="${esc(w.id)}" style="--ar:${arOf(w)}"><span class="fa"><img src="${esc(url(posterOf(w)))}"${src ? ` srcset="${esc(src)}" sizes="${Math.round(442 * arOf(w))}px"` : ''} alt="" loading="lazy"></span><b>${esc(short(w))}</b><small>${esc((w.copy || {}).one || w.type || '')}</small></a>`; };
+  /* ---------- 홈 — 소개(빌드가 넣음) → 대표 작업 → 캠페인 묶음 → AI 영상 과정 → 종류별 다른 작업. 데이터: home.json billboard·decks·make·more, 글: words.json
+     묶음은 모두 같은 틀: 왼쪽 글, 오른쪽 겹친 카드. 카드 자리는 늘 그대로이고 포인터가 닿은 카드가 맨 앞으로 나온다(카드마다 절반 넘게 보임) ---------- */
+  const v2 = () => !EDIT && (S.H.decks || []).length > 0;
+  const Home = (() => {
+    const show = w => !!w && !!posterOf(w) && !isTool(w) && (w.grade ?? 3) <= 2;
+    const decks = () => (S.H.decks || []).map(d => ({ ...d, cards: (d.cards || []).map((c, n) => { const w = BY[c.w], k = c.v || 0, v = w && vidsOf(w)[k]; if (!v || !show(w)) return null; const x = ((S.X[w.id] || {}).dk || {})[k];
+      return { w, v, vi: k, at: +c.at || 0, x: c.x, tk: `e.${d.id}.${n}`, t: t(`e.${d.id}.${n}`) || c.t || String(v.label || '').split(' — ')[0], img: x && x.from === `${v.sd || v.hd}@${c.at ?? ''}` ? x.src : v.thumb || posterOf(w), ar: d.ar || +((v.w || 16) / (v.h || 9)).toFixed(4) }; }).filter(Boolean) })).filter(d => d.cards.length > 1);
+    const picks = () => (S.H.billboard || []).map(i => BY[i]).filter(show).slice(0, 5);
+    const more = () => (S.H.more || []).map(([k, ids]) => [k, ids.map(i => BY[i]).filter(show)]).filter(r => r[1].length);
+    const fan = d => `<div class="fan" data-deck="${esc(d.id)}" style="--n:${d.cards.length};--ar:${Math.max(...d.cards.map(x => x.ar))}${d.zm ? `;--zm:${d.zm}` : ''}"><div class="in">${d.cards.map((x, i) => `<a class="fc" href="?w=${esc(x.w.id)}${x.vi ? `&amp;v=${x.vi}` : ''}" draggable="false" data-i="${i}" aria-label="${esc(`${t(`d.${d.id}.t`)} ${x.t}`)}" style="--i:${i};--k:${i - (d.cards.length - 1) / 2}${x.x != null ? `;--x:${x.x}%` : ''}"><span class="fa"><img src="${esc(url(x.img))}" alt="" loading="lazy">${vbH(x.v)}</span><span class="ep" data-t="${x.tk}">${esc(x.t)}</span></a>`).join('')}</div></div>`;
+    const deck = d => `<section class="dk"><div class="wrap bx"><div class="tx">${tt('h3', `d.${d.id}.t`)}${tt('p', `d.${d.id}.p`)}<dl class="wh">${[['u.role', 'r'], ['u.tool', 'o']].map(([n, k]) => t(`d.${d.id}.${k}`) ? `<div>${tt('dt', n)}${tt('dd', `d.${d.id}.${k}`)}</div>` : '').join('')}</dl></div>${fan(d)}</div></section>`;
+    const ytH = w => !vidsOf(w).length && (w.media || {}).youtube ? `<i class="yt">${ico('play', 'sm')}</i>` : '';   // 유튜브 작품은 올려도 미리보기가 없으므로 재생 표시를 보여 줌
+    const pc = (w, h) => { const x = (S.X[w.id] || {}).tall, st = ((S.X[w.id] || {}).st || {})[0], a = st ? st.ar : arOf(w), src = st ? st.src : posterOf(w), [n, ep] = w.title.split(' — ');   // 캠페인 이름은 위, 편 이름은 아래(모든 화면 같은 규칙)
+      return `<a class="pc" href="?w=${esc(w.id)}" data-id="${esc(w.id)}" style="--ar:${a}${st && st.c ? `;--c:${st.c}` : ''}"><span class="fa"><img src="${esc(url(src))}" alt=""${h ? ' fetchpriority="high"' : ' loading="lazy"'}>${ytH(w)}</span><b>${esc(n)}</b>${subT(w, ep)}</a>`; };
+    const make = () => { const M = S.H.make, w = M && BY[M.w]; if (!w || !(M.sc || []).length) return ''; const B = 'demos/seedance-board-v4/', fig = (c, k, inner) => `<figure class="${c}"><span class="fa">${inner}</span>${tt('figcaption', k)}</figure>`;
+      const grp = k => `<div class="ab">${tt('h4', `make.${k}.t`)}${tt('p', `make.${k}.p`)}<div class="tri">${[1, 2, 3].map(i => `<span class="fa"><img src="${url(`assets/make/${k}${i}.jpg`)}" alt="" loading="lazy"></span>`).join('')}</div></div>`;
+      return `<section class="mk"><div class="wrap">${tt('h2', 'h.make')}</div><div class="wrap bx"><div class="tx">${tt('p', 'make.p')}<div class="ch" role="group" aria-label="장면 고르기">${M.sc.map((x, i) => `<button type="button" data-k="${i}" aria-pressed="${!i}" data-t="make.s${i}">${esc(t(`make.s${i}`) || x.t)}</button>`).join('')}</div></div>
+<a class="tri" href="?w=${esc(w.id)}" aria-label="${esc(w.title)} 보기" draggable="false">${fig('p', 'make.c1', `<img src="${url(`${B}pv/${M.sc[0].pv}.jpg`)}" alt="" loading="lazy">`)}${fig('i', 'make.c2', `<img src="${url(`${B}th/${M.sc[0].im}.jpg`)}" alt="" loading="lazy">`)}${fig('v', 'make.c3', `<img src="${url('assets/make/v0.jpg')}" alt="" loading="lazy">`)}</a></div><div class="wrap bx cp"><div class="tx">${tt('h3', 'make.cmp')}</div><div class="abx">${grp('a')}${grp('b')}</div></div></section>`; };
+    const kindRow = ([k, ws]) => `<div class="kr" data-k="${esc(k)}"><div class="tx">${tt('h3', `k.${k}`)}<a class="al" href="works.html#${esc(k)}" data-t="u.all">${esc(t('u.all'))}</a></div><div class="jr">${ws.map(w => pc(w)).join('')}</div></div>`;
     let ac = null, io = null, live = null;   // live: 지금 재생 중인 {host, v}
-    const stop = () => { if (!live) return; const v = live.v; live = null; v.classList.remove('on'); setTimeout(() => killVideo(v), 220); };
-    const play = (host, x, at, end = 0) => {   // end: 그 초에서 처음으로(가만히 있을 때 대표 구간만 반복) — 올리면 풀려서 끝까지
-      if (RM || SAVE || !Auto.on() || document.hidden || $('.theater.on')) return; if (live && live.host === host) { live.end = end; return; } stop(); const v = freshVideo(pickSmall(x), at, { loopTo: at }), me = { host, v, end }; $('.fa', host).appendChild(v); live = me; v.addEventListener('timeupdate', () => { if (me.end && v.currentTime >= me.end - .08) v.currentTime = at; }); v.play().catch(() => { }); };
-    const views = root => vwReady.then(() => {   // 조회수가 있는 묶음: 길이 자리에 편별 조회수, 아래에 기준일
-      $$('.dk', root).forEach(s => { let d = '', n = 0; $$('.vw[data-ig]', s).forEach(e => { const x = e.dataset.ig && vOf({ ig: e.dataset.ig }); if (!x) return; e.textContent = fmtViews(x.v) + '회'; n++; if (x.d > d) d = x.d; }); const p = $('.src', s); if (n && p) { p.hidden = false; const L = p.dataset.w.split(' ').map(id => likesOf(BY[id])).filter(Boolean), lk = L.reduce((t, x) => t + x.n, 0); p.textContent = `인스타그램 조회수${lk ? ` · 본편 좋아요 합계 ${fmtViews(lk)}` : ''} · ${+d.slice(5, 7)}월 ${+d.slice(8, 10)}일 기준`; } }); });
-    const flipMount = (f, d, box, order, inView, sig) => { const fc = $$('.fc', f), ls = $$('.ls a:not(.ext)', box), ar = $$('.ar', f), n = fc.length; let at = 0, hov = false, t = 0, moved = 0;
-      const seg = i => { const c = d.cards[i]; return [c.at, ((c.w.media || {}).billboard || [0, c.at + 6.7])[1]]; };   // 표지와 같은 초에서 시작. 가만히 있을 땐 앞부분만 반복, 올리면 끝까지
-      const idle = () => { if (inView.get(f) > .6) play(fc[at], d.cards[at].v, ...(hov ? [seg(at)[0]] : seg(at))); };
-      const mark = () => { f.dataset.at = at; f.style.setProperty('--at', at); ls.forEach((b, i) => b.classList.toggle('at', i === at)); ar.forEach((b, k) => { const i = at + (k ? 1 : -1); b.disabled = !d.cards[i]; if (d.cards[i]) $('span', b).textContent = d.cards[i].t; }); fc.forEach((c, i) => c.toggleAttribute('inert', i !== at)); };
-      const to = i => { if (i < 0 || i >= n || i === at) return; at = i; moved = Date.now(); mark(); stop(); clearTimeout(t); t = setTimeout(idle, RM ? 0 : 420); };   // 다 넘어간 뒤 재생
-      const open = () => Theater.open(d.cards[at].w.id, { queue: order, autoplay: true }), plain = e => !(e.metaKey || e.ctrlKey || e.shiftKey);
-      if (HOVER) { f.addEventListener('pointerenter', () => { hov = true; idle(); }, sig); f.addEventListener('pointerleave', () => { hov = false; if (live && f.contains(live.host)) live.end = 0; }, sig); ls.forEach((b, i) => b.addEventListener('pointerenter', () => { hov = true; to(i); }, sig)); }   // 손을 떼도 보던 영상은 이어서
-      ar.forEach((b, k) => b.addEventListener('click', e => { e.preventDefault(); to(at + (k ? 1 : -1)); if (b.disabled) ar[1 - k].focus({ preventScroll: true }); }, sig)); fc.forEach(c => c.addEventListener('click', e => { if (plain(e)) { e.preventDefault(); if (Date.now() - moved > 500) open(); } }, sig)); ls.forEach((b, i) => b.addEventListener('click', e => { if (plain(e)) { e.preventDefault(); to(i); open(); } }, sig));
-      ls.forEach((b, i) => b.addEventListener('focus', () => b.matches(':focus-visible') && to(i), sig)); let x0 = null; f.addEventListener('pointerdown', e => { x0 = e.pointerType === 'mouse' ? null : e.clientX; }, sig); f.addEventListener('pointerup', e => { if (x0 != null && Math.abs(e.clientX - x0) > 40) to(at + (e.clientX < x0 ? 1 : -1)); x0 = null; }, sig);
-      mark(); return { f, idle, rest: () => { }, on: to, l: true }; };
+    const quiet = () => RM || SAVE || document.hidden || !!$('.theater.on');
+    const stop = () => { if (!live) return; const { v, off } = live; live = null; if (off) return off(); v.classList.remove('on'); setTimeout(() => killVideo(v), 220); };
+    const play = (host, x, at) => {   // 고른 장면부터 영상 끝까지, 다시 그 장면부터(중간에서 자르지 않아 다음 장면이 끼어들지 않음)
+      if (quiet()) return; if (live && live.host === host) return; stop(); const v = freshVideo(pickSmall(x), at, { loopTo: at }); $('.fa', host).appendChild(v); live = { host, v }; v.play().catch(() => { }); };
+    const mountFan = (f, d, order, sig, seen) => {
+      const fc = $$('.fc', f), IN = $('.in', f), n = fc.length; let front = 0, zf = 0, tm = 0, zt = 0, hot = false;   // front: 고른 카드 · zf: 지금 맨 앞에 놓인 카드
+      const lay = i => { if (i !== zf && !RM) {   // 앞으로 나오는 카드는 가려져 있던 쪽부터 드러남(겹 순서만 바뀌면 깜빡여 보임)
+          const A = fc[i], r = A.offsetLeft, q = fc[zf].offsetLeft, w = A.offsetWidth, ov = w - Math.abs(r - q); if (ov > 0) $('.fa', A).animate([{ clipPath: q < r ? `inset(-60px -60px -60px ${ov}px)` : `inset(-60px ${ov}px -60px -60px)` }, { clipPath: 'inset(-60px)' }], { duration: 260, easing: 'cubic-bezier(.4,0,.2,1)' }); }
+        zf = i; fc.forEach((c, k) => { c.classList.toggle('lf', k < i); c.style.setProperty('--z', 20 - Math.abs(k - i)); }); };
+      const walk = gap => { clearTimeout(zt); if (zf === front) return; lay(RM ? front : zf + Math.sign(front - zf)); if (zf !== front) zt = setTimeout(walk, gap, gap); };   // 떨어진 카드로 가면 사이 카드를 한 장씩 거쳐 감(한꺼번에 뒤집히지 않음)
+      const set = i => { front = i; fc.forEach((c, k) => c.classList.toggle('at', k === i)); walk(Math.min(45, 150 / Math.max(1, Math.abs(i - zf)))); };
+      const run = () => { const c = d.cards[front]; play(fc[front], c.v, c.at); };
+      const on = i => { hot = true; f.classList.add('on'); if (i !== front) set(i); clearTimeout(tm); tm = setTimeout(run, 70); };
+      const rest = () => { hot = false; f.classList.remove('on'); };   // 손을 떼도 고른 카드와 재생은 그대로
+      const L = i => fc[i].offsetLeft, E = i => L(i) + fc[i].offsetWidth, near = x => { if (x >= L(front) && x <= E(front)) return front; if (x > E(front)) { for (let i = front + 1; i < n; i++) if (x <= E(i)) return i; return n - 1; } for (let i = front - 1; i > 0; i--) if (x >= L(i)) return i; return 0; };   // 눈에 보이는 카드가 곧 고른 카드(기울기·그림자는 계산에서 뺌 → 경계에서 깜빡이지 않음)
+      const inside = e => { const r = IN.getBoundingClientRect(), x = e.clientX - r.left, a = fc[0], z = fc[n - 1]; return x > a.offsetLeft - 16 && x < z.offsetLeft + z.offsetWidth + 16 ? near(x) : -1; };   // 바깥 16px은 87-home.css 의 .in::before 가 받음
+      if (HOVER) { IN.addEventListener('pointermove', e => { const i = inside(e); if (i < 0) rest(); else if (!hot || i !== front) on(i); }, sig); IN.addEventListener('pointerleave', rest, sig); }
+      const go = i => { const c = d.cards[i]; Theater.open(c.w.id, { queue: order, autoplay: true, ...(c.vi ? { vi: c.vi } : {}) }); };
+      IN.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; const a = e.target.closest('.fc'), i = a ? fc.indexOf(a) : -1, k = HOVER && e.detail ? inside(e) : i; if (a) e.preventDefault(); if (k >= 0 || i >= 0) go(k < 0 ? i : k); }, sig);
+      fc.forEach((c, i) => { c.addEventListener('focus', () => c.matches(':focus-visible') && on(i), sig); c.addEventListener('blur', rest, sig); });
+      lay(0); fc[0].classList.add('at'); sig.signal.addEventListener('abort', () => { clearTimeout(tm); clearTimeout(zt); }); return { f, idle: run };
+    };
+    const mountMake = (box, sig) => {
+      const M = S.H.make, w = BY[M.w], v = vidsOf(w)[0], B = 'demos/seedance-board-v4/', bs = $$('.ch button', box), im = $$('a.tri img', box), vid = document.createElement('video'), f = $('a.tri', box); let k = 0, raf = 0;
+      vid.muted = vid.playsInline = true; vid.preload = 'auto'; vid.setAttribute('aria-hidden', 'true'); im[2].parentElement.append(vid);
+      const loop = () => { cancelAnimationFrame(raf); if (vid.paused) return; const [a, b] = M.sc[k].at; if (vid.currentTime >= b || vid.currentTime < a - .2) vid.currentTime = a; raf = requestAnimationFrame(loop); };   // 화면이 그려질 때마다 확인해 장면 안에서만 돌림
+      const off = () => { cancelAnimationFrame(raf); vid.classList.remove('on'); vid.pause(); }, mine = () => !!live && live.host === f;
+      const run = () => { if (quiet()) return; if (!mine()) { stop(); live = { host: f, off }; } vid.classList.remove('on'); if (!vid.src) { vid.src = url(v.sd || v.hd); vid.load(); }
+        const go = () => { if (!mine()) return; vid.addEventListener('seeked', () => vid.classList.add('on'), { once: true }); vid.currentTime = M.sc[k].at[0]; vid.play().then(loop).catch(() => { }); }; vid.readyState ? go() : vid.addEventListener('loadedmetadata', go, { once: true }); };
+      bs.forEach((b, i) => b.addEventListener('click', () => { if (i === k) return; k = i; bs.forEach((x, n) => x.setAttribute('aria-pressed', n === i)); const x = M.sc[i]; im[0].src = url(`${B}pv/${x.pv}.jpg`); im[1].src = url(`${B}th/${x.im}.jpg`); im[2].src = url(`assets/make/v${i}.jpg`); run(); }, sig));
+      $('a.tri', box).addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); Theater.open(w.id, { autoplay: true }); }, sig);
+      sig.signal.addEventListener('abort', off); return { f, idle: run };
+    };
     const render = root => {
       if (!root) return; ac && ac.abort(); io && io.disconnect(); stop(); if (!v2()) { root.innerHTML = ''; return; }
-      ac = new AbortController(); const sig = { signal: ac.signal }, L = list(), P = picksOf(), order = [...new Set([...L.filter(d => d.size === 'l'), { cards: P.map(w => ({ w })) }, ...L.filter(d => d.size !== 'l')].flatMap(d => d.cards.map(c => c.w.id)))];
-      const big = L.filter(d => d.size === 'l'), sm = L.filter(d => d.size !== 'l');
-      root.innerHTML = big.map(large).join('') + makeHTML() + (P.length ? `<section class="pk" aria-labelledby="pk-h"><div class="wrap"><h2 id="pk-h">${esc(S.H.repTitle || '대표 작업')}</h2><div class="jr">${P.map(pick).join('')}</div></div></section>` : '') + (sm.length ? `<section class="dkg" aria-labelledby="dkg-h"><div class="wrap"><h2 id="dkg-h">캠페인</h2><div class="g">${sm.map(small).join('')}</div></div></section>` : '');
-      makeMount(root, sig); const inView = new Map(), ctl = [];
-      $$('.fan', root).forEach(f => {
-        const d = L.find(x => x.id === f.dataset.deck), box = f.closest('section.dk,article'); if (d.flip) { ctl.push(flipMount(f, d, box, order, inView, sig)); return; }
-        const ls = $$('.ls a:not(.ext)', box), fc = $$('.fc', f), one = $('.one[data-one]', box), l = d.size === 'l'; let at = -1, want = -1, t = 0, front = 0;   // front: 맨 앞 카드 — 놓아도 마지막에 고른 카드가 앞에 남음(접히면서 겹 순서가 바뀌면 깜빡여 보임)
-        const seg = c => c.vi === 0 && (c.w.media || {}).billboard ? segOf(c.w) : [0, 0], start = c => seg(c)[0];
-        const mark = i => { if (at === i) return; at = i; fc.forEach((c, k) => { c.classList.toggle('at', k === i); if (i < 0) return; c.classList.toggle('lf', i > k); c.style.setProperty('--z', 20 - Math.abs(k - i)); }); if (i >= 0 && front !== i && !RM) { const A = fc[i], r = A.getBoundingClientRect(), q = fc[front].getBoundingClientRect(), left = q.x < r.x, ov = left ? q.right - r.x : r.right - q.x; if (ov > 0) A.animate([{ clipPath: left ? `inset(-60px -60px -60px ${ov}px)` : `inset(-60px ${ov}px -60px -60px)` }, { clipPath: 'inset(-60px)' }], { duration: 320, easing: 'cubic-bezier(.4,0,.2,1)' }); }   // 앞으로 나오는 카드는 가려져 있던 쪽부터 닦이듯 드러남
-          if (i >= 0) front = i;   // 고른 카드가 맨 앞, 멀어질수록 한 겹씩 뒤로
-          ls.forEach((b, k) => b.classList.toggle('at', k === i)); if (one) one.textContent = i < 0 ? one.dataset.one : d.cards[i].t; };
-        const on = i => { want = i; f.classList.add('on'); mark(i); play(fc[i], d.cards[i].v, start(d.cards[i])); };
-        const rest = () => { clearTimeout(t); want = -1; f.classList.remove('on'); mark(-1); if (live && f.contains(live.host) && !(l && live.host === fc[front])) stop(); if (!live) idle(); };   // 큰 묶음은 보던 영상을 끊지 않고 이어서
-        const idle = () => { if (l && inView.get(f) > .6) play(fc[front], d.cards[front].v, ...seg(d.cards[front])); };   // 큰 묶음은 가만히 있어도 맨 앞 한 편이 무음 재생
-        const go = i => { const c = d.cards[i]; Theater.open(c.w.id, { queue: order, autoplay: true, ...(c.vi ? { vi: c.vi } : {}) }); };
-        const soon = i => { if (want === i) return; want = i; clearTimeout(t); const first = at < 0; f.classList.add('on'); if (first) mark(i); t = setTimeout(() => on(i), first ? 60 : 90); };   // 겹 순서는 펼침과 동시에. 옆 카드로 옮길 때만 잠깐 기다려 스치는 건 무시
-        if (HOVER) { fc.forEach((c, i) => c.addEventListener('pointermove', e => (e.movementX || e.movementY || at < 0) && soon(i), sig));   // 포인터가 가만히 있는데 카드가 밑으로 지나간 건 고른 게 아님
-          ls.forEach((b, i) => b.addEventListener('pointerenter', () => soon(i), sig)); f.addEventListener('pointerleave', rest, sig); const o = $('.ls', box); o && o.addEventListener('pointerleave', rest, sig); }
-        [...fc, ...ls].forEach(b => { const i = +b.dataset.i; b.addEventListener('focus', () => b.matches(':focus-visible') && on(i), sig); b.addEventListener('blur', () => rest(), sig); b.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); clearTimeout(t); go(i); }, sig); });
-        ctl.push({ f, idle, rest, on, l }); });
-      $$('.pc', root).forEach(b => { const w = BY[b.dataset.id], v = vidsOf(w)[0], a = startOf(w); const go = () => v && play(b, v, a), off = () => { if (live && live.host === b) stop(); };
+      ac = new AbortController(); const sig = { signal: ac.signal }, L = decks(), P = picks(), K = more(), DW = L.flatMap(d => d.cards.map(c => c.w)), KW = K.flatMap(r => r[1]), ids = (...a) => [...new Set(a.flat().map(w => w.id))], order = ids(P, DW, KW), dorder = ids(DW, P, KW);   // dorder: 묶음에서 열면 그 묶음 순서대로 넘어감
+      root.innerHTML = `<section class="pk"><div class="wrap">${tt('h2', 'h.pick')}<div class="jr">${P.map(w => pc(w, true)).join('')}</div></div></section>`
+        + (L.length ? `<div class="ds"><div class="wrap">${tt('h2', 'h.deck')}</div>${L.map(deck).join('')}</div>` : '') + make()
+        + (K.length ? `<section class="mo"><div class="wrap">${tt('h2', 'h.more')}<div class="kt" role="group" aria-label="종류">${K.map(([k], i) => `<button type="button" data-k="${esc(k)}" aria-pressed="${!i}">${esc(t(`k.${k}`))}</button>`).join('')}</div>${K.map(kindRow).join('')}</div></section>` : '');
+      const seen = new Map(), ctl = $$('.fan', root).map(f => mountFan(f, L.find(d => d.id === f.dataset.deck), dorder, sig, seen)), mb = $('.mk', root); if (mb) ctl.push(mountMake(mb, sig));
+      $$('.pc', root).forEach(b => { const w = BY[b.dataset.id], v = vidsOf(w)[0], st = ((S.X[w.id] || {}).st || {})[0], go = () => v && play(b, v, st ? st.at : startOf(w)), off = () => { if (live && live.host === b && !b.closest('.pk')) { stop(); best(); } };
         if (HOVER) { b.addEventListener('pointerenter', go, sig); b.addEventListener('pointerleave', off, sig); } b.addEventListener('focus', () => b.matches(':focus-visible') && go(), sig); b.addEventListener('blur', off, sig);
         b.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); Theater.open(w.id, { queue: order, autoplay: true }); }, sig); });
-      io = new IntersectionObserver(es => { es.forEach(e => inView.set(e.target, e.intersectionRatio)); ctl.forEach(c => { const r = inView.get(c.f) || 0;
-        if (!HOVER) { if (r > .85) c.f.classList.add('on'); else if (r < .5) c.f.classList.remove('on'); }   // 손가락 화면: 다 보이면 펼쳐짐
-        if (live && c.f.contains(live.host) && r < .3) stop(); }); if (!live) { const b = ctl.filter(c => c.l).sort((x, y) => (inView.get(y.f) || 0) - (inView.get(x.f) || 0))[0]; b && b.idle(); } }, { threshold: [0, .3, .5, .6, .85, 1] });
-      ctl.forEach(c => io.observe(c.f)); views(root);
-      const again = () => { if (document.hidden || $('.theater.on')) stop(); else ctl.forEach(c => c.l && !live && c.idle()); makeMount.run && makeMount.run(); };
-      document.addEventListener('visibilitychange', again, sig); document.addEventListener('click', e => { if (e.target.closest('.aps')) setTimeout(() => { if (!Auto.on()) stop(); else again(); }, 0); }, sig); api.resume = again;
+      const kb = $$('.kt button', root), kr = $$('.kr', root); kb.forEach((b, i) => b.addEventListener('click', () => { kb.forEach((x, n) => x.setAttribute('aria-pressed', n === i)); kr.forEach((x, n) => x.classList.toggle('at', n === i)); }, sig)); if (kr[0]) kr[0].classList.add('at');   // 종류 단추는 디자인 「morev 2」에서만 보임
+      const pk = $('.pk .jr', root); if (pk) { let last = 0; const ps = $$('.pc', pk); ps.forEach((b, i) => b.addEventListener('pointerenter', () => { last = i; }, sig)); ctl.unshift({ f: pk, idle: () => { if (dm('pkp') === 2) return; const w = P[last], v = w && vidsOf(w)[0], st = w && ((S.X[w.id] || {}).st || {})[0]; if (v) play(ps[last], v, st ? st.at : startOf(w)); } }); }   // 대표작: 첫 편이 저절로 재생, 올린 편이 있으면 그 편
+      function best() { if (live) return; const c = ctl.filter(x => (seen.get(x.f) || 0) > .6).sort((x, y) => (seen.get(y.f) || 0) - (seen.get(x.f) || 0))[0]; c && c.idle(); }   // 가장 잘 보이는 곳 하나만 소리 없이 재생(마우스를 올린 것이 늘 먼저)
+      io = new IntersectionObserver(es => { es.forEach(e => seen.set(e.target, e.intersectionRatio)); ctl.forEach(c => { if (live && c.f.contains(live.host) && (seen.get(c.f) || 0) < .4) stop(); }); best(); }, { threshold: [0, .2, .4, .61, .85, 1] }); ctl.forEach(c => io.observe(c.f));
+      const again = () => { if (document.hidden || $('.theater.on')) stop(); else best(); };
+      document.addEventListener('visibilitychange', again, sig); api.resume = again;
     };
-    const api = { render, used, stop, resume: () => { } }; return api;
+    const api = { render, stop, resume: () => { } }; return api;
   })();
 
   /* ---------- 내비: 맨 위에선 투명, 스크롤하면 유리 배경 ---------- */
@@ -734,7 +712,7 @@
     document.addEventListener('visibilitychange', () => document.hidden ? hold('tab') : release('tab'));
     return { mount, unmount, hold, release, go, get i() { return i; }, get video() { return V; }, seg };
   })();
-  window.__featPause = () => { Feat.hold('theater'); Deck.stop(); }; window.__featResume = () => { Feat.release('theater'); Deck.resume(); };
+  window.__featPause = () => { Feat.hold('theater'); Home.stop(); }; window.__featResume = () => { Feat.release('theater'); Home.resume(); };
 
   /* ---------- 이미지 소재 라이트박스 — 상영관 위 덮개: 원비율로 크게 · ←→ 넘김 · Esc·바깥 클릭 닫기 · 포커스 가둠(APG 모달) ---------- */
   const Lightbox = (() => {
@@ -784,30 +762,6 @@
     return { open, close, get on() { return on; } };
   })();
 
-  /* ---------- 쇼릴 — 대표(grade 1) 영상 작품. 구성(reelcut): 1 전체 · 2 하이라이트(피처드 구간) · 3 시작 때 고르기 ---------- */
-  const modN = k => EDIT ? 1 : (+document.body.dataset[k] || 1);   // 디자인 모듈 번호(편집 화면은 늘 1)
-  const reelIds = () => { const o = ((S.H.gal || {}).works || []).flatMap(c => c[1]), at = id => { const i = o.indexOf(id); return i < 0 ? 1e3 : i; }; return MDATA.filter(w => w.grade === 1 && vidsOf(w).length).map(w => w.id).sort((a, b) => at(a) - at(b)); };   // 순서는 작업 탭과 같게(찐당근부터)
-  let RP = null;
-  const reelPopClose = () => { if (!RP) return false; const p = RP; RP = null; p.classList.remove('on'); setTimeout(() => p.remove(), RM ? 0 : 200); return true; };
-  const playReel = anchor => {
-    const q = reelIds(); if (!q.length) return; const c = modN('reelcut');
-    if (c !== 3) return Theater.reel(q, c === 2);
-    if (reelPopClose()) return;   // 다시 누르면 닫힘
-    const sum = f => q.reduce((s, id) => s + f(BY[id]), 0);
-    const hi = sum(w => { const [a, b] = segOf(w); return b - a; }), full = sum(w => (vidsOf(w)[0] || {}).dur || 0);
-    const P = RP = document.createElement('div'); P.className = 'rpick'; P.setAttribute('role', 'dialog'); P.setAttribute('aria-label', '쇼릴');
-    P.innerHTML = `<button class="btn acc" data-c="2">${ico('play', 'sm')}하이라이트<small class="num">${fmtT(hi)}</small></button><button class="btn ghost" data-c="1">${ico('play', 'sm')}전체<small class="num">${fmtT(full)}</small></button>`;
-    document.body.appendChild(P);
-    const r = (anchor || NAV || document.body).getBoundingClientRect();
-    P.style.top = `${Math.round(r.bottom + 8)}px`; if (r.left + r.width / 2 < innerWidth / 2) P.style.left = `${Math.round(r.left)}px`; else P.style.right = `${Math.round(innerWidth - r.right)}px`;
-    $$('button', P).forEach(b => b.addEventListener('click', () => { reelPopClose(); Theater.reel(q, b.dataset.c === '2'); }));
-    requestAnimationFrame(() => P.classList.add('on')); $('button', P).focus({ preventScroll: true });
-  };
-  addEventListener('pointerdown', e => { if (RP && !e.target.closest('.rpick,[data-reel],.cvr')) reelPopClose(); }, true);
-  addEventListener('keydown', e => { if (e.key === 'Escape' && reelPopClose()) e.stopPropagation(); }, true);
-  addEventListener('scroll', () => { reelPopClose(); }, { passive: true });
-  $$('[data-reel]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); playReel(b); }));
-
   /* ---------- 상영관 ---------- */
   const Theater = (() => {
     const T = document.createElement('div'); T.className = 'theater'; T.setAttribute('role', 'dialog'); T.setAttribute('aria-modal', 'true'); T.setAttribute('aria-label', '작품 재생');
@@ -855,26 +809,8 @@
       requestAnimationFrame(cvPlace); setTimeout(cvPlace, 400);
     };
 
-    /* ===== P50 작업 노트(story) — works.json의 story(콘셉트·숫자·직접 한 일·제작 과정·회차·만든 도구)를 정보 아래에.
-       1 없음 · 2 한 흐름(단계마다 제목 + 할 일) · 3 단계 탭(한 번에 한 단계) · 4 날짜 줄(단계를 날짜 순서로) ===== */
-    // 회차 줄: 원장 영상(vid)은 늘, 옛 영상은 설명(eps[순번])이 있을 때만 — 같은 영상의 규격 변형엔 줄을 만들지 않음 · 제목은 eps_h(기본 '회차')
-    const storyH = (w, vs) => {
-      const s = w.story, m = modN('story'); if (!s || m === 1) return '';
-      const more = (w.media || {}).more || [], num = x => x === '@videos' ? `${vs.length + more.length}편` : x;
-      const stat = (s.stats || []).filter(x => dm('stage') !== 2 || w.group === 'tools' || !(/영상 길이|최종 길이/.test(x[1]) || /규격$/.test(x[0]))).map(x => `<div><b class="num">${esc(num(x[0]))}</b><span>${esc(x[1])}</span></div>`).join('');
-      const R = s.roles || {}, roleRow = (h, a, o) => a && a.length ? `<div class="srow"><h5>${h}</h5><p>${a.map(x => `<span class="sc${o ? ' o' : ''}">${esc(x)}</span>`).join('')}</p></div>` : '';
-      const steps = s.steps || [];
-      const stepH = (st, i) => `<section class="sst" data-si="${i}"${m === 3 && i ? ' hidden' : ''}><h4>${m === 4 && st.d ? `<small class="num">${esc(st.d)}</small>` : ''}${esc(st.h)}${m !== 4 && st.d ? `<small class="num">${esc(st.d)}</small>` : ''}</h4><ul>${(st.li || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>`;
-      const tabs = m === 3 ? `<div class="stabs" role="tablist" aria-label="제작 과정">${steps.map((st, i) => `<button type="button" role="tab" data-st="${i}" aria-selected="${!i}">${esc(st.h)}</button>`).join('')}</div>` : '';
-      const E = s.eps || {}, eps = vs.map((v, i) => [v, i]).filter(([v, i]) => v.vid || E[i]).map(([v, i]) => { const e = E[v.vid || i] || {}; const l = chip(v.label || ''); const vv = (v.ig && VW && VW.ig && VW.ig[v.ig]) || (v.yt && VW && VW.yt && VW.yt[v.yt]);
-        return `<button type="button" class="sep" data-fi="${i}" aria-pressed="${i === 0}">${v.thumb ? `<span class="th"><img src="${esc(url(v.thumb))}" alt="" loading="lazy" decoding="async">${vcH(v)}</span>` : ''}<span class="tx"><b>${esc(l)}</b>${e.who ? `<small>${esc(e.who)}</small>` : ''}${e.what ? `<span class="wh">${esc(e.what)}</span>` : ''}${e.q ? `<q>${esc(e.q)}</q>` : ''}<small class="num mt" data-vc="${esc(v.ig || v.yt || '')}">${[v.posted ? `${+v.posted.slice(5, 7)}월 ${+v.posted.slice(8, 10)}일 공개` : '', v.dur ? fmtT(v.dur) : '', !v.thumb && vv ? `조회수 ${fmtViews(vv.v)}회` : ''].filter(Boolean).join(' · ')}</small>${v.st ? `<small class="num">${stTxt(v)}</small>` : ''}</span></button>`; }).join('')
-        + more.map(v => { const x = vcOf(v.ig || v.yt); return `<a class="sep nov" href="${esc(v.src)}" target="_blank" rel="noopener"><span class="th" aria-hidden="true">↗</span><span class="tx"><b>${esc(v.label)}</b><small>인스타그램에서 보기</small><small class="num mt" data-vc="${esc(v.ig || '')}">${[v.posted ? `${+v.posted.slice(5, 7)}월 ${+v.posted.slice(8, 10)}일 공개` : '', x ? `조회수 ${fmtViews(x.v)}회` : ''].filter(Boolean).join(' · ')}</small>${v.st ? `<small class="num">${stTxt(v)}</small>` : ''}</span></a>`; }).join('');
-      const tools = (s.tools || []).map(t => `<li><b>${esc(t.name)}</b><span>${esc(t.what)}</span></li>`).join('');
-      return `<div class="story" data-v="${m}">${s.concept ? `<p class="scon">${esc(s.concept)}</p>` : ''}${stat ? `<div class="sstat">${stat}</div>` : ''}${roleRow('직접 한 일', R.mine)}${roleRow('함께한 일', R.with, 1)}`
-        + (steps.length ? `<h3>제작 과정</h3>${tabs}<div class="ssteps">${steps.map(stepH).join('')}</div>` : '')
-        + (eps ? `<h3>${esc(s.eps_h || '회차')}</h3><div class="seps">${eps}</div>` : '')
-        + (tools ? `<h3>이 작업을 위해 만든 도구</h3><ul class="stools">${tools}</ul>` : '') + '</div>';
-    };
+    /* 만든 과정(works.json story.steps: 제목 + 설명) — 주요 작품만. 인스타에만 있는 편은 링크로 */
+    const storyH = w => { const s = (w.story || {}).steps || [], m = (w.media || {}).more || []; return (s.length ? `<details class="hw"${dm('hwv') === 2 ? '' : ' open'}><summary data-t="v.step">${esc(t('v.step'))}</summary><ol>${s.map(x => `<li><b>${esc(x.h)}</b><p>${esc(x.p)}</p></li>`).join('')}</ol></details>` : '') + (m.length ? `<p class="mr">${m.map(v => `<a href="${esc(v.src)}" target="_blank" rel="noopener">${esc(v.label)} 인스타그램에서 보기 ↗</a>`).join('')}</p>` : ''); };
     /* AI 생성 기록(data/gen.json) — 결과를 고르면 그때 쓴 프롬프트·첨부가 함께 나온다 */
     let GEN = null;
     const genFill = async w => {
@@ -888,13 +824,7 @@
         $$('[data-r]', V).forEach(b => b.onclick = () => Lightbox.open(g.refs.map((r, k) => ({ src: r, label: `첨부 ${k + 1}` })), +b.dataset.r, b)); };
       $('.gst', box).onclick = e => { const b = e.target.closest('button'); if (b) { i = +b.dataset.k; draw(); } }; draw();
     };
-    const storyWire = (w, kind, vs, embs) => {
-      const box = $('.story', el.desc); if (!box) return;
-      $$('[data-st]', box).forEach(b => b.addEventListener('click', () => { $$('[data-st]', box).forEach(x => x.setAttribute('aria-selected', x === b)); $$('.sst', box).forEach(x => x.hidden = x.dataset.si !== b.dataset.st); }));
-      $$('button.sep', box).forEach(b => b.addEventListener('click', () => { setFmt(kind, vs, embs, +b.dataset.fi); el.lay.scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' }); }));
-      if (!VW) vwReady.then(() => { if (!cur || cur.id !== w.id || !VW) return; vcFill(box); $$('small[data-vc]', box).forEach(n => { const x = vcOf(n.dataset.vc); if (x && !n.closest('.sep').querySelector('.th img') && !/조회수/.test(n.textContent)) n.textContent += `${n.textContent ? ' · ' : ''}조회수 ${fmtViews(x.v)}회`; }); });
-    };
-    let cur = null, queue = [], idx = 0, idleT = null, cdT = null, lastFocus = null, autoplay = true, frame = null, vi = 0, pushed = false;
+    let autoMute = false, cur = null, queue = [], idx = 0, idleT = null, cdT = null, lastFocus = null, autoplay = true, frame = null, vi = 0, pushed = false;
     let MUTED = (() => { try { return sessionStorage.getItem('pf.muted') === '1'; } catch (e) { return false; } })();
     const kindOf = w => vidsOf(w).length ? 'video' : (w.media && w.media.youtube) ? 'youtube' : (w.links && w.links.embed) ? 'iframe' : 'image';
     const clearStage = () => { [...el.vw.children].forEach(n => { if (!n.matches('.big,.next,.osd,.endcard')) n.remove(); }); frame = null; V.pause(); };
@@ -904,18 +834,25 @@
       const t = keepTime ? (V.readyState ? V.currentTime : wantT) : pendingAt, playing = !V.paused; pendingAt = 0; wantT = t; played = false; stalls = [];   // pendingAt: 이어 보기·지정 시작 초(P02) · wantT: 아직 못 간 시작 초(바로 이어 규격을 바꿔도 유지)
       setAspect(v.w || 16, v.h || 9); V.dataset.hd = url(v.hd); { const u = url(srcFor(v)); if (/^https:\/\/pf-media\./.test(u)) V.crossOrigin = 'anonymous'; V.src = u; } V.defaultPlaybackRate = V.playbackRate = rate; V.loop = tmod('ended') === 3;
       if (t) V.addEventListener('loadedmetadata', () => { if (t < V.duration) V.currentTime = t; }, { once: true });
-      if (playing || autoplay) V.play().catch(() => { V.muted = true; V.play().catch(() => { }); });
+      if (playing || autoplay) V.play().catch(e => { if (e.name !== 'NotAllowedError' || V.muted) return; autoMute = true; V.muted = true; V.play().catch(() => { }); });   // 브라우저가 소리를 막았을 때만 끔(영상을 바꾸느라 끊긴 것은 아님)
     };
-    const whyH = c => { const r = [['문제', c.problem], ['해결', c.decision], ['결과', c.result]].filter(x => x[1]); return r.length > 1 ? `<dl class="why">${r.map(x => `<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl>` : ''; };
-    const render = w => {
-      const kind = kindOf(w), vs = vidsOf(w), poster = posterOf(w); vi = 0;
-      { const [a, ...b] = String(w.title).split(' — '); el.h1.innerHTML = nb(a) + (b.length ? `<small>${nb(b.join(' '))}</small>` : ''); } el.s.textContent = [w.type, w.dur, w.period || w.year].filter(Boolean).join(' · ');
-      el.crumb.innerHTML = `<b>${esc((w.kinds || []).map(k => KINDS[k]).filter(Boolean).join(' · ') || '작업')}</b>`;
-      el.pos.textContent = queue.length > 1 ? `${String(idx + 1).padStart(2, '0')} / ${String(queue.length).padStart(2, '0')}` : '';
+    const dot = x => /[다요죠]$/.test(x) ? x + '.' : x, sayH = (h, x, k) => x ? `<h3 class="q" data-t="${h}">${esc(t(h))}</h3><p class="an" data-w="${k}">${esc(dot(x))}</p>` : '';   // 작품 글: 한 줄 → 맡은 일 · 쓴 툴 → 어떻게 만들었나 → 무엇이 좋아졌나
+    const words = w => {
+      const c = w.copy || {}, L = w.links || {}, [a, ...b] = String(w.title).split(' — '); el.h1.dataset.w = `w.${w.id}.title`; el.h1.innerHTML = nb(a) + (b.length ? `<small>${nb(b.join(' '))}</small>` : ''); el.s.textContent = [kindT(w), own(w)].filter(Boolean).join(', ');
+      const spec = [['u.role', w.contrib], ['u.tool', (w.tools || []).join(', ')]].filter(x => x[1]);
+      el.desc.innerHTML = (c.one ? `<p class="lead" data-w="w.${w.id}.one">${esc(dot(c.one))}</p>` : '') +
+        `<div class="spec">${spec.map(x => `<span data-t="${x[0]}">${esc(t(x[0]))}</span><b>${esc(x[1])}</b>`).join('')}</div><div class="say">` + sayH('v.how', c.how, `w.${w.id}.how`) + sayH('v.gain', c.gain, `w.${w.id}.gain`) + viewsLine(w) + '</div>' + storyH(w) + '<div class="gen" hidden></div>' +
+        `<div class="ext">${L.live ? `<a class="btn ghost sm" href="${esc(L.live)}" target="_blank" rel="noopener">라이브 ↗</a>` : ''}${L.github ? `<a class="btn ghost sm" href="${esc(L.github)}" target="_blank" rel="noopener">GitHub ↗</a>` : ''}${L.artifact ? `<a class="btn ghost sm" href="${esc(L.artifact)}" target="_blank" rel="noopener">원본 ↗</a>` : ''}</div>`;
+      genFill(w);
+    };
+    const render = (w, n = 0) => {   // n: 처음부터 이 편(규격)으로
+      const kind = kindOf(w), vs = vidsOf(w); vi = vs[n] ? n : 0; const poster = (vi && vs[vi].thumb) || posterOf(w);
+      el.crumb.innerHTML = '';   // 종류는 제목 아래 한 곳에만
+      el.pos.textContent = queue.length > 1 ? `${String(idx + 1).padStart(2, '0')} / ${String(queue.length).padStart(2, '0')}` : '';   // 화면에는 숨김(86-story.css). 대기열 단추를 고를 때만 보임
       el.bg.style.backgroundImage = poster ? `url('${url(poster)}')` : 'none';
       clearStage(); el.next.classList.remove('on'); delete el.next.dataset.dismissed; clearInterval(cdT);
       let embs = [];
-      if (kind === 'video') { V.poster = poster ? url(poster) : ''; V.muted = MUTED = dm('sound') > 1 ? Snd.theater() : MUTED; V.setAttribute('aria-label', w.title); el.vw.prepend(V); loadVideo(vs[0], false); }
+      if (kind === 'video') { V.poster = poster ? url(poster) : ''; V.muted = MUTED = dm('sound') > 1 ? Snd.theater() : MUTED; V.setAttribute('aria-label', w.title); el.vw.prepend(V); loadVideo(vs[vi], false); }
       else if (kind === 'youtube') { setAspect(16, 9); frame = document.createElement('iframe'); frame.allow = 'autoplay; fullscreen; picture-in-picture'; frame.title = w.title; frame.src = `https://www.youtube-nocookie.com/embed/${w.media.youtube}?autoplay=${autoplay ? 1 : 0}&rel=0&playsinline=1`; el.vw.prepend(frame); }
       else if (kind === 'iframe') {
         embs = (w.links.embeds && w.links.embeds.length) ? w.links.embeds : [{ label: '데모', src: w.links.embed }]; setAspect(16, 10);
@@ -925,24 +862,16 @@
       el.vw.classList.toggle('paused', kind === 'video' && !autoplay);
       el.ctl.hidden = !(kind === 'video' || embs.length > 1);
       $$('.pg,.tm,.tr', el.ctl).forEach(n => n.hidden = kind !== 'video');
-      const merged = fmtPick(w, kind, vs, embs); coversX(w, kind, vs, embs);   // 규격 고르기(fmtpick: 1 글자 칩 · 2 모양 썸네일 · 3 패널 맨 위 목록 — 3이면 이미지 소재도 목록에 합침)
-      // 정보: 영상 제작자가 보는 항목
-      const c = w.copy || {}, L = w.links || {};
-      const spec = [['종류', w.type || (w.kinds || []).map(k => KINDS[k]).filter(Boolean).join(' · ')], ['툴', (w.tools || []).join(' · ')], ['매체', (w.channels || []).join(' · ')], ['길이', w.dur], ['규격', (w.formats || []).join(' · ')], ['시기', w.period || w.year], ['기여도', w.contrib || w.role]].filter(x => x[1]);
-      el.desc.innerHTML = (c.one ? `<p class="lead">${esc(c.one)}</p>` : '') + (w.highlight && !(c.result && c.problem) ? `<div class="hl">${esc(w.highlight)}</div>` : '') + viewsLine(w) + whyH(c) +
-        `<div class="spec">${spec.map(x => `<span>${x[0]}</span><b>${esc(x[1])}</b>`).join('')}</div>` +
-        (w.group === 'tools' && c.what ? `<ul class="what">${c.what.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '') + storyH(w, vs) + '<div class="gen" hidden></div>' +
-        `<div class="ext">${L.live ? `<a class="btn ghost sm" href="${esc(L.live)}" target="_blank" rel="noopener">라이브 ↗</a>` : ''}${L.github ? `<a class="btn ghost sm" href="${esc(L.github)}" target="_blank" rel="noopener">GitHub ↗</a>` : ''}${L.artifact ? `<a class="btn ghost sm" href="${esc(L.artifact)}" target="_blank" rel="noopener">원본 ↗</a>` : ''}</div>`;
-      storyWire(w, kind, vs, embs);
-      genFill(w);
+      const merged = fmtPick(w, kind, vs, embs); coversX(w, kind, vs, embs); if (vi) $$('[data-fi]', T).forEach(x => x.setAttribute('aria-pressed', +x.dataset.fi === vi));   // 규격 고르기(fmtpick: 1 글자 칩 · 2 모양 썸네일 · 3 패널 맨 위 목록 — 3이면 이미지 소재도 목록에 합침)
+      words(w);
       const imgs = (w.media && w.media.images) || [];
       el.gal.innerHTML = imgs.length && !merged ? `<h3>이미지 소재 <small>${imgs.length}</small></h3><div class="gg">${imgs.map((im, i) => `<button type="button" data-gi="${i}" style="--r:${(im.w / im.h).toFixed(3)}" aria-label="${esc(chip(im.label))} 크게 보기"><img src="${esc(url(im.src))}" alt="" loading="lazy" width="${im.w}" height="${im.h}"><span>${esc(chip(im.label))}</span></button>`).join('')}</div>` : '';
       $$('[data-gi]', el.gal).forEach(b => b.addEventListener('click', () => Lightbox.open(imgs, +b.dataset.gi, b)));   // 새 탭 대신 라이트박스
-      const ks = w.kinds || []; const mate = new Set(((((S.H.gal || {}).works || []).filter(g => g[0] !== '대표 작업').find(g => g[1].includes(w.id))) || [0, []])[1]), fam = x => String(x.title).split(' — ')[0].replace(/ \d.*$/, '') === String(w.title).split(' — ')[0].replace(/ \d.*$/, ''), sim = MDATA.filter(x => x.id !== w.id && posterOf(x) && (mate.has(x.id) || (x.kinds || []).some(k => ks.includes(k)))).sort((a, b) => fam(b) - fam(a) || mate.has(b.id) - mate.has(a.id) || (a.priority ?? 999) - (b.priority ?? 999)).slice(0, 8);   // 같은 시리즈 → 같은 묶음(home.json gal) → 같은 종류
-      el.sim.innerHTML = sim.length ? `<h3>비슷한 작업</h3><div class="sg">${sim.map(x => { const t = thumbOf(x, 'wide'), s = esc(url(t.src)); return `<button data-id="${esc(x.id)}">${t.fill ? `<span class="sgf"><img class="bg" src="${s}" alt="" loading="lazy"><img src="${s}" alt="" loading="lazy"></span>` : `<img src="${s}" alt="" loading="lazy">`}<b>${esc(x.title)}</b></button>`; }).join('')}</div>` : '';   // 16:9 썸네일이 없으면 원비율 + 흐림 채움(자르지 않음)
+      const ks = w.kinds || []; const mate = new Set(((((S.H.list || {}).works || []).filter(g => g[0] !== '대표 작업').find(g => g[1].includes(w.id))) || [0, []])[1]), fam = x => String(x.title).split(' — ')[0].replace(/ \d.*$/, '') === String(w.title).split(' — ')[0].replace(/ \d.*$/, ''), sim = MDATA.filter(x => x.id !== w.id && posterOf(x) && (mate.has(x.id) || (x.kinds || []).some(k => ks.includes(k)))).sort((a, b) => fam(b) - fam(a) || mate.has(b.id) - mate.has(a.id) || (a.priority ?? 999) - (b.priority ?? 999)).slice(0, 8);   // 같은 시리즈 → 같은 묶음(home.json gal) → 같은 종류
+      el.sim.innerHTML = sim.length ? `<h3 data-t="v.sim">${esc(t('v.sim'))}</h3><div class="sg">${sim.map(x => { const t = thumbOf(x, 'wide'), s = esc(url(t.src)); return `<button data-id="${esc(x.id)}">${t.fill ? `<span class="sgf"><img class="bg" src="${s}" alt="" loading="lazy"><img src="${s}" alt="" loading="lazy"></span>` : `<img src="${s}" alt="" loading="lazy">`}<b>${esc(x.title)}</b></button>`; }).join('')}</div>` : '';   // 16:9 썸네일이 없으면 원비율 + 흐림 채움(자르지 않음)
       $$('.sg button', el.sim).forEach(b => b.addEventListener('click', () => { const q = sim.map(x => x.id); queue = q; jump(q.indexOf(b.dataset.id)); }));
-      if (!VW) vwReady.then(() => { if (cur && cur.id === w.id && !$('.hlv', el.desc)) { const l = viewsLine(w); if (l) { const sp = $('.spec', el.desc); sp ? sp.insertAdjacentHTML('beforebegin', l) : el.desc.insertAdjacentHTML('beforeend', l); } } });
-      document.title = `${w.title} — HANSY`;
+      if (!VW) vwReady.then(() => { if (cur && cur.id === w.id && !$('.hlv', el.desc)) { const l = viewsLine(w); if (l) { $('.say', el.desc).insertAdjacentHTML('beforeend', l); } } });
+      document.title = `${w.title}, 김한결 포트폴리오`;
       panelX(w);
     };
 
@@ -1072,80 +1001,28 @@
       SP.hidden = false; SB.setAttribute('aria-expanded', 'true'); requestAnimationFrame(() => SP.classList.add('on')); $('button', SP).focus({ preventScroll: true });
     });
     $('button', SP).addEventListener('click', async () => { const ok = await copyText(shareUrl($('input', SP).checked ? shAt : 0)); shareHide(); copied(ok); SB.focus({ preventScroll: true }); });
-    // 쇼릴 — 2·3 스토리식(작품 수만큼 나뉜 진행 막대 · 끝나면 바로 다음 · 왼쪽 ⅓ 누르면 이전/나머지 다음 · 누르고 있으면 멈춤), 3은 정보 패널 숨김(I 키). 하이라이트면 피처드 구간만
-    let reel = null, reelArm = null, rRaf = 0, rPre = null, rHoldT = 0, rHeld = false, rWas = false, pendAt = 0;
-    const RB = document.createElement('div'); RB.className = 'rbar'; RB.setAttribute('aria-hidden', 'true');
-    const RZ = document.createElement('div'); RZ.className = 'rzone'; RZ.innerHTML = '<i data-d="-1"></i><i data-d="1"></i>';
-    const IB = document.createElement('button'); IB.className = 'ib rinfo'; IB.hidden = true; IB.title = '정보 (I)'; IB.setAttribute('aria-label', '정보 패널'); IB.innerHTML = I_INFO; pe.r.prepend(IB);
-    const reelOn = () => !!reel && (reel.cut || reel.ui >= 2);   // 쇼릴이 넘김을 맡음(1번·전체면 지금처럼 카운트다운)
-    const reelStart = (q, cut) => { reelArm = { cut: !!cut, ui: modN('reelui') }; open(q[0], { queue: q, autoplay: true, ...(cut ? { at: segOf(BY[q[0]])[0] } : {}) }); };
-    const reelStop = () => { if (!reel) return; reel = null; cancelAnimationFrame(rRaf); RB.remove(); RZ.remove(); IB.hidden = true; T.removeAttribute('data-reel'); delete T.dataset.reelui; T.classList.remove('pinfo', 'rhold'); if (rPre) { killVideo(rPre); rPre = null; } };
-    const reelFill = () => {
-      if (!reel || !RB.isConnected) return; const d = V.duration || 0, [a, b] = reel.seg || [0, d], e = d ? Math.min(b, d) : b;
-      const p = reel.done ? 1 : e > a ? Math.max(0, Math.min(1, ((V.currentTime || 0) - a) / (e - a))) : 0;
-      [...RB.children].forEach((s, k) => { s.firstChild.style.transform = `scaleX(${k < idx ? 1 : k > idx ? 0 : p})`; });
-    };
-    const reelLoop = () => { cancelAnimationFrame(rRaf); if (!reel || V.paused) return; reelFill(); rRaf = requestAnimationFrame(reelLoop); };
-    const reelAdv = () => { if (!reelOn() || reel.adv === cur.id) return; reel.adv = cur.id; if (idx + 1 < queue.length) jump(idx + 1); else { reel.done = true; V.pause(); reelFill(); } };
-    const reelGo = d => {
-      if (!reel) return;
-      if (d > 0) { if (idx + 1 < queue.length) { reel.adv = cur.id; jump(idx + 1); } else close(); }
-      else if (idx > 0) jump(idx - 1); else { V.currentTime = reel.seg ? reel.seg[0] : 0; V.play().catch(() => { }); }
-    };
-    const reelPre = () => {   // 하이라이트면 다음 작품 구간 앞부분을 미리 받아 둠(끊김 없이 넘어가게)
-      if (rPre || !reel.cut || SAVE) return; const [a, b] = reel.seg; if (V.currentTime < a + (b - a) * .4) return;
-      const n = BY[queue[idx + 1]], v = n && vidsOf(n)[0]; if (!v) return; const a2 = segOf(n)[0];
-      rPre = document.createElement('video'); rPre.muted = true; rPre.preload = 'auto'; const pv = rPre;
-      if (a2 > .05) pv.addEventListener('loadedmetadata', () => { pv.currentTime = a2; }, { once: true }); pv.src = url(pickBig(v));
-    };
-    const reelRender = w => {
-      if (reelArm) { reel = { ...reelArm, key: queue.join('|') }; reelArm = null; } else if (reel && queue.join('|') !== reel.key) reelStop();   // 다른 줄로 옮기면 쇼릴 끝
-      if (rPre) { const o = rPre; rPre = null; setTimeout(() => killVideo(o), 4000); }
-      if (!reel) return;
-      Object.assign(reel, { seg: reel.cut ? segOf(w) : null, sought: false, adv: null, done: false });
-      T.toggleAttribute('data-reel', reelOn()); if (reel.ui >= 2) T.dataset.reelui = reel.ui; else delete T.dataset.reelui; IB.hidden = reel.ui !== 3;
-      if (reel.ui >= 2 && kindOf(w) === 'video') { RB.innerHTML = queue.map(() => '<i><b></b></i>').join(''); el.vw.before(RB); el.vw.append(RZ); RB.style.width = `${el.vw.offsetWidth}px`; reelFill(); } else { RB.remove(); RZ.remove(); }   // 진행 막대는 영상 바로 위(영상을 가리지 않음)
-    };
-    V.addEventListener('loadedmetadata', () => {
-      if (pendAt > 0) { if (pendAt < V.duration - .5) V.currentTime = pendAt; pendAt = 0; }
-      if (reel && reel.seg && !reel.sought) { reel.sought = true; const a = reel.seg[0]; if (a > .05 && Math.abs(V.currentTime - a) > .25) V.currentTime = a; }
-      reelFill();
-    });
-    V.addEventListener('timeupdate', () => { if (!reelOn()) return; reelFill(); const d = V.duration || 0; if (reel.seg ? reel.sought && V.currentTime >= Math.min(reel.seg[1], d || 1e9) - .1 : V.loop && d && V.currentTime >= d - .35) reelAdv(); else if (reel.seg) reelPre(); });
-    V.addEventListener('ended', () => { if (reelOn()) reelAdv(); });
-    V.addEventListener('play', () => { if (reel && reel.done) { reel.done = false; jump(0); return; } reelLoop(); });
-    V.addEventListener('pause', () => cancelAnimationFrame(rRaf));
-    if (window.ResizeObserver) new ResizeObserver(() => { if (RB.isConnected) RB.style.width = `${el.vw.offsetWidth}px`; }).observe(el.vw);   // 막대 폭 = 영상 폭
-    RZ.addEventListener('contextmenu', e => e.preventDefault());
-    RZ.addEventListener('pointerdown', e => { if (!reel || e.button > 0) return; clearTimeout(rHoldT); rHeld = false; rHoldT = setTimeout(() => { rHeld = true; rWas = !V.paused; V.pause(); T.classList.add('rhold'); }, 220); });
-    const rRelease = () => { clearTimeout(rHoldT); if (!rHeld) return false; rHeld = false; T.classList.remove('rhold'); if (rWas) V.play().catch(() => { }); return true; };
-    RZ.addEventListener('pointerup', e => {
-      if (rRelease() || !reel) return; const z = e.target.closest('[data-d]'); if (!z) return;
-      if (V.paused) { if (reel.done) jump(0); else V.play().catch(() => { }); return; }   // 멈춘 화면은 누르면 재생
-      reelGo(+z.dataset.d);
-    });
-    RZ.addEventListener('pointerleave', rRelease); RZ.addEventListener('pointercancel', rRelease);
-    IB.addEventListener('click', () => T.classList.toggle('pinfo'));
+    let pendAt = 0;   // 공유 링크 「지금 장면부터」
+    V.addEventListener('loadedmetadata', () => { if (pendAt > 0) { if (pendAt < V.duration - .5) V.currentTime = pendAt; pendAt = 0; } });
     T.addEventListener('pointerdown', e => { if (!e.target.closest('.shp,.shb')) shareHide(); if (!e.target.closest('.qdd,.qbtn')) qddHide(); });
-    addEventListener('keydown', e => {   // 상영관 단축키보다 먼저: 덮개 닫기(Esc) · 스토리식 쇼릴 ←→ = 이전·다음, I = 정보
-      if (!T.classList.contains('on') || Lightbox.on) return; const k = e.key, a = document.activeElement;
-      if (k === 'Escape' && (shareHide() || qddHide())) { e.stopPropagation(); e.preventDefault(); return; }
-      if (!reel || reel.ui < 2 || e.shiftKey || e.metaKey || e.ctrlKey || e.altKey || (a && (/^(INPUT|TEXTAREA)$/.test(a.tagName) || a.closest('[role=tablist],.pg')))) return;
-      if (k === 'ArrowLeft' || k === 'ArrowRight') { e.stopPropagation(); e.preventDefault(); reelGo(k === 'ArrowLeft' ? -1 : 1); }
-      else if ((k === 'i' || k === 'I') && reel.ui === 3) { e.stopPropagation(); T.classList.toggle('pinfo'); }
+    addEventListener('keydown', e => {   // 상영관 단축키보다 먼저: 덮개 닫기(Esc)
+      if (e.key !== 'Escape' || !T.classList.contains('on') || Lightbox.on) return; if (shareHide() || qddHide()) { e.stopPropagation(); e.preventDefault(); }
     }, true);
-    new MutationObserver(() => { if (!T.classList.contains('on')) { reelStop(); shareHide(); qddHide(); Lightbox.close(); } }).observe(T, { attributes: true, attributeFilter: ['class'] });
+    new MutationObserver(() => { if (!T.classList.contains('on')) { shareHide(); qddHide(); Lightbox.close(); } }).observe(T, { attributes: true, attributeFilter: ['class'] });
     const panelX = w => {   // render 끝에서: 대기열 · 시리즈 · 탭 · 공유 · 쇼릴 상태
       if (ptab !== 'ser' && ptab !== 'que') ptab = 'info';
       queueUI(); seriesUI(w); panelTabs(); el.panel.scrollTop = 0;
       SB.hidden = modN('share') < 2; shareHide(); qddHide();
-      reelRender(w);
     };
-    const jump = n => {
+    const jump = (n, k = 0) => {
       if (n < 0 || n >= queue.length) return; if (MINI) return miniGo(n);
       const dir = queue === qRef ? (Math.sign(n - idx) || 1) : 1, gs = ghosts(); qRef = queue;   // P27 넘김 방향(다른 목록으로 옮기면 앞으로)
       mvOff(false); handoffPre(); idx = n; cur = BY[queue[idx]]; T.dataset.cur = cur.id; autoplay = true; wantMV = tmod('multi') === 3 && mvOK(cur);
-      render(cur); after(); tnext(gs, dir); wake(); el.lay.scrollTop = 0; hist.replace(hist.st(), `${location.pathname}?w=${encodeURIComponent(cur.id)}`);
+      render(cur, k); after(); tnext(gs, dir); wake(); el.lay.scrollTop = 0; hist.replace(hist.st(), `${location.pathname}?w=${encodeURIComponent(cur.id)}${k ? `&v=${k}` : ''}`);
+    };
+    const turn = d => {   // 다음·이전 — 편이 여럿인 작품은 편을 차례로 다 지난 뒤 다음 작품으로(뒤로 갈 때는 마지막 편부터)
+      const E = cur && !MINI && !MV ? epsOf(cur) : null, k = vi + d;
+      if (E && E[k]) { setFmt('video', vidsOf(cur), [], k); autoplay = true; if (V.paused) V.play().catch(() => { }); wake(); hist.replace(hist.st(), `${location.pathname}?w=${encodeURIComponent(cur.id)}${k ? `&v=${k}` : ''}`); return; }
+      const n = BY[queue[idx + d]], F = d < 0 && n && epsOf(n); jump(idx + d, F ? F.length - 1 : 0);
     };
     const open = (id, opt = {}) => {   // 상영관은 페이드로 나타남 · opt.at = 시작 초 · opt.resume = 미니 플레이어에서 그대로 복귀(P29)
       const w = BY[id]; if (!w) return; const resume = !!(opt.resume && MINI && cur === w);
@@ -1156,11 +1033,11 @@
         qRef = queue; origin = EDIT ? null : originOf(); pendingAt = opt.at != null ? Math.max(0, +opt.at || 0) : cf ? cf.t : 0; wantMV = tmod('multi') === 3 && mvOK(w);
       }
       cur = w; T.dataset.cur = w.id; T.classList.add('on'); document.body.style.overflow = 'hidden';
-      if (resume) { document.title = `${w.title} — HANSY`; msSet(); }
-      else { render(w); if (opt.vi) { const b = $(`[data-fi="${+opt.vi}"]`, T); b && b.click(); } after(); if (cf) holdFrame(cf.c); el.lay.scrollTop = 0; }   // vi: 그 규격·회차로 바로(확장 카드 규격 아이콘·시리즈 블록)
+      if (resume) { document.title = `${w.title}, 김한결 포트폴리오`; msSet(); }
+      else { render(w, +opt.vi || 0); if (opt.vi && kindOf(w) !== 'video') { const b = $(`[data-fi="${+opt.vi}"]`, T); b && b.click(); } after(); if (cf) holdFrame(cf.c); el.lay.scrollTop = 0; }   // vi: 그 규격·회차로 바로(확장 카드 규격 아이콘·시리즈 블록)
       wake(); ambOn(); T.tabIndex = -1; Modal.open(T); T.focus({ preventScroll: true });   // 뒤 페이지 inert(P50)
       T.scrollTop = 0; if (opt.info) { if (WIDE && tmod('wide') === 2) wideSet(false); setTimeout(toInfo, 350); }
-      const u = `${location.pathname}?w=${encodeURIComponent(id)}`;
+      const u = `${location.pathname}?w=${encodeURIComponent(id)}${+opt.vi ? `&v=${+opt.vi}` : ''}`;
       if (opt.replace) { pushed = false; hist.replace(null, u); } else if (pushed) hist.replace({ t: 1 }, u); else { pushed = true; scrollKeep(true); hist.push({ t: 1 }, u); }   // P19: 닫을 때 뒤로가기 스크롤 복원이 「제자리」를 덮지 않게
     };
     const scrollKeep = on => { try { history.scrollRestoration = on ? 'manual' : 'auto'; } catch (e) { } };   // 상영관 동안만 manual — 페이지 사이 뒤로가기는 브라우저 복원 그대로
@@ -1180,9 +1057,9 @@
     const toInfo = () => { T.scrollTop = 0; el.lay.scrollTo({ top: Math.max(0, el.panel.offsetTop - 16), behavior: RM ? 'auto' : 'smooth' }); };
     $('.close', T).addEventListener('click', () => close());
     el.pp.addEventListener('click', toggle); el.vw.addEventListener('click', e => { if (e.target === V || e.target.closest('.big')) toggle(); });
-    $('.prev', T).addEventListener('click', () => jump(idx - 1)); $('.nxt', T).addEventListener('click', () => jump(idx + 1));
+    $('.prev', T).addEventListener('click', () => turn(-1)); $('.nxt', T).addEventListener('click', () => turn(1));
     el.mute.addEventListener('click', () => muteSet(!isMuted()));
-    V.addEventListener('volumechange', () => { if (!MV) { MUTED = V.muted; saveMuted(); } muteIcon(); });   // 멀티뷰 중에는 소리 상태를 MUTED가 맡음(칸별 음소거와 섞이지 않게)
+    V.addEventListener('volumechange', () => { if (autoMute) { autoMute = false; muteIcon(); return; } if (!MV) { MUTED = V.muted; saveMuted(); } muteIcon(); });   // 멀티뷰 중에는 소리 상태를 MUTED가 맡음(칸별 음소거와 섞이지 않게)
     let bufT = null; V.addEventListener('waiting', () => { clearTimeout(bufT); bufT = setTimeout(() => el.vw.classList.add('buffering'), 600); });
     ['playing', 'canplay', 'pause', 'emptied'].forEach(ev => V.addEventListener(ev, () => { clearTimeout(bufT); el.vw.classList.remove('buffering'); }));
     document.addEventListener('fullscreenchange', () => { if (fsEl() && !MV && !DOWN && el.vw.contains(V) && V.dataset.hd && !V.currentSrc.endsWith(V.dataset.hd.replace(/^\.\//, ''))) { const t = V.currentTime, pl = !V.paused; V.src = V.dataset.hd; V.addEventListener('loadedmetadata', () => { V.currentTime = t; if (pl) V.play().catch(() => { }); }, { once: true }); } });
@@ -1190,7 +1067,7 @@
     const pipB = $('.pipb', T); if (!document.pictureInPictureEnabled) pipB.remove();
     else pipB.addEventListener('click', () => { if (cur && kindOf(cur) === 'video') (document.pictureInPictureElement ? document.exitPictureInPicture() : V.requestPictureInPicture()).catch(() => { }); });
     $('.cancel', el.next).addEventListener('click', e => { e.stopPropagation(); clearInterval(cdT); el.next.classList.remove('on'); el.next.dataset.dismissed = '1'; });
-    el.next.addEventListener('click', () => jump(idx + 1)); el.next.addEventListener('keydown', e => { if (e.key === 'Enter') jump(idx + 1); });
+    el.next.addEventListener('click', () => turn(1)); el.next.addEventListener('keydown', e => { if (e.key === 'Enter') turn(1); });
     V.addEventListener('loadedmetadata', () => { if (V.videoWidth && V.videoHeight && el.vw.contains(V) && !MV) setAspect(V.videoWidth, V.videoHeight); miniSize(); });
     V.addEventListener('play', () => { el.pp.innerHTML = ico('pause'); el.pp.setAttribute('aria-label', '일시정지'); el.vw.classList.remove('paused'); });
     V.addEventListener('pause', () => { el.pp.innerHTML = ico('play'); el.pp.setAttribute('aria-label', '재생'); el.vw.classList.add('paused'); });
@@ -1213,9 +1090,9 @@
       if (k === 'Escape') { if (F) fullToggle(); else if (performance.now() - fsOut > 300) close(); }
       else if (k === '?') { e.preventDefault(); keys(true); }
       else if (k === ' ' || L === 'k') { e.preventDefault(); if (!e.repeat) toggle(); }
-      else if (e.shiftKey && (L === 'n' || L === 'p')) { if (!e.repeat) jump(idx + (L === 'n' ? 1 : -1)); }
-      else if (k === 'ArrowLeft') { e.shiftKey ? jump(idx - 1) : seekBy(-5); }
-      else if (k === 'ArrowRight') { e.shiftKey ? jump(idx + 1) : seekBy(5); }
+      else if (e.shiftKey && (L === 'n' || L === 'p')) { if (!e.repeat) turn(L === 'n' ? 1 : -1); }
+      else if (k === 'ArrowLeft') { e.shiftKey ? turn(-1) : seekBy(-5); }
+      else if (k === 'ArrowRight') { e.shiftKey ? turn(1) : seekBy(5); }
       else if (L === 'j') seekBy(-10); else if (L === 'l') seekBy(10);
       else if ((k === 'ArrowUp' || k === 'ArrowDown') && vid && !inPanel) { e.preventDefault(); vol(k === 'ArrowUp' ? .05 : -.05); }
       else if ((k === 'Home' || k === 'End') && vid && !inPanel) { e.preventDefault(); if (V.duration) V.currentTime = k === 'Home' ? 0 : V.duration; }
@@ -1336,7 +1213,7 @@
     const msLive = () => (T.classList.contains('on') || !!MINI) && !!cur && kindOf(cur) === 'video';
     const msSet = () => {
       if (!MS) return; const L = msLive();
-      try { MS.metadata = L ? new MediaMetadata({ title: cur.title, artist: '김한결 Hansy', album: (cur.kinds || []).map(k => KINDS[k]).filter(Boolean).join(' · '), artwork: [{ src: absU(thumbOf(cur, 'wide').src) }, { src: absU(posterOf(cur)) }] }) : null; } catch (e) { }
+      try { MS.metadata = L ? new MediaMetadata({ title: cur.title, artist: '김한결', album: (cur.kinds || []).map(k => KINDS[k]).filter(Boolean).join(' · '), artwork: [{ src: absU(thumbOf(cur, 'wide').src) }, { src: absU(posterOf(cur)) }] }) : null; } catch (e) { }
       msAct('play', L ? () => V.play().catch(() => { }) : null); msAct('pause', L ? () => V.pause() : null);
       msAct('previoustrack', L && idx > 0 ? () => jump(idx - 1) : null); msAct('nexttrack', L && idx < queue.length - 1 ? () => jump(idx + 1) : null);
       msAct('seekbackward', L ? d => seekBy(-((d && d.seekOffset) || 10)) : null); msAct('seekforward', L ? d => seekBy((d && d.seekOffset) || 10) : null);
@@ -1391,7 +1268,7 @@
     const autoUI = () => { autoB.setAttribute('aria-checked', String(AUTO)); autoB.title = AUTO ? '자동 재생 켜짐' : '자동 재생 꺼짐'; autoB.innerHTML = `<i>${ico(AUTO ? 'play' : 'pause', 'sm')}</i>`; };
     const countdown = () => {
       let left = 5; const cd = $('.cd', el.next); cd.textContent = left; cd.style.setProperty('--p', 0); el.next.classList.remove('hold');
-      clearInterval(cdT); cdT = setInterval(() => { left--; cd.textContent = left; cd.style.setProperty('--p', (5 - left) * 20); if (left <= 0) { clearInterval(cdT); jump(idx + 1); } }, 1000);
+      clearInterval(cdT); cdT = setInterval(() => { left--; cd.textContent = left; cd.style.setProperty('--p', (5 - left) * 20); if (left <= 0) { clearInterval(cdT); turn(1); } }, 1000);
     };
     autoB.addEventListener('click', () => { AUTO = !AUTO; try { localStorage.setItem('pf.autonext', AUTO ? '1' : '0'); } catch (e) { } autoUI(); if (!el.next.classList.contains('on')) return; if (AUTO) countdown(); else { clearInterval(cdT); el.next.classList.add('hold'); } });
     autoUI();
@@ -1400,13 +1277,13 @@
     $('.nx', ec).addEventListener('click', e => { e.stopPropagation(); jump(idx + 1); });
     ['play', 'seeking', 'emptied'].forEach(ev => V.addEventListener(ev, () => endcard(false)));
     const onEnded = () => {
-      if (reelOn()) return;   // 스토리식 쇼릴은 쇼릴이 넘김
       const m = tmod('ended'), n = BY[queue[idx + 1]];
       if (m === 3) { V.currentTime = 0; V.play().catch(() => { }); return; }
       if (MINI) { if ((m === 1 || (m === 2 && AUTO)) && n && kindOf(n) === 'video') miniGo(idx + 1); return; }
       if (m === 4) { endcard(true); return; }
-      if (!n || el.next.dataset.dismissed) { el.vw.classList.add('paused'); return; }
-      $('img', el.next).src = url(thumbOf(n, 'wide').src); $('b', el.next).textContent = n.title; el.next.classList.add('on');
+      const E = !MV && epsOf(cur), x = E && E[vi + 1];
+      if (!x && !n || el.next.dataset.dismissed) { el.vw.classList.add('paused'); return; }
+      $('img', el.next).src = url(x ? x.c : thumbOf(n, 'wide').src); $('b', el.next).textContent = x ? x.t : n.title; el.next.classList.add('on');
       if (m === 2 && !AUTO) { clearInterval(cdT); el.next.classList.add('hold'); return; }
       countdown();
     };
@@ -1560,7 +1437,7 @@
       el.vw.classList.remove('ended'); el.next.classList.remove('hold'); ambReset(); mvChip(); if (wantMV) mvStart(); wantMV = false; msSet(); muteIcon();
       [idx + 1, idx - 1].forEach(n => { const w = BY[queue[n]], p = w && posterOf(w); if (p) { const im = new Image(); im.decoding = 'async'; im.src = url(p); } });   // 앞뒤 작품 포스터를 미리(넘길 때 검은 화면 없이)
     };
-    return { open, close, reel: reelStart, seekOnce: t => { pendAt = +t || 0; } };
+    return { open, close, redraw: () => { if (cur && T.classList.contains('on') && BY[cur.id] !== cur) { cur = BY[cur.id]; words(cur); } }, seekOnce: t => { pendAt = +t || 0; } };
   })();
   window.Theater = Theater;
 
@@ -1578,10 +1455,10 @@
   /* ---------- 이력서: 목차(cvtoc 2 — 지금 읽는 절 진하게) · 프로필 쇼릴(cvreel 2 사진 아래 미니 · 3 사진 자리, 올렸을 때만) ---------- */
   const CV = $('.cv');
   if (CV) {   // 이력서: 성과·수상 옆 작품은 그 자리에서 재생되고 누르면 상영관
-    const L = $$('.pf3 a,.cvt', CV), q = [...new Set(L.map(a => a.dataset.w))].filter(i => BY[i]);
-    L.forEach(a => a.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey || !BY[a.dataset.w]) return; e.preventDefault(); Theater.open(a.dataset.w, { queue: q, autoplay: true, ...(+a.dataset.k ? { vi: +a.dataset.k } : {}) }); }));
+    const L = $$('.pf3 a,.cvt', CV), idOf = a => a.dataset.id || a.dataset.w, q = [...new Set(L.map(idOf))].filter(i => BY[i]);
+    L.forEach(a => a.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey || !BY[idOf(a)]) return; e.preventDefault(); Theater.open(idOf(a), { queue: q, autoplay: true, ...(+a.dataset.k ? { vi: +a.dataset.k } : {}) }); }));
     const run = () => {
-      const on = dm('stage') === 2 && !RM && !SAVE && Auto.on() && !document.hidden && !$('.theater.on');
+      const on = !RM && !SAVE && !document.hidden && !$('.theater.on');
       $$('.vz', CV).forEach(z => { const w = BY[z.dataset.v], v0 = $('video', z); if (!on || !w) { if (v0) v0.pause(); return; } if (v0) { v0.play().catch(() => { }); return; } const k = +z.dataset.k || 0, at = S.X[w.id].st[k].at, v = freshVideo(pickSmall(vidsOf(w)[k]), at, { loopTo: at }); z.append(v); v.play().catch(() => { }); });
     };
     setTimeout(run, 300); setInterval(run, 1200);
@@ -1596,29 +1473,6 @@
     };
     let tocRaf = 0; addEventListener('scroll', () => { cancelAnimationFrame(tocRaf); tocRaf = requestAnimationFrame(tocUpd); }, { passive: true }); tocUpd();
     new MutationObserver(tocUpd).observe(document.body, { attributes: true, attributeFilter: ['data-cvtoc'] });
-    const box = $('.cvr', CV), its = reelIds().map(id => BY[id]).map(w => ({ w, v: vidsOf(w)[0], s: segOf(w) })).filter(x => x.v);
-    if (box && its.length) {
-      const p0 = esc(url(posterOf(its[0].w)));   // 재생 전·자동 재생 꺼짐이면 첫 작품 그림(원비율 + 흐림 채움)
-      box.innerHTML = `<i class="bg" style="background-image:url('${p0}')"></i><img class="still" src="${p0}" alt="" loading="lazy"><span class="pl" aria-hidden="true">${ico('play', 'lg')}</span>`;
-      const bg = $('.bg', box), pl = $('.pl', box); let k = -1, cv = null, seen = false, hov = false, live = false;
-      const want = () => { const m = modN('cvreel'); return !EDIT && !RM && !SAVE && Auto.on() && !document.hidden && !$('.theater.on') && (m === 2 ? seen : m === 3 && hov); };
-      const next = () => {   // 하이라이트 구간을 차례로 — 다음 영상이 나오면 겹쳐 바꿈(빈 화면 없음)
-        k = (k + 1) % its.length; const it = its[k], v = freshVideo(pickSmall(it.v), it.s[0]), old = cv; cv = v; box.insertBefore(v, pl);
-        v.addEventListener('playing', () => { bg.style.backgroundImage = `url('${url(posterOf(it.w))}')`; if (old) { old.classList.remove('on'); setTimeout(() => killVideo(old), 500); } }, { once: true });
-        v.addEventListener('timeupdate', () => { if (v === cv && v.currentTime >= it.s[1] - .15) next(); });
-        v.addEventListener('ended', () => { if (v === cv) next(); });
-        v.addEventListener('error', () => { if (v === cv) setTimeout(next, 400); }, { once: true });
-        if (live) v.play().catch(() => { });
-      };
-      const sync = () => { const w = want(); box.classList.toggle('live', w); if (w === live) return; live = w; if (w) { if (cv) cv.play().catch(() => { }); else next(); } else if (cv) cv.pause(); };
-      new IntersectionObserver(es => { seen = es[0].isIntersecting; sync(); }, { threshold: .25 }).observe(box);
-      box.addEventListener('pointerenter', () => { hov = true; sync(); }); box.addEventListener('pointerleave', () => { hov = false; sync(); });
-      box.addEventListener('focus', () => { hov = true; sync(); }); box.addEventListener('blur', () => { hov = false; sync(); });
-      box.addEventListener('click', e => { e.preventDefault(); playReel(box); });
-      document.addEventListener('visibilitychange', sync); document.addEventListener('click', e => { if (e.target.closest('.aps')) setTimeout(sync, 0); });   // 미리보기 자동 재생 스위치(apswitch)
-      new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ['data-cvreel'] });
-      const TH = $('.theater'); if (TH) new MutationObserver(sync).observe(TH, { attributes: true, attributeFilter: ['class'] });
-    }
   }
 
   /* ---------- 찾기(P33): 초성 「ㅈㄹ」 · 한영 자판 오타 「tkwkdsla」 · 띄어쓰기 무시 · 0건이면 가장 가까운 결과(안내 문구 없이 결과만)
@@ -1743,9 +1597,9 @@
     const a = (k, v, txt) => `<a class="fl" href="works.html#${k}=${encodeURIComponent(v)}">${esc(txt)}</a>`;
     const theater = () => {
       const T = $('.theater'), d = T && $('.desc', T), w = T && BY[T.dataset.cur]; if (!d || !w || !on()) return; const v = V();
-      $$('.spec span', d).forEach(sp => { const k = sp.textContent.trim(), b = sp.nextElementSibling, arr = k === '툴' ? (w.tools || []) : k === '매체' ? (w.channels || []) : null;
+      $$('.spec span', d).forEach(sp => { const k = sp.textContent.trim(), b = sp.nextElementSibling, arr = k === '쓴 툴' ? (w.tools || []) : k === '매체' ? (w.channels || []) : null;
         if (!arr || !b || b.querySelector('a') || b.textContent !== arr.join(' · ')) return;
-        b.innerHTML = arr.map(x => { const y = k === '툴' ? toolOf(x, v) : v.c.has(x) ? x : ''; return y ? a(k === '툴' ? 'tool' : 'ch', y, x) : esc(x); }).join(' · '); });
+        b.innerHTML = arr.map(x => { const y = k === '쓴 툴' ? toolOf(x, v) : v.c.has(x) ? x : ''; return y ? a(k === '쓴 툴' ? 'tool' : 'ch', y, x) : esc(x); }).join(' · '); });
     };
     const split = s => { const o = []; let d = 0, c = ''; for (let i = 0; i < s.length; i++) { const ch = s[i]; if (ch === '(') d++; else if (ch === ')') d = Math.max(0, d - 1); if (!d && s.startsWith(' · ', i)) { o.push(c, ' · '); c = ''; i += 2; } else c += ch; } o.push(c); return o.filter(x => x !== ''); };
     const cv = () => $$('.cv table.skills td:not(.d)').forEach(td => {
@@ -1769,22 +1623,22 @@
 
   /* ---------- 시작: 그리기 → 딥링크 → 최신 데이터 확인(바뀌었으면 다시 그리기) ---------- */
   const renderAll = () => { renderHome(); };
-  window.PF = { S, setData, renderAll, renderHome, renderRows, applyDesign, Feat, cardHTML, segOf, feVideo, sigWide, posterOf, vidsOf, epsOf, url, esc, ico, KINDS, get BY() { return BY; }, get DATA() { return DATA; }, get MDATA() { return MDATA; }, isTool, Theater: window.Theater, find: Find.run, vwReady, views: w => { const x = viewsOf(w); return x && x.n >= VB_MIN ? `인스타그램 조회수 ${fmtViews(x.n)}회${x.c > 1 ? `(${x.c}편 합계)` : ''}` : ''; }, modal: Modal, rove: Rove, auto: Auto.on, snd: Snd, loud: Loud };
-  renderAll(); Auto.ui();
+  window.PF = { S, setData, renderAll, renderHome, renderRows, applyDesign, Feat, cardHTML, segOf, feVideo, sigWide, posterOf, vidsOf, epsOf, url, esc, ico, KINDS, t, kindT, own, subT, get BY() { return BY; }, get DATA() { return DATA; }, get MDATA() { return MDATA; }, isTool, Theater: window.Theater, find: Find.run, vwReady, views: w => { const x = viewsOf(w); return x && x.n >= vbMin() ? `인스타그램 조회수 ${fmtViews(x.n)}회${x.c > 1 ? `(${x.c}편 합계)` : ''}` : ''; }, modal: Modal, rove: Rove, auto: Auto.on, t, tt, snd: Snd, loud: Loud };
+  if (!EDIT) sayAll(); face((S.D.pick || {}).face); renderAll();
   if (!EDIT && ((performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {}).type === 'back_forward') { try { rowsRestore(JSON.parse(sessionStorage.getItem(ROWK) || 'null'), false); } catch (e) { } }   // P19 뒤로 오면 줄 가로 위치 그대로(세로는 브라우저가 복원)
   document.body.dataset.title = document.title;
   const qs = new URLSearchParams(location.search); const q = qs.get('w');
   if (q && BY[q]) Theater.open(q, { replace: true, queue: (isTool(BY[q]) ? DATA : MDATA).map(w => w.id), autoplay: true, ...(+qs.get('v') > 0 ? { vi: +qs.get('v') } : {}) });   // ?v=회차 번호(회차 카드 주소)
   if (q && BY[q] && +qs.get('t') > 0) Theater.seekOnce(+qs.get('t'));   // 공유 링크 「지금 장면부터」(?t=초)
-  if (qs.has('reel')) { const b = $('[data-reel]'); b && b.click(); }
   if (!EDIT) {
     const get = f => fetch(`data/${f}.json`, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
     Promise.all(['works', 'home', 'design', 'derived'].map(get)).then(([works, home, design, derived]) => {
       const fresh = { works, home, design, derived }; const cur = { works: S.all, home: S.H, design: S.D, derived: S.X };
       const changed = Object.keys(fresh).filter(k => fresh[k] && JSON.stringify(fresh[k]) !== JSON.stringify(cur[k]));
       if (!changed.length) return;
-      setData(fresh); if (changed.includes('design') && !previewing) applyDesign(S.D.pick);
-      if (changed.some(k => k !== 'design') && !document.querySelector('.theater.on')) { const st = rowsSnap(); renderAll(); rowsRestore(st, true); }   // P19 다시 그려도 줄 위치·포커스 그대로
+      if (previewing && fresh.design) fresh.design = { ...fresh.design, say: S.D.say };
+      setData(fresh); if (changed.includes('design') && !previewing) { applyDesign(S.D.pick); sayAll(); document.dispatchEvent(new CustomEvent('pf:say')); }
+      if (!document.querySelector('.theater.on')) { const st = rowsSnap(); renderAll(); rowsRestore(st, true); }   // P19 다시 그려도 줄 위치·포커스 그대로
     });
   }
   document.dispatchEvent(new CustomEvent('pf:ready'));

@@ -6,13 +6,14 @@
                        16:9 영상이면 assets/poster/<id>_w.jpg(16:9 카드용, media.poster_w)
                        그 외 비율이면 assets/poster/<id>.jpg(media.poster)
   home.<billboard|rep|rows> → data/home.json
+  design.<pick|say> → data/design.json (고르기 화면의 「고른 것 복사」. say 값 null = 처음 글로)
 반영 후 빌드까지 실행.
 """
 import json, re, sys, pathlib, subprocess
 REPO = pathlib.Path(__file__).resolve().parent.parent
 
 def patch_from(text):
-    m = re.search(r'```pf-edit\s*(\{.*?\})\s*```', text, re.S) or re.search(r'(\{"(?:works|home)".*\})', text, re.S)
+    m = re.search(r'```pf-edit\s*(\{.*?\})\s*```', text, re.S) or re.search(r'(\{"(?:works|home|design)".*\})', text, re.S)
     if not m: sys.exit('pf-edit 블록을 찾지 못함')
     return json.loads(m.group(1))
 
@@ -42,6 +43,15 @@ def main():
                 setp(w, k, v); log.append(f'{wid}: {k} = {v}')
     for k, v in (P.get('home') or {}).items():
         H[k] = v; log.append(f'home.{k} 변경')
+    if P.get('design'):
+        df = REPO / 'data/design.json'; D = json.loads(df.read_text(encoding='utf-8'))
+        for part in ('pick', 'say'):
+            for k, v in (P['design'].get(part) or {}).items():
+                D.setdefault(part, {})
+                if v is None: D[part].pop(k, None)
+                else: D[part][k] = v
+                log.append(f'design.{part}.{k} = {v}')
+        df.write_text(json.dumps(D, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     wf.write_text(json.dumps(W, ensure_ascii=False, indent=1), encoding='utf-8'); hf.write_text(json.dumps(H, ensure_ascii=False, indent=1), encoding='utf-8')
     print('\n'.join(log))
     subprocess.run([sys.executable, str(REPO / 'src/build.py')], check=True)

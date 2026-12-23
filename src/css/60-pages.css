@@ -28,17 +28,31 @@
 .cv table.skills td.d{color:var(--ink);font-weight:600;font-size:var(--t-body)}
 .cv details{margin-top:var(--s1)}.cv summary{cursor:pointer;font-size:var(--t-sm);color:var(--ink-2);padding:var(--s1) 0}
 .cv h3[id]{scroll-margin-top:calc(var(--nav-h) + var(--s3))}
-.cv .cvr,.cv .toc{display:none}   /* 프로필 쇼릴(cvreel)·목차(cvtoc) 자리 — 2·3을 고를 때만 보임 */
+.cv .toc{display:none}   /* 목차(cvtoc) 자리 — 2를 고를 때만 보임 */
 @media (max-width:760px){.cv td.d{width:calc(var(--u)*11)}.cv .idc img{width:calc(var(--u)*10);height:calc(var(--u)*13)}}
 @media print{.cv td{font-size:11px}}
 /* 넓은 화면(901px~): 사진·이름·연락처가 왼쪽에서 따라오고, 내용은 오른쪽 */
 @media (min-width:901px){
-  .cvw{max-width:calc(var(--u) * 150 + var(--gut) * 2)}
+  .cvw{max-width:var(--maxw)}
   .cvw > .cv{display:grid;grid-template-columns:calc(var(--u) * 32) minmax(0,1fr);column-gap:var(--s8);align-items:start}
   .cvw > .cv > *{grid-column:2}
   .cvw > .cv > .idc{grid-column:1;grid-row:1 / span 40;position:sticky;top:calc(var(--nav-h) + var(--s5));display:flex;flex-direction:column;align-items:flex-start;gap:var(--s2);margin:0}
-  .cvw .cv .idc img{width:calc(var(--u) * 20);height:auto;aspect-ratio:13 / 17}
+  .cvw .cv .idc img{width:calc(var(--u) * 20);height:auto;aspect-ratio:4/5}
   .cvw .cv .idc .jb{font-size:var(--t-body);line-height:1.45}
   .cvw .cv .idc :is(.em,.base){line-height:1.5}
 }
 
+
+/* 대표 성과 세 가지 · 줄 옆 작품 그림 */
+.cv .pf3{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2);margin-top:var(--s5)}
+.cv .pf3 a{display:block}
+.cv .pf3 .vz{position:relative;display:block;aspect-ratio:16/10;border-radius:var(--r);overflow:hidden;background:var(--frame)}
+.cv .pf3 .vz :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cv .pf3 .vz video{opacity:0;transition:opacity var(--d-half) linear}.cv .pf3 .vz video.on{opacity:1}
+.cv .pf3 b{display:block;color:var(--acc);font-size:var(--t-h);font-weight:700;letter-spacing:-.04em;line-height:1.1;margin-top:var(--s2)}
+.cv .pf3 .t{display:block;font-weight:600;margin-top:var(--s05);line-height:1.45}
+.cv .pf3 .s{display:block;font-size:var(--t-sm);color:var(--ink-2);margin-top:2px;line-height:1.5}
+.cv .cvt{float:right;width:calc(var(--u)*13);margin-left:var(--s2)}
+.cv .cvt img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--s05);transition:opacity var(--d-micro)}
+.cv .cvt:hover img{opacity:.8}
+.cv .pz{margin-left:var(--s05)}
