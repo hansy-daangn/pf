@@ -4,7 +4,8 @@
   "videos": [
    "declutter_Fin_H_1920x1080.mp4",
    "declutter_Fin_V_1080x1920.mp4",
-   "declutter_Fin_F_1080x1080.mp4"
+   "declutter_Fin_F_1080x1080.mp4",
+   "declutter_Fin_3-4.mp4"
   ]
  },
  "cr_instantbuy": {
@@ -31,7 +32,8 @@
  "bakery-vlog": {
   "videos": [
    "",
-   "video_LocalAds_aivlogBakery_1920x1080_2611_1.mp4"
+   "video_LocalAds_aivlogBakery_1920x1080_2611_1.mp4",
+   "video_LocalAds_aivlogBakery_1080x1080_2611.mp4"
   ]
  },
  "local-runners-teaser": {
@@ -55,15 +57,15 @@
  "mg_keyword_chuseok": {
   "videos": [
    "maugrowth_fleamarket_keyword-chuseok_1080x1920_2609__1_.mp4",
-   "maugrowth_fleamarket_keyword-chuseok_1080x1920_2609__2_.mp4",
-   "maugrowth_fleamarket_keyword-chuseok_1920x1080_2609__1_.mp4"
+   "maugrowth_fleamarket_keyword-chuseok_1920x1080_2609__1_.mp4",
+   "maugrowth_fleamarket_keyword-chuseok_1080x1080_2609.mp4"
   ]
  },
  "td_raffle_v": {
   "videos": [
    "Dec.Raffle_1920x1080.mp4",
    "Dec.Raffle_1080x1920.mp4",
-   ""
+   "Dec.Raffle_1920x1920.mp4"
   ]
  },
  "mg_ars": {
@@ -80,27 +82,292 @@
  },
  "ai_closet1": {
   "videos": [
-   "",
-   "maugrowth_always_closet2_1080x1920_2603_1.mp4",
-   "maugrowth_always_closet2_1920x1080_2603_1.mp4",
-   "maugrowth_always_closet2_1080x1080_2603_1.mp4"
+   "maugrowth_always_closet1_1080x1920_2603.mp4",
+   "maugrowth_always_closet1_1920x1080_2603.mp4",
+   "maugrowth_always_closet1_1080x1080_2603.mp4"
   ]
  },
  "mg_rent1": {
   "videos": [
    "video_realty_RentPromo1_1080x1920_2601_1.mp4",
    "video_realty_RentPromo1_1920x1080_2601_1.mp4",
-   "video_realty_RentPromo1_1080x1080_2601_1.mp4",
+   "video_realty_RentPromo1_1080x1080_2601_1.mp4"
+  ]
+ },
+ "sf_bogum": {
+  "videos": [
+   "박보검닮은사장님_0602.피부보정_1.mp4"
+  ]
+ },
+ "td_godaangn": {
+  "videos": [
+   "maugrowth_goDaangn_1080x1920.mp4",
+   "maugrowth_goDaangn_1920x1080.mp4",
+   "maugrowth_goDaangn_1080x1080.mp4"
+  ]
+ },
+ "sf_10000walk": {
+  "videos": [
+   "maugrowth_10000walk_1080x1920.mp4",
+   "maugrowth_10000walk_1920x1080.mp4",
+   "maugrowth_10000walk_1080x1080.mp4"
+  ]
+ },
+ "mg_ahnabada": {
+  "videos": [
+   "maugrowth_AhNaBaDaan_1080x1920.mp4",
+   "maugrowth_AhNaBaDaan_1920x1080.mp4",
+   "maugrowth_AhNaBaDaan_1080x1080.mp4"
+  ]
+ },
+ "ai_article": {
+  "videos": [
+   "maugrowth_multipleArticleAI_1080x1920.mp4",
+   "maugrowth_multipleArticleAI_1920x1080.mp4",
+   "maugrowth_multipleArticleAI_1080x1080.mp4"
+  ]
+ },
+ "td_mapwalk": {
+  "videos": [
+   "maugrowth_MapWalkDaangn_9-16.mp4",
+   "maugrowth_MapWalkDaangn_16-9.mp4",
+   "maugrowth_MapWalkDaangn_1-1.mp4"
+  ]
+ },
+ "td_nintendo": {
+  "videos": [
+   "video_jobs_newyearBogum_1080x1920_2602.mp4",
+   "video_jobs_newyearBogum_1920x1080_2602.mp4",
+   "video_jobs_newyearBogum_1080x1080_2602.mp4"
+  ]
+ },
+ "mg_jobs_spring": {
+  "videos": [
+   "0224_jobs_spring.Promo_1080x1920.mp4",
+   "0224_jobs_spring.Promo_1920x1080.mp4",
+   "0224_jobs_spring.Promo_1080x1080.mp4"
+  ]
+ },
+ "mg_simbatdan2": {
+  "videos": [
+   "Simbatdan-NO_intro-1080x1920.mp4",
+   "Simbatdan-NO_intro-1920x1080.mp4",
+   "Simbatdan-NO_intro-1080x1080.mp4"
+  ]
+ },
+ "mg_simbatdan": {
+  "videos": [
+   "Simbatdan-intro-1080x1920.mp4",
+   "Simbatdan-intro-1920x1080.mp4",
+   "Simbatdan-intro-1080x1080.mp4"
+  ]
+ },
+ "ai_closet2": {
+  "videos": [
+   "maugrowth_always_closet2_1080x1920_2603_1.mp4",
+   "maugrowth_always_closet2_1920x1080_2603_1.mp4",
+   "maugrowth_always_closet2_1080x1080_2603_1.mp4"
+  ]
+ },
+ "mg_rent2": {
+  "videos": [
    "video_realty_RentPromo2_1080x1920_2601_1.mp4",
    "video_realty_RentPromo2_1920x1080_2601_1.mp4",
    "video_realty_RentPromo2_1080x1080_2601_1.mp4"
   ]
  },
- "sf_bogum": {
+ "mg_rent3": {
   "videos": [
-   "박보검닮은사장님_0602.피부보정_1.mp4",
-   "박보검 온드6_1.mp4",
+   "0213_realty_26promotion3.mp4"
+  ]
+ },
+ "td_pickup2": {
+  "videos": [
+   "PickUpMonthly_2603_intro_1080x1920_fix.mp4",
+   "PickUpMonthly_2603_intro_1920x1080.mp4",
+   "PickUpMonthly_2603_intro_1080x1080.mp4"
+  ]
+ },
+ "sf_walk_real": {
+  "videos": [
+   "maugrowth_Manboki_REAL_1080x1920.mp4"
+  ]
+ },
+ "sf_walk_photo": {
+  "videos": [
+   "maugrowth_Manboki_PHOTOZONE_1080x1920.mp4"
+  ]
+ },
+ "kw_newyear": {
+  "videos": [
+   "keywordNewyear_1080x1920.mp4",
+   "keywordNewyear_1920x1080.mp4",
+   "keywordNewyear_1080x1080.mp4"
+  ]
+ },
+ "kw_fall": {
+  "videos": [
+   "kwFall_1080x1920.mp4",
+   "kwFall_1920x1080_3.mp4",
+   "kwFall_1080x1080.mp4"
+  ]
+ },
+ "kw_summer": {
+  "videos": [
+   "kwSummer_1080x1920.mp4",
+   "kwSummer_1920x1080.mp4",
+   "kwSummer_1080x1080.mp4"
+  ]
+ },
+ "mg_keyword_spring": {
+  "videos": [
+   "keywordSpring_1080x1920.mp4",
+   "keywordSpring_1920x1080.mp4",
+   "keywordSpring_1080x1080.mp4"
+  ]
+ },
+ "mg_keyword_chuseok2": {
+  "videos": [
+   "maugrowth_fleamarket_keyword-chuseok_1080x1920_2609__2_.mp4"
+  ]
+ },
+ "cr_10y_moim": {
+  "videos": [
+   "10y_모임_A.mp4",
+   ""
+  ]
+ },
+ "cr_10y_jeju2": {
+  "videos": [
+   "10y_알바_B.mp4",
+   ""
+  ]
+ },
+ "cr_10y_jeju": {
+  "videos": [
+   "10y_알바_A.mp4",
+   ""
+  ]
+ },
+ "cr_10y_kid": {
+  "videos": [
+   "10y_중고거래_A.mp4",
+   ""
+  ]
+ },
+ "cr_10y_move": {
+  "videos": [
+   "10y_중고거래_B.mp4",
+   ""
+  ]
+ },
+ "cr_10y": {
+  "videos": [
+   "10y_중고거래_C.mp4",
+   ""
+  ]
+ },
+ "sf_bogum_inter": {
+  "videos": [
    "부캐인터뷰_v인앱 스토리_1.mp4"
+  ]
+ },
+ "sf_bogum_review": {
+  "videos": [
+   "박보검 온드6_1.mp4"
+  ]
+ },
+ "jj_owner": {
+  "videos": [
+   "vari_사장님_공감모먼트_세로.mp4",
+   "vari_사장님_공감모먼트_정방.mp4"
+  ]
+ },
+ "jj_ad": {
+  "videos": [
+   "vari_사장님_광고_세로.mp4",
+   "vari_사장님_광고.mp4"
+  ]
+ },
+ "jj_regular": {
+  "videos": [
+   "vari_유저향_단골_세로_A.mp4",
+   "vari_유저향_단골_정방.mp4"
+  ]
+ },
+ "jj_review": {
+  "videos": [
+   "vari_유저향_후기_세로_A.mp4",
+   "vari_유저향_후기_정방.mp4"
+  ]
+ },
+ "jj_short1": {
+  "videos": [
+   "owned_vari_E1_0617.mp4"
+  ]
+ },
+ "jj_short2": {
+  "videos": [
+   "owned_vari_E2_0617.mp4"
+  ]
+ },
+ "jj_short3": {
+  "videos": [
+   "owned_vari_E3_0617.mp4"
+  ]
+ },
+ "jj_tease": {
+  "videos": [
+   "모델 티징 이벤트.mp4"
+  ]
+ },
+ "jj_open": {
+  "videos": [
+   "모델 오픈.mp4"
+  ]
+ },
+ "mo_bogum4": {
+  "videos": [
+   "video_maugrowth_bogum.img2vdo_1080x1920_2513.mp4",
+   "video_maugrowth_bogum.img2vdo_1920x1080_2513.mp4",
+   "video_maugrowth_bogum.img2vdo_1080x1080_2512.mp4"
+  ]
+ },
+ "sf_bug": {
+  "videos": [
+   "maugrowth_job_bugKiller_v2_1080x1920.mp4",
+   "maugrowth_job_bugKiller_v2_1920x1080.mp4",
+   "maugrowth_job_bugKiller_v2_1920x1920.mp4"
+  ]
+ },
+ "sf_com1": {
+  "videos": [
+   "com_10102_알바_강아지.mp4"
+  ]
+ },
+ "sf_com2": {
+  "videos": [
+   "com_102_알바_식물.mp4"
+  ]
+ },
+ "sf_com3": {
+  "videos": [
+   "com_201_부동산.mp4"
+  ]
+ },
+ "sf_com4": {
+  "videos": [
+   "com_202_부동산.mp4"
+  ]
+ },
+ "sf_com5": {
+  "videos": [
+   "com_301_중고거래.mp4"
+  ]
+ },
+ "sf_com6": {
+  "videos": [
+   "com_30202_중고거래.mp4"
   ]
  }
 }

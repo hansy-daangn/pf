@@ -43,13 +43,13 @@
    "id": "r-personal"
   }
  ],
- "_help": "billboard=피처드 순서, rep=대표 작업 순서(repTitle=줄 이름, repHidden=숨김), rows=홈 재생목록(title·ids 또는 kind, hidden=숨김). 도구(group tools)는 홈·작업 탭에 안 나옴. 편집은 /edit/에서. decks=홈 캠페인 묶음(v2, 순서대로 · size l=맨 위 크게 · cards: w 작품 id, v 영상 번호, t 이름, at 표지로 쓸 초, sx 표지를 오른쪽으로 미는 %). 3편 이상일 때만 묶음(찐당근만 예외). 묶음에 안 든 billboard 작품은 「대표 작업」에 크게 나옴. ch=작업·도구 탭 「넘겨 보기」의 순서([묶음 이름, 작품 id들]). 빠진 새 작품은 맨 뒤 「더 보기」에 자동으로 붙음.",
+ "_help": "billboard=피처드 순서, rep=대표 작업 순서(repTitle=줄 이름, repHidden=숨김), rows=홈 재생목록(title·ids 또는 kind, hidden=숨김). 도구(group tools)는 홈·작업 탭에 안 나옴. 편집은 /edit/에서. decks=홈 캠페인 묶음(v2, 순서대로 · size l=맨 위 크게 · cards: w 작품 id, v 영상 번호, t 이름, at 표지로 쓸 초, sx 표지를 오른쪽으로 미는 %). 3편 이상일 때만 묶음(찐당근만 예외). 묶음에 안 든 billboard 작품은 「대표 작업」에 크게 나옴. gal=작업·도구 탭 썸네일 순서(works: [묶음 이름, 작품 id들], tools: 도구 id들). make=홈 빵집 구역. more=홈 「다른 작업」에 보일 작품과 순서(나머지는 작업 탭에서)",
  "decks": [
   {
    "id": "jjin",
    "size": "l",
    "title": "찐당근 캠페인",
-   "one": "이웃은 진짜 가게를 알아보는 법. 동네 가게 후기와 단골을 알린 3D 모션 광고",
+   "one": "후기·단골 이벤트는 설명할수록 안 봅니다. 규칙 대신 국밥집 단골의 한마디부터 들려주는 3D 마을을 지었습니다",
    "cards": [
     {
      "w": "td_review2605",
@@ -61,20 +61,21 @@
      "w": "mg_bizreview",
      "v": 0,
      "t": "단골 지원금 편",
-     "at": 15.8,
+     "at": 0.9,
      "sx": 24
     }
    ],
    "win": [
     "약 1/3",
-    "같은 캠페인 다른 소재 평균과 비교한 후기 작성 1건당 비용. Google 5·6월 합산"
-   ]
+    "후기 작성 1건당 비용. 단골맺기는 약 1/5. 같은 캠페인 다른 소재 평균과 비교, Google 5·6월 3D 세트 합산"
+   ],
+   "flip": true
   },
   {
    "id": "open",
    "size": "l",
    "title": "개업 패키지 캠페인",
-   "one": "「장사, 처음엔 다 그래」 자리 잡은 사장님이 처음 장사하던 나에게 거는 전화 한 통",
+   "one": "창업 초보에게 광고는 뒷전입니다. 그래서 가게 자랑 대신, 자리 잡은 사장님이 처음 장사하던 나에게 거는 전화를 담았습니다",
    "cards": [
     {
      "w": "biz-interview",
@@ -105,7 +106,7 @@
   {
    "id": "nayeon",
    "title": "나연 생일파티 모임",
-   "one": "TWICE 나연과 함께한 당근모임 캠페인. 티저부터 현장 스케치까지",
+   "one": "모임을 모르는 팬도 응모하도록, 티저에서 응모 안내와 현장까지 이어 만들었습니다",
    "cards": [
     {
      "w": "nayeon-campaign",
@@ -121,7 +122,7 @@
     },
     {
      "w": "nayeon-campaign",
-     "v": 3,
+     "v": 2,
      "t": "현장 스케치",
      "at": 45
     }
@@ -130,7 +131,7 @@
   {
    "id": "bogum",
    "title": "박보검 닮은 카페 사장님",
-   "one": "카페 사장님을 주인공으로 한 실사 숏폼",
+   "one": "광고 같으면 넘기니까, 이미 찍어 둔 촬영본에서 「닮은꼴 사장님」 이야기부터 꺼냈습니다",
    "cards": [
     {
      "w": "sf_bogum",
@@ -139,14 +140,14 @@
      "at": 7.5
     },
     {
-     "w": "sf_bogum",
-     "v": 1,
+     "w": "sf_bogum_review",
+     "v": 0,
      "t": "후기 손님 청음회",
      "at": 2.5
     },
     {
-     "w": "sf_bogum",
-     "v": 2,
+     "w": "sf_bogum_inter",
+     "v": 0,
      "t": "부캐 인터뷰",
      "at": 64.6
     }
@@ -155,12 +156,12 @@
   {
    "id": "keyword",
    "title": "당근가 키워드",
-   "one": "익스프레션 템플릿 하나로 시즌마다 바꿔 만든 모션 광고",
+   "one": "시즌마다 영상을 새로 만들었습니다. 매물·가격·색만 바꾸면 다음 시즌판이 나오는 템플릿으로 바꿨습니다",
    "cards": [
     {
      "w": "mg_keyword_spring",
      "v": 0,
-     "t": "봄 중고거래",
+     "t": "봄 인기매물",
      "at": 1.6
     },
     {
@@ -170,127 +171,209 @@
      "at": 1.7
     },
     {
+     "w": "kw_newyear",
+     "v": 0,
+     "t": "설날 인기매물",
+     "at": 1.8
+    },
+    {
      "w": "cr_instantbuy",
      "v": 1,
      "t": "바로구매",
      "at": 1.7
     },
     {
-     "w": "mg_keyword_spring",
-     "v": 2,
+     "w": "kw_fall",
+     "v": 0,
      "t": "가을 필수템",
-     "at": 1.2
+     "at": 2.3
+    },
+    {
+     "w": "kw_summer",
+     "v": 0,
+     "t": "여름 필수템",
+     "at": 2.3
     }
+   ],
+   "win": [
+    "약 2배",
+    "봄 1:1 영상 완주율. 같은 매체·기간 영상 평균과 비교"
    ]
   },
   {
    "id": "10y",
    "title": "당근을 만나고 달라진 일상",
-   "one": "당근 10주년. 중고거래·알바·모임으로 달라진 이웃의 이야기",
+   "one": "브랜드 인터뷰를 중고거래·알바·모임 이야기로 나눠 다시 편집했습니다. 여섯 편을 규격별 영상 24개로 냈습니다",
    "cards": [
     {
      "w": "cr_10y",
      "v": 0,
      "t": "중고거래 · 드럼",
-     "at": 5
+     "at": 28.5
     },
     {
-     "w": "cr_10y",
-     "v": 1,
+     "w": "cr_10y_move",
+     "v": 0,
      "t": "중고거래 · 이사 정리",
      "at": 18
     },
     {
-     "w": "cr_10y",
-     "v": 2,
+     "w": "cr_10y_kid",
+     "v": 0,
      "t": "중고거래 · 아이 준비물",
      "at": 12.4
     },
     {
-     "w": "cr_10y",
-     "v": 3,
+     "w": "cr_10y_jeju",
+     "v": 0,
      "t": "알바 · 제주",
      "at": 14.4
     },
     {
-     "w": "cr_10y",
-     "v": 4,
+     "w": "cr_10y_jeju2",
+     "v": 0,
      "t": "알바 · 제주 짧은 버전",
      "at": 16.8
     },
     {
-     "w": "cr_10y",
-     "v": 5,
+     "w": "cr_10y_moim",
+     "v": 0,
      "t": "모임",
      "at": 2.9
     }
+   ],
+   "win": [
+    "상위 약 1.5%",
+    "영상 2종. 같은 기간 같은 매체에 나간 전체 영상 중"
    ]
   }
  ],
- "ch": {
+ "gal": {
   "works": [
    [
     "대표 작업",
     [
      "td_review2605",
-     "biz-interview",
      "bakery-vlog",
      "td_declutter",
      "mg_bizreview",
      "local-runners-teaser",
-     "top3_subliminal",
-     "mg_keyword_spring"
+     "biz-interview"
+    ]
+   ],
+   [
+    "찐당근 캠페인",
+    [
+     "jj_review",
+     "jj_regular",
+     "jj_owner",
+     "jj_ad",
+     "jj_tease",
+     "jj_open",
+     "jj_short1",
+     "jj_short2",
+     "jj_short3",
+     "mg_ars",
+     "sf_bogum",
+     "sf_bogum_review",
+     "sf_bogum_inter"
     ]
    ],
    [
     "3D",
     [
      "td_raffle_v",
-     "td_pickup",
+     "td_mapwalk",
      "td_nintendo",
-     "td_mapwalk"
+     "td_pickup",
+     "td_pickup2"
     ]
    ],
    [
     "모션",
     [
-     "cr_10y",
-     "cr_instantbuy",
-     "mg_keyword_chuseok",
      "td_godaangn",
-     "mg_rent1",
      "ai_closet1",
+     "ai_closet2",
+     "mg_rent1",
+     "mg_rent2",
+     "mg_rent3",
      "sf_10000walk",
      "ai_article",
      "mg_ahnabada",
      "mg_simbatdan",
-     "mg_jobs_spring"
+     "mg_simbatdan2",
+     "mg_jobs_spring",
+     "mo_bogum4"
     ]
    ],
    [
-    "온드 · AI",
+    "당근가 키워드 템플릿",
+    [
+     "mg_keyword_spring",
+     "mg_keyword_chuseok",
+     "mg_keyword_chuseok2",
+     "kw_newyear",
+     "cr_instantbuy",
+     "kw_fall",
+     "kw_fall15",
+     "kw_fall_job",
+     "kw_summer"
+    ]
+   ],
+   [
+    "10주년 캠페인",
+    [
+     "cr_10y",
+     "cr_10y_move",
+     "cr_10y_kid",
+     "cr_10y_jeju",
+     "cr_10y_jeju2",
+     "cr_10y_moim"
+    ]
+   ],
+   [
+    "숏폼",
     [
      "nayeon-campaign",
-     "sf_bogum",
      "local-runners-boosting",
-     "mg_ars",
-     "sf_bizjul"
+     "sf_bizjul",
+     "sf_bug",
+     "sf_walk_real",
+     "sf_walk_photo",
+     "sf_com1",
+     "sf_com2",
+     "sf_com3",
+     "sf_com4",
+     "sf_com5",
+     "sf_com6"
     ]
    ],
    [
     "이미지",
     [
      "mg_laptop",
+     "mg_laptop2",
+     "mg_laptop3",
+     "mg_laptop4",
      "cr_keyword_images",
+     "cr_keyword_img2",
+     "ai_closet_img1",
+     "ai_closet_img2",
+     "mg_jobs_img1",
+     "mg_jobs_img2",
+     "sf_walk_img",
+     "td_pickup_mar",
+     "mg_rent_img",
      "mg_group_community"
     ]
    ],
    [
     "개인 작업",
     [
+     "top3_subliminal",
      "top3_eyetrace",
      "top3_metaphor",
-     "mg_charge",
      "fusion_paper",
      "fusion_datagarden"
     ]
@@ -298,19 +381,88 @@
   ],
   "tools": [
    "previz-studio",
-   "creativereporter",
+   "shopbuilder",
+   "aicast",
    "karrotfield",
-   "hf-unlimited-runner",
-   "creativenamer",
-   "runner-prompt-studio",
-   "eff_ae_c4d",
-   "itempalette",
-   "promptlibrary"
+   "creativereporter",
+   "creativenamer"
   ]
  },
  "make": {
   "w": "bakery-vlog",
-  "title": "빵집을 3D로 먼저 짓고, 그 구도대로 AI 영상을 뽑았습니다",
-  "one": "사장님 셀프캠 광고. 좌우로 움직이면 13장면의 3D 구도와 완성 컷이 비교됩니다"
- }
+  "title": "AI로 찍으면 장면마다 다른 가게가 나옵니다",
+  "one": "사장님 셀프캠 광고는 가짜 티가 나는 순간 끝납니다. 그래서 빵집을 3D로 먼저 지어 카메라 자리를 정하고, 사장님은 캐릭터 시트로 고정했습니다. 이 방법으로 29초 광고 13장면을 같은 가게로 이었습니다.",
+  "a": [
+   "3D 없이, 같은 자리 세 번",
+   "창문도 싱크대도 매번 옮겨 갑니다"
+  ],
+  "b": [
+   "3D로 지은 뒤, 같은 자리 세 번",
+   "열 개 구도를 세 번씩, 서른 번 모두 같은 자리"
+  ],
+  "sc": [
+   {
+    "t": "손님 맞는 홀",
+    "pv": "M2",
+    "im": "M2",
+    "at": [
+     9.95,
+     13.4
+    ]
+   },
+   {
+    "t": "반죽 분할",
+    "pv": "K1",
+    "im": "K1",
+    "at": [
+     5.42,
+     6.6
+    ]
+   },
+   {
+    "t": "둥글리기",
+    "pv": "K2",
+    "im": "K2",
+    "at": [
+     6.72,
+     7.62
+    ]
+   },
+   {
+    "t": "소금 뿌리기",
+    "pv": "K8",
+    "im": "K8",
+    "at": [
+     16.92,
+     17.95
+    ]
+   },
+   {
+    "t": "타르트 채우기",
+    "pv": "K9",
+    "im": "K9",
+    "at": [
+     19.58,
+     20.85
+    ]
+   }
+  ]
+ },
+ "more": [
+  "td_raffle_v",
+  "td_godaangn",
+  "td_nintendo",
+  "td_mapwalk",
+  "sf_bizjul",
+  "td_pickup",
+  "mg_rent1",
+  "ai_closet1",
+  "sf_10000walk",
+  "mg_rent3",
+  "sf_walk_real",
+  "sf_bug",
+  "mg_ahnabada",
+  "mg_simbatdan",
+  "ai_article"
+ ]
 }

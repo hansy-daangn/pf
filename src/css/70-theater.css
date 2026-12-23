@@ -55,7 +55,7 @@
 .theater .panel .lead{font-size:var(--t-h);font-weight:500;line-height:1.4;margin-bottom:var(--s2);letter-spacing:-.01em}
 .theater .panel h5{font-size:var(--t-micro);color:var(--ink-2);margin:var(--s2) 0 var(--s05);font-weight:600}
 .theater .ext{display:flex;gap:var(--s1);flex-wrap:wrap;margin-top:var(--s2)}
-.theater.idle .top,.theater.idle .ctl,.theater.idle .meta{opacity:0;pointer-events:none}
+.theater.idle .top,.theater.idle .ctl{opacity:0;pointer-events:none}
 .theater.idle{cursor:none}
 
 /* ---- 재생 코어(T1) 바로 반영 — 진행 바 장면 미리보기(P15) · 소리·속도 잠깐 표시 · 단축키 표 · 전체 화면 = 무대 전체(P16) · 새 버튼은 기본 숨김(B 모듈이 켬) ---- */

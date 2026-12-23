@@ -34,7 +34,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .btn.sm{font-size:var(--t-micro);min-height:var(--s3);padding:var(--s05) var(--s2)}
 @media (max-width:760px){.nav .in{grid-template-columns:auto 1fr auto}.nav .lg small{display:none}.nav .tabs{gap:var(--s2);font-size:var(--t-micro)}.nav .cta .btn span{display:none}}
 
-main{padding-top:var(--nav-h);animation:pagein calc(var(--dur)*1.5) var(--ease) both}
+main{padding-top:var(--nav-h);animation:pagein calc(var(--dur)*1.5) var(--ease) backwards}
 @keyframes pagein{from{opacity:0;transform:translateY(var(--s1))}to{opacity:1;transform:none}}
 #main:focus{outline:0}
 

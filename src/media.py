@@ -64,7 +64,14 @@ def main():
         for i, name in enumerate(spec.get('videos') or []):
             if not name: continue
             src = MASTERS / name
-            if not src.exists(): log.append(f'{wid}: 원본 없음 {name}'); continue
+            if not src.exists():   # 원본이 없어도 이미 만든 파일이 있으면 그 값으로 채움
+                p = REPO / 'assets' / 'v' / f"{wid if i == 0 else f'{wid}-{i + 1}'}.mp4"
+                if p.exists() and i < len(vids) and not vids[i].get('hd'):
+                    hi = probe(p); vids[i].update(hd=str(p.relative_to(REPO)), w=hi['w'], h=hi['h'], dur=round(hi['dur'], 2)); q = p.with_suffix('.sd.mp4')
+                    if q.exists(): vids[i]['sd'] = str(q.relative_to(REPO))
+                    log.append(f'{wid}#{i + 1}: 만든 파일 그대로')
+                else: log.append(f'{wid}: 원본 없음 {name}')
+                continue
             while len(vids) <= i: vids.append({'label': '영상'})
             v = vids[i]; stem = wid if i == 0 else f'{wid}-{i + 1}'
             hd = REPO / 'assets' / 'v' / f'{stem}.mp4'; sd = REPO / 'assets' / 'v' / f'{stem}.sd.mp4'

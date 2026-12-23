@@ -132,30 +132,14 @@ AI_SUB = [
 
 # ---------------------------------------------------------------- 템플릿·도구
 TOOLS = [
-    dict(id='t-runner', shot='runner-prompt-studio', title='러너 프롬프트 스튜디오',
-         lead='라운드마다 쌓인 원칙을 규칙 엔진으로 굳혔습니다. 축을 고르면 프롬프트가 조립되고 빠진 원칙을 바로 표시합니다.',
-         facts=['엔진 3 · 기법 28 · 장소 11', '원칙 15항목 자동 검사', '카메라 높이·앵글·렌즈 등 10축 독립 선택'],
-         href=P + 'demos/runner-prompt-studio/', cta='체험판 열기'),
     dict(id='t-kf', shot='kf-live', title='KarrotField — 사내 AI 생성 서비스',
          lead='API 공용 키 하나를 팀이 나눠 쓰고 쓴 만큼만 내는 구조. 힉스필드와 같은 화면, 슬랙 봇, Claude 대화로 이미지·영상을 만듭니다.',
          facts=['착수 2일 만에 사내 시험 공개', '캐릭터 프리셋 36종 · 워크플로 84개', '같은 조건이면 더 싼 API로 자동 배정'],
          href=P + 'demos/kf-live/', cta='체험판 열기'),
-    dict(id='t-aipp', shot='aipp-board', title='2D 페르소나 → 3D 토이 피규어 양산 체계',
-         lead='판정 기준과 금지 어휘를 상시 명령으로 고정했습니다. 생성과 1차 채점은 Claude 에이전트가, 최종 판정은 검토 보드에서 직접 했습니다.',
-         facts=['라운드 기록 R1~R57', '본생산 7라운드 60장', '상시 명령 대장 v1~v7'],
-         href=P + 'demos/aipp-board/', cta='검토 보드 열기'),
-    dict(id='t-hf', shot='hf-workspace', title='HF Unlimited Runner',
-         lead='프롬프트를 클라우드 대기열에 넣으면 크롬 확장이 생성하고 라운드 폴더로 정리합니다. 결과를 평가하면 다음 라운드로 이어집니다.',
-         facts=['유료 크레딧 소모 0', '대기열 첫 라운드 8/8 성공', 'Claude 커넥터 도구 15개'],
-         href=P + 'demos/hf-workspace/', cta='작업공간 열기'),
     dict(id='t-previz', shot='bakery-previz', title='3D 구도실',
          lead='생성 전에 카메라 높이·렌즈·동선을 브라우저에서 먼저 잡습니다. 공간은 3D가 책임지고 AI는 표면만 칠합니다.',
          facts=['실제 빵집 브이로그 101장 구도 분석', '저장하면 스틸 · 구도 문장 · 첨부 사진이 한 시트로', '프리비즈 → 실사 변환 레시피로 정리'],
          href=P + 'demos/bakery-previz/', cta='구도실 열기'),
-    dict(id='t-pl', shot='promptlibrary-studio', title='PromptLibrary',
-         lead='프롬프트를 붙여넣으면 단어로 나눠 한글 번역과 함께 저장하고, 권장 순서로 다시 조립합니다.',
-         facts=['기본 단어 678개 · 8분류', '이미지용 · 영상용 프롬프트 빌더', '설치형 웹앱'],
-         href=P + 'tools.html?w=promptlibrary', cta='도구 탭에서 보기'),
 ]
 
 # ---------------------------------------------------------------- 인터뷰 시리즈
@@ -354,7 +338,7 @@ def build():
     eps = ''.join(
         f'<button class="ep{" on" if v is first else ""}" type="button" data-src="{v.get("sd") or v["hd"]}" data-poster="{P}assets/naver/{v["vid"]}.jpg" '
         f'data-name="{e(EP_NAME[v["vid"]])}<small>{e(v["label"].split(" — ")[-1])}</small>" aria-label="{e(v["label"])}">'
-        f'<img src="{P}assets/naver/{v["vid"]}.jpg" alt=""><span>{VIEWS[v["vid"]]}</span></button>' for v in vids)
+        f'<img src="{P}assets/naver/{v["vid"]}.jpg" alt=""><span>{VIEWS[v["vid"]]}</span></button>' for v in vids if v['vid'] in EP_NAME)
     pipe = ''.join(f'<li><div><b>{e(a)}</b><span>{e(b)}</span></div></li>' for a, b in PIPE)
     o.append(f'''<section id="series"><div class="wrap"><div class="sh"><div class="no">04</div><div><h2>대규모 영상 — 촬영 준비부터 공개까지</h2><p>AI가 아닌 실사 시리즈입니다. 긴 제작 과정을 처음부터 끝까지 맡은 경험으로 넣었습니다.</p></div></div>
 <div class="series"><div><div class="ph"><video id="ep-player" class="v" data-auto muted loop playsinline preload="none" poster="{P}assets/naver/{first['vid']}.jpg" src="{first.get('sd') or first['hd']}" width="1080" height="1920"></video><button class="snd" type="button">소리 켜기</button></div>
