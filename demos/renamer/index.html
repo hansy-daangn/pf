@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Renamer</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="pretendard.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <h1>Renamer</h1>
+  <nav aria-label="화면">
+    <button type="button" data-view="main">이름</button>
+    <button type="button" data-view="rules">규칙</button>
+  </nav>
+</header>
+
+<section class="name" aria-label="완성된 파일명">
+  <p class="big" id="big"></p>
+  <div class="acts">
+    <button type="button" class="btn" id="copy"><span>이름 복사</span><span aria-hidden="true">복사했어요</span></button>
+    <p class="msg" id="msg" role="status"></p>
+  </div>
+</section>
+
+<main id="main">
+  <section class="slots" id="slots" aria-label="조각 고르기"></section>
+  <div class="low">
+    <section class="check" aria-labelledby="ck-h">
+      <h2 id="ck-h">이름 검사</h2>
+      <div class="line">
+        <input id="paste" type="text" autocomplete="off" spellcheck="false" aria-label="검사할 파일명" placeholder="파일명을 붙여 넣으세요">
+        <button type="button" class="btn sub" id="fix">고쳐서 위에 넣기</button>
+      </div>
+      <div id="result" aria-live="polite"></div>
+    </section>
+    <section class="files" aria-labelledby="fl-h">
+      <div class="row"><h2 id="fl-h">파일 이름 바꾸기</h2><button type="button" class="link" id="empty" hidden>비우기</button><button type="button" class="btn" id="go" hidden></button></div>
+      <div id="files"></div>
+    </section>
+  </div>
+</main>
+
+<main id="rules" hidden>
+  <section aria-labelledby="rl-h">
+    <h2 id="rl-h">이름 순서</h2>
+    <div id="order"></div>
+  </section>
+  <section id="detail" aria-live="off"></section>
+  <section aria-labelledby="hs-h">
+    <h2 id="hs-h">이전 규칙</h2>
+    <div id="hist"></div>
+  </section>
+</main>
+
+<script src="core.js"></script>
+<script src="check.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
