@@ -1,0 +1,562 @@
+{
+ "_": "작품별 AI 생성 결과 + 그때 쓴 프롬프트·첨부. 추가는 python3 src/gen_add.py <작품 id> <폴더>. 상영관 정보 맨 아래에 보인다",
+ "bakery-vlog": [
+  {
+   "src": "demos/kf-live/media/6cdb9277.webp",
+   "w": 585,
+   "h": 1040,
+   "model": "Seedream 5.0 Lite",
+   "date": "2026-10-25",
+   "prompt": "<<<image_1>>> is a real photo of the location with a flat colored mannequin standing in it. Replace only the mannequin with the woman from <<<image_2>>>: she is exactly this person, with her face, hair, navy newsboy cap, cream knit, brown apron and brown trousers. Keep her exactly where the mannequin is: same position, size, pose and framing. She wears blue nitrile gloves. Seen from behind, she holds both front corners of a sheet pan of pale dough at waist height, level with the floor of the open upper deck, elbows bent, and slides it in; the pan is not lifted to shoulder height. The cream block on the tray is raw dough. Eyes on her work, never the lens; plain working face, no smile. No mannequin colors remain anywhere. Keep everything else in <<<image_1>>> exactly as it is. Nobody else. Phone video frame, deep focus. No brand marks, logos or text anywhere.",
+   "refs": [
+    "demos/kf-live/media/previz-k4.webp",
+    "demos/kf-live/media/4a2cf12d.webp"
+   ],
+   "pick": 1
+  },
+  {
+   "src": "demos/kf-live/media/24a9dda5.webp",
+   "w": 585,
+   "h": 1040,
+   "model": "Seedream 5.0 Lite",
+   "date": "2026-10-25",
+   "prompt": "<<<image_1>>> is a real photo of the location with a flat colored mannequin standing in it. Replace only the mannequin with the woman from <<<image_2>>>: she is exactly this person, with her face, hair, navy newsboy cap, cream knit, brown apron and brown trousers. Keep her exactly where the mannequin is: same position, size, pose and framing. Standing in front of the middle of the wall display, she straightens the trays of bread on its middle shelf with both hands.  Eyes on her work, never the lens; plain working face, no smile. No mannequin colors remain anywhere. Keep everything else in <<<image_1>>> exactly as it is. Nobody else. Phone video frame, deep focus. No brand marks, logos or text anywhere.",
+   "refs": [
+    "demos/kf-live/media/previz-m3.webp",
+    "demos/kf-live/media/4a2cf12d.webp"
+   ],
+   "pick": 1
+  },
+  {
+   "src": "demos/kf-live/media/762d3797.webp",
+   "w": 585,
+   "h": 1040,
+   "model": "Seedream 5.0 Lite",
+   "date": "2026-10-25",
+   "prompt": "<<<image_1>>> is a real photo of the location with a flat colored mannequin standing in it. Replace only the mannequin with the woman from <<<image_2>>>: she is exactly this person, with her face, hair, navy newsboy cap, cream knit, brown apron and brown trousers. Keep her exactly where the mannequin is: same position, size, pose and framing. She wears blue nitrile gloves. She lifts a smooth mass of dough out of the mixer bowl with both hands. The cream block in her hands is the dough. Eyes on her work, never the lens; plain working face, no smile. No mannequin colors remain anywhere. Keep everything else in <<<image_1>>> exactly as it is. Nobody else. Phone video frame, deep focus. No brand marks, logos or text anywhere.",
+   "refs": [
+    "demos/kf-live/media/previz-k7.webp",
+    "demos/kf-live/media/4a2cf12d.webp"
+   ],
+   "pick": 1
+  },
+  {
+   "src": "demos/kf-live/media/915e89e0.webp",
+   "w": 585,
+   "h": 1040,
+   "model": "Seedream 5.0 Lite",
+   "date": "2026-10-25",
+   "prompt": "<<<image_1>>> is a real photo of the location with a flat colored mannequin standing in it. Replace only the mannequin with the woman from <<<image_2>>>: she is exactly this person, with her face, hair, navy newsboy cap, cream knit, brown apron and brown trousers. Keep her exactly where the mannequin is: same position, size, pose and framing. She wears blue nitrile gloves. Seen from behind at a three-quarter angle, her face turned away from the camera, she slides a steel tray of raw dough onto a rail inside the open proofer. The cream block on the tray in her hands is raw dough. <<<image_3>>> is a real photo of the same task: copy only the hand action. Eyes on her work, never the lens; plain working face, no smile. No mannequin colors remain anywhere. Keep everything else in <<<image_1>>> exactly as it is. Nobody else. Phone video frame, deep focus. No brand marks, logos or text anywhere.",
+   "refs": [
+    "demos/kf-live/media/previz-k3.webp",
+    "demos/kf-live/media/4a2cf12d.webp"
+   ],
+   "pick": 1
+  },
+  {
+   "src": "demos/kf-live/media/8f61f04e.mp4",
+   "thumb": "demos/kf-live/media/8f61f04e.webp",
+   "dur": 3,
+   "w": 540,
+   "h": 960,
+   "model": "Kling 4.0",
+   "date": "2026-10-28",
+   "prompt": "Extremely realistic video shot on a phone.\n@image_1 is the last frame.\n This frame defines the composition, pose, props, and camera angle.\n@image_2 is the woman in @image_1: only her face, hair, and clothes, not its pose or background.\nIt is already in motion. First, She rolls the dough in her palms, presses it into a ball, and places it on the slightly hollowed-out tray on the right. End state: The tray is neatly filled with ball-shaped doughs. No dough is misaligned on the tray, overlapped, or placed on top of other dough.\n Fixed camera, holding the first-frame framing, one shot, no camera movement, no cuts.\n@image_2 never looks at the camera. no text. Raw footage, slight lens haze, real-time pace, no slow motion, no motion blur. face is barely visible within the frame",
+   "refs": [
+    "demos/kf-live/media/a5f79da3.webp"
+   ],
+   "pick": 1
+  },
+  {
+   "src": "demos/kf-live/media/9a7c877c.webp",
+   "w": 588,
+   "h": 1040,
+   "model": "GPT Image 2.5",
+   "date": "2026-10-27",
+   "prompt": "Real photo taken with a phone, same composition as <<<image_1>>>, same camera angle as <<<image_1>>>, same field of view as <<<image_1>>>, same camera height as <<<image_1>>>, same staging as <<<image_1>>>, same object placement as <<<image_1>>>. Shop: cream plaster walls and ceiling, dark walnut counter and shelves, light stone floor, black track spotlights. <<<image_2>>> carries a wooden tray of round golden buns to the display, <<<image_2>>> looks at the display, <<<image_2>>> does not look at the camera, <<<image_2>>> has a calm working face. Extremely realistic raw phone photo, real objects with true shapes and materials, neutral white light, no text, no logos.",
+   "pick": 1
+  },
+  {
+   "src": "demos/kf-live/media/36e6ef2a.mp4",
+   "thumb": "demos/kf-live/media/36e6ef2a.webp",
+   "dur": 3,
+   "w": 540,
+   "h": 960,
+   "model": "Kling 4.0",
+   "date": "2026-10-28",
+   "prompt": "Extremely realistic video shot on a phone.\n@image_1 is the first frame.\nThis first frame defines the composition, poses, props, and camera angle.\n@image_2 is the owner: only her face, hair, and clothes, not its pose or background.\nOwner behind the counter, customers outside it.\nIt begins from the first frame, already in motion. First, the front customer(A) holding a beige paper bag of bread taps a card on the terminal. End state: she holds the card. Then, the front customer(A) takes the receipt from @image_2 and she left. End state: The front customer(A) leaves the shop holding a beige paper bag of bread, and the next customer approaches the owner.\nFixed phone holding the first-frame framing, one shot, no camera movement, no cuts.\nNo one looks at the camera; no narration, music, or text.\nRaw footage, slight lens haze, real-time pace, no slow motion, no motion blur.\nAudio only: <shop ambience>, <The sounds of saying \"감사합니다\">.",
+   "pick": 1
+  },
+  {
+   "src": "demos/kf-live/media/f3602b77.mp4",
+   "thumb": "demos/kf-live/media/f3602b77.webp",
+   "dur": 3,
+   "w": 540,
+   "h": 960,
+   "model": "Kling 4.0",
+   "date": "2026-10-28",
+   "prompt": "Extremely realistic video shot on a phone.\n@image_1 is the first frame.\nThis first frame defines the composition, pose, props, and camera angle.\n@image_2 is the woman in @image_1: only her face, hair, and clothes, not its pose or background.\nIt begins from the first frame, already in motion. First, she slides the tray of salt bread into the empty slot. End state: it lines up with its neighbors. Then, she neatly arranges the breads. End state: her hands leave the tray.\nFixed camera, holding the first-frame framing, one shot, no camera movement, no cuts.\nShe never looks at the camera, mouth closed; no narration, music, or text.\nRaw footage, slight lens haze, real-time pace, no slow motion, no motion blur.\nAudio only: <wooden tray sliding>, <quiet shop ambience>.",
+   "refs": [
+    "demos/kf-live/media/50e4ef94.webp"
+   ]
+  },
+  {
+   "src": "demos/kf-live/media/b53501f7.mp4",
+   "thumb": "demos/kf-live/media/b53501f7.webp",
+   "dur": 4,
+   "w": 540,
+   "h": 960,
+   "model": "Seedance 2.5",
+   "date": "2026-10-27",
+   "prompt": "Extremely realistic video shot on a phone. <<<image_1>>> is the first frame. <<<image_2>>> is the woman in <<<image_1>>>. <<<image_2>>> carries the wooden tray of buns to the display, <<<image_2>>> sets it on the shelf and slides it in, <<<image_2>>> does not look at the camera. Fixed camera, no camera movement, one continuous shot, The lens was shot with a slight overall haze, raw phone footage, 4k, natural pace, no text. <<<image_2>>> is placing wooden trays filled with bread in the empty space of the display case for presentation. <<<image_2>>> also tidies up by picking up and moving the displayed breads.<wooden tray on shelf, quiet shop ambience>. <<<image_2>>> does not look at the camera, Fixed camera. no camera movement. raw, original phone footage, 4K, natural speed, no slow motion. no text. no overlay",
+   "refs": [
+    "demos/kf-live/media/9a7c877c.webp"
+   ]
+  },
+  {
+   "src": "demos/kf-live/media/d556ef1c.webp",
+   "w": 582,
+   "h": 1040,
+   "model": "GPT Image 2.5",
+   "date": "2026-10-29",
+   "prompt": "Edit <<<image_1>>> into a new, extremely realistic vertical 9:16 photo taken with a smartphone. Keep from <<<image_1>>> exactly: the pose, the gesture, the hands, the facial expression, the gaze at the camera, the camera angle, the camera height, the wide phone-lens perspective and how the person is cropped by the frame. The person is <<<image_2>>>: her face, hair, cap, apron and clothes come only from <<<image_2>>>, never from <<<image_1>>>. Copy the exact pose and expression of <<<image_1>>>: standing straight and facing the camera, both fists clenched at chest height on either side of her body, a determined, slightly pouting face looking up at the camera. The whole room comes only from <<<image_3>>>: the same counters, furniture, walls, ceiling, floor, materials and light, seen from the camera position of <<<image_3>>>, so the space matches <<<image_3>>> exactly; the gray mannequin in <<<image_3>>> only marks where she is and must not appear. Room layout to keep exactly: the left third of <<<image_3>>> shows the tile floor and the wooden bread display cases; the right third of <<<image_3>>> shows the tile floor and the wooden bread display cases; the top of <<<image_3>>> shows the wooden bread display cases and the plain white back wall; the bottom of <<<image_3>>> shows the tile floor. Nothing that is not in <<<image_3>>> appears in the room; plain white walls stay plain and empty. <<<image_2>>> stands in the middle of the shop floor in front of the bread display cases right after arriving for work, clenching both fists at chest height with determination, looking up at the camera, <<<image_2>>> wears no mask. Do not copy the room, the text, the captions, the subtitles, the logos or the black bars of <<<image_1>>>. No text anywhere in the picture. Fill the full 9:16 frame: where <<<image_1>>> is wider or shorter, extend the scene above and below with the same camera. Make it look like an unedited snapshot from a phone main camera: natural indoor light from the ceiling spots, true-to-life colors, everything in sharp focus with no motion blur and no background blur, fine digital noise in the shadows, slight phone HDR, real skin texture, real fabric wrinkles, light flour dust and small everyday scuffs on the wood and steel, faint fingerprints on the glass, no studio lighting, no cinematic color grading, no glossy AI look, no text, no logos. Plain white walls stay plain and empty: do not add shelves, windows, signs, pictures or decorations to empty wall areas."
+  },
+  {
+   "src": "demos/kf-live/media/946cc3b7.webp",
+   "w": 582,
+   "h": 1040,
+   "model": "GPT Image 2.5",
+   "date": "2026-10-29",
+   "prompt": "Edit <<<image_1>>> into a new, extremely realistic vertical 9:16 photo taken with a smartphone. Keep from <<<image_1>>> exactly: the pose, the gesture, the hands, the facial expression, the gaze at the camera, the camera angle, the camera height, the wide phone-lens perspective and how the person is cropped by the frame. The person is <<<image_2>>>: her face, hair, cap, apron and clothes come only from <<<image_2>>>, never from <<<image_1>>>. Copy the exact pose of <<<image_1>>>: both arms raised high above her head, elbows bent outward, hands meeting over the top of her head to form one big heart shape, a happy face looking straight at the camera. The whole room comes only from <<<image_3>>>: the same counters, furniture, walls, ceiling, floor, materials and light, seen from the camera position of <<<image_3>>>, so the space matches <<<image_3>>> exactly; the gray mannequin in <<<image_3>>> only marks where she is and must not appear. Room layout to keep exactly: the left third of <<<image_3>>> shows the wooden counter and the plain white ceiling with white track lights; the right third of <<<image_3>>> shows the wooden counter and the plain white partition wall; the top of <<<image_3>>> shows the plain white ceiling with white track lights; the bottom of <<<image_3>>> shows the wooden counter; the line where the ceiling meets the walls is about 29% down from the top in the middle, about 20% down from the top on the right of <<<image_3>>>; a vertical corner where two walls meet runs at about 78% from the left edge of <<<image_3>>>. Nothing that is not in <<<image_3>>> appears in the room; plain white walls stay plain and empty. <<<image_2>>> stands behind the POS counter and raises both arms over her head to make a big heart shape, looking at the camera, <<<image_2>>> wears no mask. Do not copy the room, the text, the captions, the subtitles, the logos or the black bars of <<<image_1>>>. No text anywhere in the picture. Fill the full 9:16 frame: where <<<image_1>>> is wider or shorter, extend the scene above and below with the same camera. Make it look like an unedited snapshot from a phone main camera: natural indoor light from the ceiling spots, true-to-life colors, everything in sharp focus with no motion blur and no background blur, fine digital noise in the shadows, slight phone HDR, real skin texture, real fabric wrinkles, light flour dust and small everyday scuffs on the wood and steel, faint fingerprints on the glass, no studio lighting, no cinematic color grading, no glossy AI look, no text, no logos. Plain white walls stay plain and empty: do not add shelves, windows, signs, pictures or decorations to empty wall areas."
+  },
+  {
+   "src": "demos/kf-live/media/afc1d9ee.webp",
+   "w": 588,
+   "h": 1040,
+   "model": "GPT Image 2.5",
+   "date": "2026-10-29",
+   "prompt": "Edit <<<image_1>>> into a real photo taken with a phone. Keep the frame of <<<image_1>>> exactly: same crop as <<<image_1>>>, same camera position as <<<image_1>>>, same camera angle as <<<image_1>>>, same field of view as <<<image_1>>>, same staging as <<<image_1>>>, same object placement as <<<image_1>>>. Do not zoom out, do not move the camera back, do not add space around the edges. The head of <<<image_2>>> sits in the middle part of the frame, the hands of <<<image_2>>> are at the lower center of the frame, <<<image_2>>> is in the center of the frame, the phone sits low on a surface and looks up at the scene. The gray mannequin in <<<image_1>>> is only a stand-in for <<<image_2>>>: put <<<image_2>>> exactly where the mannequin is, at the same size, in the same pose, with the arms and hands in the same places, and cut off by the frame edges exactly like the mannequin in <<<image_1>>>. Any large gray rounded shape close to the camera in <<<image_1>>> is part of the body of <<<image_2>>> (head, torso, arm or hand), never a pillar or an object. Keep every empty area of <<<image_1>>> empty: do not add bread, trays, objects, people, shelves, windows or decorations that are not in <<<image_1>>>; plain white walls stay plain; the foreground stays exactly as in <<<image_1>>>. Shop: matte white painted walls and ceiling, dark walnut wood display tables and counters with matte white solid-surface tops, warm light-gray 600 mm matte porcelain floor tiles with thin grout lines, slim white track rails with small white cylinder spotlights, ivory linen half curtain in the kitchen doorway, neutral 4000K white light. The ceiling lights are thin white matte track rails with small white cylinder spotlights tilted toward the displays, same as <<<image_3>>>. <<<image_2>>> stands in the staff aisle behind the counter before opening and ties the waist strings of her apron in a bow behind her back with both hands, <<<image_2>>> wears no mask, <<<image_2>>> does not look at the camera. <<<image_2>>> faces the camera exactly like the mannequin in <<<image_1>>>: we see her front, her face and her apron bib; both her hands are behind her back at the waist tying the apron strings, so her elbows point out to the sides; we never see her back. Make it look like an unedited snapshot from a phone main camera: natural indoor light from the ceiling spots, true-to-life colors, everything in sharp focus with no motion blur and no background blur, fine digital noise in the shadows, slight phone HDR, real skin texture, real fabric wrinkles, light flour dust and small everyday scuffs on the wood and steel, faint fingerprints on the glass, no studio lighting, no cinematic color grading, no glossy AI look, no text, no logos."
+  },
+  {
+   "src": "demos/kf-live/media/b290fe51.webp",
+   "w": 588,
+   "h": 1040,
+   "model": "GPT Image 2.5",
+   "date": "2026-10-29",
+   "prompt": "Edit <<<image_1>>> into a real photo taken with a phone. Keep the frame of <<<image_1>>> exactly: same crop as <<<image_1>>>, same camera position as <<<image_1>>>, same camera angle as <<<image_1>>>, same field of view as <<<image_1>>>, same staging as <<<image_1>>>, same object placement as <<<image_1>>>. Do not zoom out, do not move the camera back, do not add space around the edges. The top edge of the frame crops <<<image_2>>> at the chin, the hands of <<<image_2>>> are at the middle center of the frame, <<<image_2>>> is on the right side of the frame, the phone looks down at the scene from a high spot. The gray mannequin in <<<image_1>>> is only a stand-in for <<<image_2>>>: put <<<image_2>>> exactly where the mannequin is, at the same size, in the same pose, with the arms and hands in the same places, and cut off by the frame edges exactly like the mannequin in <<<image_1>>>. Any large gray rounded shape close to the camera in <<<image_1>>> is part of the body of <<<image_2>>> (head, torso, arm or hand), never a pillar or an object. Keep every empty area of <<<image_1>>> empty: do not add bread, trays, objects, people, shelves, windows or decorations that are not in <<<image_1>>>; plain white walls stay plain; the foreground stays exactly as in <<<image_1>>>. Shop: matte white painted walls and ceiling, dark walnut wood display tables and counters with matte white solid-surface tops, warm light-gray 600 mm matte porcelain floor tiles with thin grout lines, slim white track rails with small white cylinder spotlights, ivory linen half curtain in the kitchen doorway, neutral 4000K white light. The long worktable is solid dark walnut with a brushed stainless steel sheet laid on it, and the dough work happens only on the stainless sheet. <<<image_2>>> slices a loaf of white bread into even slices with a long serrated bread knife on a wooden cutting board on the steel sheet of the wooden worktable, her left hand holding the loaf, <<<image_2>>> wears blue nitrile gloves, <<<image_2>>> looks down at the bread, <<<image_2>>> wears no mask, <<<image_2>>> does not look at the camera, <<<image_2>>> has a calm working face. The loaf is a Korean square milk bread loaf (shokupan) with a soft golden-brown domed top and white crumb, exactly as in <<<image_1>>>; keep the cutting board and the loaf at the same place and size as in <<<image_1>>>. Make it look like an unedited snapshot from a phone main camera: natural indoor light from the ceiling spots, true-to-life colors, everything in sharp focus with no motion blur and no background blur, fine digital noise in the shadows, slight phone HDR, real skin texture, real fabric wrinkles, light flour dust and small everyday scuffs on the wood and steel, faint fingerprints on the glass, no studio lighting, no cinematic color grading, no glossy AI look, no text, no logos."
+  },
+  {
+   "src": "demos/kf-live/media/efd1bd9b.webp",
+   "w": 588,
+   "h": 1040,
+   "model": "GPT Image 2.5",
+   "date": "2026-10-29",
+   "prompt": "Edit <<<image_1>>> into a real photo taken with a phone. Keep the frame of <<<image_1>>> exactly: same crop as <<<image_1>>>, same camera position as <<<image_1>>>, same camera angle as <<<image_1>>>, same field of view as <<<image_1>>>, same staging as <<<image_1>>>, same object placement as <<<image_1>>>. Do not zoom out, do not move the camera back, do not add space around the edges. The head of <<<image_2>>> sits in the middle part of the frame, the hands of <<<image_2>>> are at the middle left of the frame, <<<image_2>>> is in the center of the frame, the phone looks down at the scene from a high spot. The gray mannequin in <<<image_1>>> is only a stand-in for <<<image_2>>>: put <<<image_2>>> exactly where the mannequin is, at the same size, in the same pose, with the arms and hands in the same places, and cut off by the frame edges exactly like the mannequin in <<<image_1>>>. Any large gray rounded shape close to the camera in <<<image_1>>> is part of the body of <<<image_2>>> (head, torso, arm or hand), never a pillar or an object. Keep every empty area of <<<image_1>>> empty: do not add bread, trays, objects, people, shelves, windows or decorations that are not in <<<image_1>>>; plain white walls stay plain; the foreground stays exactly as in <<<image_1>>>. Shop: matte white painted walls and ceiling, dark walnut wood display tables and counters with matte white solid-surface tops, warm light-gray 600 mm matte porcelain floor tiles with thin grout lines, slim white track rails with small white cylinder spotlights, ivory linen half curtain in the kitchen doorway, neutral 4000K white light. The ceiling lights are thin white matte track rails with small white cylinder spotlights tilted toward the displays, same as <<<image_3>>>. <<<image_2>>> sets a neat stack of wooden customer trays at the end of the window display table and puts tongs one by one into a stainless tong holder beside it, before opening, <<<image_2>>> wears no mask, <<<image_2>>> does not look at the camera, <<<image_2>>> has a calm working face. Use <<<image_4>>> only for the real shape and material of the customer trays and tong holder; do not copy its framing, background, hands or people. Make it look like an unedited snapshot from a phone main camera: natural indoor light from the ceiling spots, true-to-life colors, everything in sharp focus with no motion blur and no background blur, fine digital noise in the shadows, slight phone HDR, real skin texture, real fabric wrinkles, light flour dust and small everyday scuffs on the wood and steel, faint fingerprints on the glass, no studio lighting, no cinematic color grading, no glossy AI look, no text, no logos."
+  },
+  {
+   "src": "demos/kf-live/media/e1536177.webp",
+   "w": 588,
+   "h": 1040,
+   "model": "GPT Image 2.5",
+   "date": "2026-10-28",
+   "prompt": "Edit <<<image_1>>> into a real photo taken with a phone. Keep the frame of <<<image_1>>> exactly: same crop as <<<image_1>>>, same camera position as <<<image_1>>>, same camera angle as <<<image_1>>>, same field of view as <<<image_1>>>, same staging as <<<image_1>>>, same object placement as <<<image_1>>>. Do not zoom out, do not move the camera back, do not add space around the edges. The head of <<<image_2>>> sits in the middle part of the frame, the hands of <<<image_2>>> are at the middle center of the frame, <<<image_2>>> is in the center of the frame, the phone sits low on a surface and looks up at the scene. Shop: matte white painted walls and ceiling, dark walnut wood display tables and counters with matte white solid-surface tops, warm light-gray 600 mm matte porcelain floor tiles with thin grout lines, slim white track rails with small white cylinder spotlights, ivory linen half curtain in the kitchen doorway, neutral 4000K white light. The ceiling lights are thin white matte track rails with small white cylinder spotlights tilted toward the displays, same as <<<image_3>>>. The long worktable is solid dark walnut with a brushed stainless steel sheet laid on it, and the dough work happens only on the stainless sheet. The gray mold in <<<image_1>>> is a real black nonstick financier pan exactly like the pan in <<<image_4>>> and <<<image_5>>>: one flat dark tray with twelve short rectangular bar-shaped cavities, lying flat on the steel sheet in the same place as in <<<image_1>>>; several cavities are already filled with wavy piped pale batter and the rest are empty. <<<image_2>>> pipes pale financier batter from a clear disposable piping bag into an empty cavity, <<<image_2>>> looks down at the pan, <<<image_2>>> wears blue nitrile gloves, <<<image_2>>> wears no mask, <<<image_2>>> does not look at the camera, <<<image_2>>> has a calm working face. Use <<<image_4>>> and <<<image_5>>> only for the pan and the batter, not for their hands, table, background, or framing. Make it look like an unedited snapshot from a phone main camera: natural indoor light from the ceiling spots, true-to-life colors, everything in sharp focus with no motion blur and no background blur, fine digital noise in the shadows, slight phone HDR, real skin texture, real fabric wrinkles, light flour dust and small everyday scuffs on the wood and steel, faint fingerprints on the glass, no studio lighting, no cinematic color grading, no glossy AI look, no text, no logos."
+  },
+  {
+   "src": "demos/kf-live/media/05dd4bcf.webp",
+   "w": 588,
+   "h": 1040,
+   "model": "GPT Image 2.5",
+   "date": "2026-10-28",
+   "prompt": "Edit <<<image_1>>> into a real photo taken with a phone. Keep the frame of <<<image_1>>> exactly: same crop as <<<image_1>>>, same camera position as <<<image_1>>>, exactly same camera angle as <<<image_1>>>, same field of view as <<<image_1>>>, same staging as <<<image_1>>>, same object placement as <<<image_1>>>. Do not zoom out, do not move the camera back, do not add space around the edges. The whole head of <<<image_2>>> is inside the frame, the top of the head at 48% from the top edge, <<<image_2>>> fills about 21% of the frame height, the hands of <<<image_2>>> are 54% from the left and 56% from the top of the frame, the phone stands 1.41 m above the floor, tilted up 0 degrees. Shop: matte white painted walls and ceiling, dark walnut wood display tables and counters with matte white solid-surface tops, warm light-gray 600 mm matte porcelain floor tiles with thin grout lines, slim white track rails with small white cylinder spotlights, ivory linen half curtain in the kitchen doorway, neutral 4000K white light. The ceiling lights are thin white matte track rails with small white cylinder spotlights tilted toward the displays, same as <<<image_3>>>. <<<image_2>>> stands behind the counter at the POS, <<<image_2>>> serves a line of customers dressed for late-autumn, the first one holding a beige paper bag of bread, <<<image_2>>> looks at the POS, <<<image_2>>> wears no mask, <<<image_2>>> does not look at the camera, <<<image_2>>> has a calm working face. Extremely realistic raw phone photo, real objects with true shapes and materials, neutral white light, no text, no logos."
+  },
+  {
+   "src": "demos/kf-live/media/183fd2e5.webp",
+   "w": 588,
+   "h": 1040,
+   "model": "GPT Image 2.5",
+   "date": "2026-10-28",
+   "prompt": "Edit <<<image_1>>> into a real photo taken with a phone. Keep the frame of <<<image_1>>> exactly: same crop as <<<image_1>>>, same camera position as <<<image_1>>>, same camera angle as <<<image_1>>>, same field of view as <<<image_1>>>, same staging as <<<image_1>>>, same object placement as <<<image_1>>>. Do not zoom out, do not move the camera back, do not add space around the edges. The head of <<<image_2>>> sits in the middle part of the frame, the hands of <<<image_2>>> are at the lower center of the frame, <<<image_2>>> is in the center of the frame, the phone sits low on a surface and looks up at the scene. Shop: matte white painted walls and ceiling, dark walnut wood display tables and counters with matte white solid-surface tops, warm light-gray 600 mm matte porcelain floor tiles with thin grout lines, slim white track rails with small white cylinder spotlights, ivory linen half curtain in the kitchen doorway, neutral 4000K white light. The ceiling lights are thin white matte track rails with small white cylinder spotlights tilted toward the displays, same as <<<image_3>>>. <<<image_2>>> places a whole roll cake onto the glass shelf of the cake showcase from the staff side, seen from inside the showcase, <<<image_2>>> looks at the roll cake, <<<image_2>>> wears no mask, <<<image_2>>> does not look at the camera, <<<image_2>>> has a calm working face. Make it look like an unedited snapshot from a phone main camera: natural indoor light from the ceiling spots, true-to-life colors, everything in sharp focus with no motion blur and no background blur, fine digital noise in the shadows, slight phone HDR, real skin texture, real fabric wrinkles, light flour dust and small everyday scuffs on the wood and steel, faint fingerprints on the glass, no studio lighting, no cinematic color grading, no glossy AI look, no text, no logos."
+  },
+  {
+   "src": "demos/kf-live/media/2fc02a2f.webp",
+   "w": 588,
+   "h": 1040,
+   "model": "GPT Image 2.5",
+   "date": "2026-10-28",
+   "prompt": "Edit <<<image_1>>> into a real photo taken with a phone. Keep the frame of <<<image_1>>> exactly: same crop as <<<image_1>>>, same camera position as <<<image_1>>>, same camera angle as <<<image_1>>>, same field of view as <<<image_1>>>, same staging as <<<image_1>>>, same object placement as <<<image_1>>>. Do not zoom out, do not move the camera back, do not add space around the edges. The top edge of the frame crops <<<image_2>>> at the forehead, the hands of <<<image_2>>> are at the middle center of the frame, the phone looks down at the scene from a high spot. Shop: matte white painted walls and ceiling, dark walnut wood display tables and counters with matte white solid-surface tops, warm light-gray 600 mm matte porcelain floor tiles with thin grout lines, slim white track rails with small white cylinder spotlights, ivory linen half curtain in the kitchen doorway, neutral 4000K white light. Only the hand and sleeve of <<<image_2>>> are in the photo, <<<image_2>>> slides a wooden tray of croissants onto the glass shelf of the bread case from the staff side, seen from straight above through the glass top, <<<image_2>>> wears no mask. Make it look like an unedited snapshot from a phone main camera: natural indoor light from the ceiling spots, true-to-life colors, everything in sharp focus with no motion blur and no background blur, fine digital noise in the shadows, slight phone HDR, real skin texture, real fabric wrinkles, light flour dust and small everyday scuffs on the wood and steel, faint fingerprints on the glass, no studio lighting, no cinematic color grading, no glossy AI look, no text, no logos."
+  },
+  {
+   "src": "demos/kf-live/media/a5f79da3.webp",
+   "w": 588,
+   "h": 1040,
+   "model": "GPT Image 2.5",
+   "date": "2026-10-28",
+   "prompt": "Edit <<<image_1>>> into a real photo taken with a phone. Keep the frame of <<<image_1>>> exactly: same crop as <<<image_1>>>, same camera position as <<<image_1>>>, same camera angle as <<<image_1>>>, same field of view as <<<image_1>>>, same staging as <<<image_1>>>, same object placement as <<<image_1>>>. Do not zoom out, do not move the camera back, do not add space around the edges. The top edge of the frame crops <<<image_2>>> at the forehead, the hands of <<<image_2>>> are at the middle center of the frame, <<<image_2>>> is on the right side of the frame, the phone looks down at the scene from a high spot. Shop: matte white painted walls and ceiling, dark walnut wood display tables and counters with matte white solid-surface tops, warm light-gray 600 mm matte porcelain floor tiles with thin grout lines, slim white track rails with small white cylinder spotlights, ivory linen half curtain in the kitchen doorway, neutral 4000K white light. The long worktable is solid dark walnut with a brushed stainless steel sheet laid on it, and the dough work happens only on the stainless sheet. <<<image_2>>> rounds a dough ball under the palm on the steel sheet of the wooden worktable, <<<image_2>>> looks at the dough ball, <<<image_2>>> wears blue nitrile gloves, <<<image_2>>> wears no mask, <<<image_2>>> does not look at the camera, <<<image_2>>> has a calm working face. Make it look like an unedited snapshot from a phone main camera: natural indoor light from the ceiling spots, true-to-life colors, everything in sharp focus with no motion blur and no background blur, fine digital noise in the shadows, slight phone HDR, real skin texture, real fabric wrinkles, light flour dust and small everyday scuffs on the wood and steel, faint fingerprints on the glass, no studio lighting, no cinematic color grading, no glossy AI look, no text, no logos."
+  },
+  {
+   "src": "demos/kf-live/media/50e4ef94.webp",
+   "w": 588,
+   "h": 1040,
+   "model": "GPT Image 2.5",
+   "date": "2026-10-27",
+   "prompt": "Edit <<<image_1>>> into a real photo taken with a phone. Keep the frame of <<<image_1>>> exactly: same crop as <<<image_1>>>, same camera position as <<<image_1>>>, same camera angle as <<<image_1>>>, same field of view as <<<image_1>>>, same staging as <<<image_1>>>, same object placement as <<<image_1>>>. Do not zoom out, do not move the camera back, do not add space around the edges. The head of <<<image_2>>> sits in the upper part of the frame, the hands of <<<image_2>>> are at the middle left of the frame, <<<image_2>>> is in the center of the frame, the phone looks down at the scene from a high spot. Shop: matte white painted walls and ceiling, dark walnut wood display tables and counters with matte white solid-surface tops, warm light-gray 600 mm matte porcelain floor tiles with thin grout lines, slim white track rails with small white cylinder spotlights, ivory linen half curtain in the kitchen doorway, neutral 4000K white light. <<<image_2>>> sets a wooden tray of salt bread onto the empty slot of the wall display, <<<image_2>>> looks at the tray, <<<image_2>>> wears no mask, <<<image_2>>> does not look at the camera, <<<image_2>>> has a calm working face. Extremely realistic raw phone photo, real objects with true shapes and materials, neutral white light, no text, no logos."
+  },
+  {
+   "src": "demos/kf-live/media/4a2cf12d.webp",
+   "w": 1100,
+   "h": 618,
+   "model": "Seedream 5.0 Lite",
+   "date": "2026-10-20",
+   "prompt": "Three-panel character reference sheet of the same woman as in the reference image, 16:9 landscape: left panel full-body front view standing facing the camera, middle panel full-body back view, right panel (widest) close-up portrait of face and shoulders looking at the camera; plain light-gray seamless studio backdrop, soft flat light, realistic unretouched photo, identical person in every panel, head to toe visible. Keep her identity exactly: same round soft face, full cheeks, light freckles, dark hair, same comfortable body shape as the reference. She is 36 years old and looks exactly 36: very faint lines just starting at the outer eye corners, calm settled presence of a bakery owner. Expression: faint closed-lip smile, mouth corners lifted only slightly, calm kind eyes, no wide grin. Hair: dark hair in a low ponytail with thin bangs, under a navy cotton newsboy cap (a typical baker's cap). Outfit replaces the reference outfit completely: oatmeal knit sweater under a camel cotton bib apron, light brown trousers, brown loafers. No pink anywhere, no glasses, no gray hair, no text, no logos."
+  },
+  {
+   "src": "demos/kf-live/media/d7979cd6.mp4",
+   "thumb": "demos/kf-live/media/d7979cd6.webp",
+   "dur": 3,
+   "w": 540,
+   "h": 960,
+   "model": "Kling 4.0",
+   "date": "2026-10-28",
+   "prompt": "Extremely realistic video shot on a phone.\n@image_1 is the first frame.\nThis first frame defines the composition, pose, props, and camera angle.\n@image_2 is the woman in @image_1: only her face, hair, and clothes, not its pose or background.\nIt begins from the first frame(@image_1), already in motion. First, she dips the brush in the egg wash and taps it on the rim. End state: the brush is wet. Then, she brushes the next buns with quick light strokes. End state: they gleam like the rest.\nFixed phone holding the first-frame framing, one shot, no camera movement, no cuts.\nShe never looks at the camera, mouth closed; no narration, music, or text.\nRaw footage, slight lens haze, real-time pace, no slow motion, no motion blur.\nAudio only: <brush tapping the bowl rim>, <soft brush strokes>."
+  }
+ ],
+ "local-runners-teaser": [
+  {
+   "src": "demos/kf-live/media/d635cb6b.mp4",
+   "thumb": "demos/kf-live/media/d635cb6b.webp",
+   "dur": 4,
+   "w": 540,
+   "h": 960,
+   "model": "Seedance 2.5",
+   "date": "2026-09-14",
+   "prompt": "Dynamic advertising video of korean women running past from a low angle against a clear blue sky. an athlete in active running pose wearing light-yellow sneakers, showing the bottom of the shoe, shot from below the foot looking upward, runners running past. exaggerated perspective, ultra-wide-angle shot, fisheye effect, huge foot and tiny face, highly dramatic, strong visual impact, background is low red brick villas and green trees, clean minimal composition, strong light-and-shadow contrast, expressing speed and power, flawless detail",
+   "pick": 1
+  },
+  {
+   "src": "demos/kf-live/media/eaec7462.mp4",
+   "thumb": "demos/kf-live/media/eaec7462.webp",
+   "dur": 6,
+   "w": 540,
+   "h": 960,
+   "model": "Genjutsu · Motion transfer",
+   "date": "2026-09-16",
+   "prompt": "Follow the shake and spatial sense of the handheld camera in detail, a woman tying her sneakers laces, Replace the characters in <<<video_1>>> with <<<image_3>>>, replace the location in <<<video_1>>> with <<<image_1>>>  <<<image_2>>>  <<<image_3>>>  <<<image_5>>>,  Remove the long hair and ponytail from the video. no text, no logo",
+   "pick": 1
+  },
+  {
+   "src": "demos/kf-live/media/c3ad152f.webp",
+   "w": 585,
+   "h": 1040,
+   "model": "Seedream 4.5",
+   "date": "2026-09-14",
+   "prompt": "Five Korean runners only, 3 men and 2 women, crossing a crosswalk, slow pace, mid-stride. Distant 90° overhead telephoto wide long shot, small figures. Technical sportswear: charcoal/teal, gray/navy, yellow/charcoal, blue/gray, red/black; regular shorts. Bright morning daylight, soft foreground tree branches, clean minimal composition, diagonal composition, vivid premium sports editorial, photorealistic"
+  },
+  {
+   "src": "demos/kf-live/media/ad53d20e.webp",
+   "w": 585,
+   "h": 1040,
+   "model": "Seedream 4.5",
+   "date": "2026-09-14",
+   "prompt": "Five Korean runners only, 3 men and 2 women, crossing a crosswalk, slow pace, mid-stride. Distant 90° overhead telephoto wide long shot, small figures. Technical sportswear: charcoal/teal, gray/navy, yellow/charcoal, blue/gray, red/black; regular shorts. Bright morning daylight, soft foreground tree branches, clean minimal composition, diagonal composition, vivid premium sports editorial, photorealistic"
+  },
+  {
+   "src": "demos/kf-live/media/ff01a585.webp",
+   "w": 585,
+   "h": 1040,
+   "model": "Seedream 4.5",
+   "date": "2026-09-14",
+   "prompt": "Aerial view looking straight down at exactly five Koreans, three men and two women, running together at easy conversational pace, all mid stride. Aerial view straight down: the same five Korean people mid stride on a white crosswalk. Exactly five Korean adults in their 20s–30s, no other people in frame, functional running and outdoor sportswear, breathable quick-dry fabric, ergonomic seam lines, ventilation panels, plain unbranded clothing. Man 1: charcoal oversized performance T-shirt, teal knee-length running shorts, gray crew socks, black trail shoes, black sunglasses on head, black sports watch. Woman 1: light gray oversized performance T-shirt, curved dark seam lines, navy knee-length running shorts, white calf socks, blue running shoes, light blue cap. Man 2: yellow-green performance T-shirt, curved gray seam lines, charcoal knee-length running shorts, gray fingerless sports gloves, gray calf socks, black and neon yellow running shoes, black mesh cap. Woman 2: cobalt blue short-sleeve half-zip performance top, light gray knee-length stretch shorts, gray crew socks, blue-gray running shoes, black cap. Man 3: bright red lightweight performance T-shirt, black knee-length utility running shorts, black crew socks, gray trail shoes, black cap, black wraparound sunglasses. Only Man 1 and Man 3 have sunglasses. The other three have no sunglasses. The entire image contains exactly these five runners. Camera directly above at 90 degrees. Hyper realistic, cinematic, magazine editorial style. Ultra high angle, wide shot, soft bright daylight, shallow depth of field, soft tree shadows, diagonal composition, vivid tasteful colors, dynamic, premium editorial, photographed realism. --no text, warm --ar 9:16 --raw --hd"
+  },
+  {
+   "src": "demos/kf-live/media/4f1de5f3.webp",
+   "w": 585,
+   "h": 1040,
+   "model": "Seedream 4.5",
+   "date": "2026-09-14",
+   "prompt": "Aerial view looking straight down at exactly five Koreans, three men and two women, running together at easy conversational pace, all mid stride. Aerial view straight down: the same five Korean people mid stride on a white crosswalk. Exactly five Korean adults in their 20s–30s, no other people in frame, functional running and outdoor sportswear, breathable quick-dry fabric, ergonomic seam lines, ventilation panels, plain unbranded clothing. Man 1: charcoal oversized performance T-shirt, teal knee-length running shorts, gray crew socks, black trail shoes, black sunglasses on head, black sports watch. Woman 1: light gray oversized performance T-shirt, curved dark seam lines, navy knee-length running shorts, white calf socks, blue running shoes, light blue cap. Man 2: yellow-green performance T-shirt, curved gray seam lines, charcoal knee-length running shorts, gray fingerless sports gloves, gray calf socks, black and neon yellow running shoes, black mesh cap. Woman 2: cobalt blue short-sleeve half-zip performance top, light gray knee-length stretch shorts, gray crew socks, blue-gray running shoes, black cap. Man 3: bright red lightweight performance T-shirt, black knee-length utility running shorts, black crew socks, gray trail shoes, black cap, black wraparound sunglasses. Only Man 1 and Man 3 have sunglasses. The other three have no sunglasses. The entire image contains exactly these five runners. Camera directly above at 90 degrees. Hyper realistic, cinematic, magazine editorial style. Ultra high angle, wide shot, soft bright daylight, shallow depth of field, soft tree shadows, diagonal composition, vivid tasteful colors, dynamic, premium editorial, photographed realism. --no text, warm --ar 9:16 --raw --hd"
+  },
+  {
+   "src": "demos/kf-live/media/b5eb8c16.webp",
+   "w": 1040,
+   "h": 1040,
+   "model": "Seedream 4.5",
+   "date": "2026-09-14",
+   "prompt": "A photo-realistic group shot of five distinct Korean individuals (three males, two females) standing in a straight line, facing the camera. They are all wearing functional running gear in a shuffled mix of loose-fitting t-shirts, long-sleeved shirts, and loose-fitting knee-length or mid-thigh running shorts (no tight or very short shorts). The clothes are made of moisture-wicking materials in a palette of deep teal, maroon, purple, olive, lavender, and grey. Each person is uniquely accessorized with items like technical running caps, performance sunglasses (some worn, some on heads), GPS watches, running gloves, compression socks (different heights and colors), and various trail/road running shoes. They have realistic Korean facial features and varied hairstyles. The background is a clean, neutral grey studio setting, and the entire group is in full view, from head to toe. Extreme realism. Soft studio lighting."
+  },
+  {
+   "src": "demos/kf-live/media/0fabe80f.mp4",
+   "thumb": "demos/kf-live/media/0fabe80f.webp",
+   "dur": 4,
+   "w": 540,
+   "h": 960,
+   "model": "Seedance 2.5",
+   "date": "2026-09-14",
+   "prompt": "Low ground-level handheld phone shot in a real Korean hillside intersection. A seated cat remains slightly off-center in the foreground, its body in side profile and its head following exactly three Korean runners passing from left to right. Each runner has a different natural cadence, stride length, speed, and footfall phase; their feet never land together and their spacing shifts slightly. Real-time 1.0× action at normal recreational running speed, with normal gravity and quick foot contact and push-off. Absolutely no slow motion, time stretching, or prolonged airborne movement. Subtle handheld shake, natural motion blur on moving limbs and clothing, and gradual depth of field. The street remains empty with no other people or vehicles.\nSPEED AND TIMING: Real-time playback at exactly 1.0× throughout the entire shot. Normal speed, Maintain the same pace from the first frame to the final frame. No slow motion, no speed ramping, no time remapping, no gradual slowdown."
+  },
+  {
+   "src": "demos/kf-live/media/9cfff312.mp4",
+   "thumb": "demos/kf-live/media/9cfff312.webp",
+   "dur": 3,
+   "w": 540,
+   "h": 960,
+   "model": "Seedance 2.5",
+   "date": "2026-09-14",
+   "prompt": "Dynamic advertising video of korean women running past from a low angle against a clear blue sky. an athlete in active running pose wearing light-yellow sneakers, showing the bottom of the shoe, shot from below the foot looking upward, runners running past. exaggerated perspective, ultra-wide-angle shot, fisheye effect, huge foot and tiny face, highly dramatic, strong visual impact, background is low red brick villas and green trees, clean minimal composition, strong light-and-shadow contrast, expressing speed and power, flawless detail"
+  },
+  {
+   "src": "demos/kf-live/media/6901d034.mp4",
+   "thumb": "demos/kf-live/media/6901d034.webp",
+   "dur": 4,
+   "w": 540,
+   "h": 960,
+   "model": "Seedance 2.5",
+   "date": "2026-09-14",
+   "prompt": "REFERENCE: Use as the exact first frame. Preserve the two runners, their clothing, the Korean residential alley, morning sunlight, and the first-person composition. The camera holder is the third runner; only the same two runners are visible ahead.\n\nACTION: The woman on the left and the man on the right continue running downhill away from the camera at a steady recreational pace, maintaining their natural staggered positions and distance from the POV runner. Their strides, arm swings, foot strikes, ponytail, shirts, and shorts move with realistic running physics. The POV runner’s olive-sleeved forearm swings rhythmically through the lower frame, while a knee or lower leg occasionally enters the bottom edge in sync with each stride.\n\nCAMERA: First-person handheld smartphone footage recorded while actually running. The camera moves forward with pronounced but physically realistic vertical bounce, side-to-side sway, small horizon tilts, and short jolts synchronized with every footfall. Phone stabilization partially softens the movement while preserving strong residual running shake.\n\nSPEED AND TIMING: Real-time playback at exactly 1.0× throughout the entire shot. Constant running speed of approximately 9–10 km/h. Natural cadence of approximately 165–175 steps per minute. Normal gravity, normal foot-contact duration, immediate push-off, and realistic arm-swing timing. Maintain the same pace from the first frame to the final frame. No slow motion, speed ramping, time remapping, floating strides, or gradual slowdown.\n\nMOTION AND FOCUS: Natural motion blur on the swinging arms, legs, ponytail, nearby pavement, and passing side walls. Smartphone-like depth of field keeps the two runners and alley readable, with the POV arm becoming briefly softer as it swings close to the lens. Natural autofocus and exposure react subtly to the running movement.\n\nENVIRONMENT: The alley remains empty throughout. No additional people, cars, motorcycles, bicycles, or animals enter the scene.\n\nAUDIO: Real-time running footsteps matching the cadence, natural breathing, light fabric movement, faint wind, birds, and quiet Korean neighborhood ambience."
+  }
+ ],
+ "aicast": [
+  {
+   "src": "demos/kf-live/media/1bd80b80.webp",
+   "w": 584,
+   "h": 1040,
+   "model": "Seedream 5.0 Lite",
+   "date": "2026-10-16",
+   "prompt": "Casual smartphone photo, vertical 9:16, snapped by a regular customer standing about two meters away in front of the counter. The same Korean man as in the reference image, with exactly the same face, hairstyle and outfit. He is standing behind the counter and holding up a baking tray of freshly baked bread a little to show it to a customer standing at the side of the counter, out of frame, eyes on that customer, both feet firmly on the floor, body naturally supported, in a physically natural and realistic position, roughly in the center of the frame from about the knees up. Working as an owner of a small neighborhood bakery. He is chatting while working, lips slightly parted mid-sentence with a friendly expression, not looking at the camera, an unposed moment. Character: a focused, proud expression with a faint satisfied smile, very neat working posture. Setting: a bright small bakery kitchen with bread racks of golden loaves, steel trays and a flour-dusted wooden worktable, warm morning daylight. Clean, cheerful, well-kept and lived-in, a pleasant positive atmosphere. Lighting: bright soft daylight with a warm neutral white balance. Bright, fresh, natural colors with a warm neutral white balance; no teal, no green or blue color cast, no dim or gloomy light, nothing run-down or dirty. Phone-camera look: focus on the face and hands, background slightly soft, framing a little off-center, a little natural grain. Shelves and counters naturally full of the shop's goods, tools and a few everyday items at the edges of the frame, tidy but lived-in. Absolutely no text anywhere: no signs, no menus, no posters, no price tags, no labels, no papers with writing, no logos with letters; packaging is plain and unlabeled. Real skin with visible pores and natural fine lines, natural eyebrows, clear, healthy, kind eyes of normal natural shape and equal size, a relaxed friendly gaze. No microphone, no interviewer, no camera equipment, no other person facing the camera, no watermark. Not a stock photo, not an advertisement.",
+   "refs": [
+    "demos/kf-live/media/06814cac.webp"
+   ]
+  },
+  {
+   "src": "demos/kf-live/media/df41c9fc.webp",
+   "w": 584,
+   "h": 1040,
+   "model": "Seedream 5.0 Lite",
+   "date": "2026-10-16",
+   "prompt": "Casual smartphone photo, vertical 9:16, snapped by a regular customer standing about two meters away in front of the counter. The same Korean woman as in the reference image, with exactly the same face, hairstyle and outfit. She is standing at the wooden worktable and trimming flower stems with floral shears, both feet firmly on the floor, body naturally supported, in a physically natural and realistic position, roughly in the center of the frame from about the knees up. Working as an owner of a small flower shop. She is chatting while working, lips slightly parted mid-sentence with a warm smile, eyes on the work, not looking at the camera, an unposed moment. Character: a calm, serene concentration with a faint gentle smile. Setting: a bright sunny flower shop with buckets of fresh flowers, rolls of kraft paper and a wooden worktable with cut stems. Clean, cheerful, well-kept and lived-in, a pleasant positive atmosphere. Lighting: bright soft daylight with a warm neutral white balance. Bright, fresh, natural colors with a warm neutral white balance; no teal, no green or blue color cast, no dim or gloomy light, nothing run-down or dirty. Phone-camera look: focus on the face and hands, background slightly soft, the edge of the counter softly blurred in the near foreground, a little natural grain. Shelves and counters naturally full of the shop's goods, tools and a few everyday items at the edges of the frame, tidy but lived-in. Absolutely no text anywhere: no signs, no menus, no posters, no price tags, no labels, no papers with writing, no logos with letters; packaging is plain and unlabeled. Real skin with visible pores and natural fine lines, natural eyebrows, clear, healthy, kind eyes of normal natural shape and equal size, a relaxed friendly gaze. No microphone, no interviewer, no camera equipment, no other person facing the camera, no watermark. Not a stock photo, not an advertisement.",
+   "refs": [
+    "demos/kf-live/media/92d7f176.webp"
+   ]
+  },
+  {
+   "src": "demos/kf-live/media/ac2c200a.webp",
+   "w": 584,
+   "h": 1040,
+   "model": "Seedream 5.0 Lite",
+   "date": "2026-10-16",
+   "prompt": "Casual smartphone photo, vertical 9:16, snapped by a regular customer standing about two meters away in front of the counter. The same Korean woman as in the reference image, with exactly the same face, hairstyle and outfit. She is standing behind the grooming table and trimming the poodle's fur with small scissors, both feet firmly on the floor, body naturally supported, in a physically natural and realistic position, roughly in the center of the frame from about the knees up. Working as a pet grooming shop owner. She is chatting while working, lips slightly parted mid-sentence with a warm smile, eyes on the work, not looking at the camera, an unposed moment. Character: a sweet, friendly smile and soft gentle movements. Setting: a bright clean pet grooming room with a grooming table, a small fluffy poodle standing calmly on it and a dryer on a stand. Clean, cheerful, well-kept and lived-in, a pleasant positive atmosphere. Lighting: bright soft daylight with a warm neutral white balance. Bright, fresh, natural colors with a warm neutral white balance; no teal, no green or blue color cast, no dim or gloomy light, nothing run-down or dirty. Phone-camera look: focus on the face and hands, background slightly soft, framing a little off-center, a little natural grain. Shelves and counters naturally full of the shop's goods, tools and a few everyday items at the edges of the frame, tidy but lived-in. Absolutely no text anywhere: no signs, no menus, no posters, no price tags, no labels, no papers with writing, no logos with letters; packaging is plain and unlabeled. Real skin with visible pores and natural fine lines, natural eyebrows, clear, healthy, kind eyes of normal natural shape and equal size, a relaxed friendly gaze. No microphone, no interviewer, no camera equipment, no other person facing the camera, no watermark. Not a stock photo, not an advertisement.",
+   "refs": [
+    "demos/kf-live/media/f1c3b892.webp"
+   ]
+  },
+  {
+   "src": "demos/kf-live/media/38a70b23.webp",
+   "w": 584,
+   "h": 1040,
+   "model": "Seedream 5.0 Lite",
+   "date": "2026-10-16",
+   "prompt": "Casual smartphone photo, vertical 9:16, snapped by a regular customer standing about two meters away in front of the counter. The same Korean woman as in the reference image, with exactly the same face, hairstyle and outfit. She is standing behind the counter and holding up a basket of shiny tangerines a little to show it to a customer standing at the side of the counter, out of frame, eyes on that customer, both feet firmly on the floor, body naturally supported, in a physically natural and realistic position, roughly in the center of the frame from about the knees up. Working as an owner of a neighborhood fruit and vegetable shop. She is chatting while working, lips slightly parted mid-sentence with a warm smile, not looking at the camera, an unposed moment. Character: a cheerful determined smile while doing heavy work easily. Setting: the bright sunny front of a fruit and vegetable shop with neat plastic baskets of apples, tangerines and persimmons under a striped awning. Clean, cheerful, well-kept and lived-in, a pleasant positive atmosphere. Lighting: bright soft daylight with a warm neutral white balance. Bright, fresh, natural colors with a warm neutral white balance; no teal, no green or blue color cast, no dim or gloomy light, nothing run-down or dirty. Phone-camera look: focus on the face and hands, background slightly soft, framing a little off-center, a little natural grain. Shelves and counters naturally full of the shop's goods, tools and a few everyday items at the edges of the frame, tidy but lived-in. Absolutely no text anywhere: no signs, no menus, no posters, no price tags, no labels, no papers with writing, no logos with letters; packaging is plain and unlabeled. Real skin with visible pores and natural fine lines, natural eyebrows, clear, healthy, kind eyes of normal natural shape and equal size, a relaxed friendly gaze. No microphone, no interviewer, no camera equipment, no other person facing the camera, no watermark. Not a stock photo, not an advertisement.",
+   "refs": [
+    "demos/kf-live/media/47fa90b3.webp"
+   ]
+  },
+  {
+   "src": "demos/kf-live/media/fe2c2c43.webp",
+   "w": 584,
+   "h": 1040,
+   "model": "Seedream 5.0 Lite",
+   "date": "2026-10-16",
+   "prompt": "Casual smartphone photo, vertical 9:16, snapped by a regular customer standing about two meters away in front of the counter. The same Korean man as in the reference image, with exactly the same face, hairstyle and outfit. He is standing behind the counter and holding up a freshly made latte with latte art a little to show it to a customer standing at the side of the counter, out of frame, eyes on that customer, both feet firmly on the floor, body naturally supported, in a physically natural and realistic position, roughly in the center of the frame from about the knees up. Working as an owner of a small neighborhood cafe. He is chatting while working, lips slightly parted mid-sentence with a warm smile, not looking at the camera, an unposed moment. Character: a soft, attentive smile and neat, tidy appearance. Setting: a bright small cafe bar with an espresso machine, a grinder, milk pitchers, stacked cups and green plants by the sunny window. Clean, cheerful, well-kept and lived-in, a pleasant positive atmosphere. Lighting: bright soft daylight with a warm neutral white balance. Bright, fresh, natural colors with a warm neutral white balance; no teal, no green or blue color cast, no dim or gloomy light, nothing run-down or dirty. Phone-camera look: focus on the face and hands, background slightly soft, the frame very slightly tilted, a little natural grain. Shelves and counters naturally full of the shop's goods, tools and a few everyday items at the edges of the frame, tidy but lived-in. Absolutely no text anywhere: no signs, no menus, no posters, no price tags, no labels, no papers with writing, no logos with letters; packaging is plain and unlabeled. Real skin with visible pores and natural fine lines, natural eyebrows, clear, healthy, kind eyes of normal natural shape and equal size, a relaxed friendly gaze. No microphone, no interviewer, no camera equipment, no other person facing the camera, no watermark. Not a stock photo, not an advertisement.",
+   "refs": [
+    "demos/kf-live/media/f4d17a6b.webp"
+   ]
+  },
+  {
+   "src": "demos/kf-live/media/40aff644.webp",
+   "w": 584,
+   "h": 1040,
+   "model": "Seedream 5.0 Lite",
+   "date": "2026-10-16",
+   "prompt": "Casual smartphone photo, vertical 9:16, snapped by a regular customer standing about two meters away in front of the counter. The same Korean man as in the reference image, with exactly the same face, hairstyle and outfit. He is standing behind the counter and holding up a basket of golden fried chicken a little to show it to a customer standing at the side of the counter, out of frame, eyes on that customer, both feet firmly on the floor, body naturally supported, in a physically natural and realistic position, roughly in the center of the frame from about the knees up. Working as an owner of a neighborhood fried chicken shop. He is chatting while working, lips slightly parted mid-sentence with a friendly expression, not looking at the camera, an unposed moment. Character: a big cheerful grin showing slightly uneven teeth, lively animated face. Setting: a clean bright fried chicken kitchen with a stainless deep fryer, frying baskets and stacked empty chicken boxes. Clean, cheerful, well-kept and lived-in, a pleasant positive atmosphere. Lighting: bright clean white ceiling lights with soft daylight from the door. Bright, fresh, natural colors with a warm neutral white balance; no teal, no green or blue color cast, no dim or gloomy light, nothing run-down or dirty. Phone-camera look: focus on the face and hands, background slightly soft, framing a little off-center, a little natural grain. Shelves and counters naturally full of the shop's goods, tools and a few everyday items at the edges of the frame, tidy but lived-in. Absolutely no text anywhere: no signs, no menus, no posters, no price tags, no labels, no papers with writing, no logos with letters; packaging is plain and unlabeled. Real skin with visible pores and natural fine lines, natural eyebrows, clear, healthy, kind eyes of normal natural shape and equal size, a relaxed friendly gaze. No microphone, no interviewer, no camera equipment, no other person facing the camera, no watermark. Not a stock photo, not an advertisement.",
+   "refs": [
+    "demos/kf-live/media/ee31cce1.webp"
+   ]
+  },
+  {
+   "src": "demos/kf-live/media/9df8e05f.webp",
+   "w": 584,
+   "h": 1040,
+   "model": "Seedream 5.0 Lite",
+   "date": "2026-10-16",
+   "prompt": "Casual smartphone photo, vertical 9:16, snapped by a regular customer standing about two meters away in front of the counter. The same Korean man as in the reference image, with exactly the same face, hairstyle and outfit. He is standing behind the counter and holding up a finished bouquet wrapped in kraft paper a little to show it to a customer standing at the side of the counter, out of frame, eyes on that customer, both feet firmly on the floor, body naturally supported, in a physically natural and realistic position, roughly in the center of the frame from about the knees up. Working as an owner of a small flower shop. He is chatting while working, lips slightly parted mid-sentence with a warm smile, not looking at the camera, an unposed moment. Character: a soft, attentive smile and neat, tidy appearance. Setting: a bright sunny flower shop with buckets of fresh flowers, rolls of kraft paper and a wooden worktable with cut stems. Clean, cheerful, well-kept and lived-in, a pleasant positive atmosphere. Lighting: warm sunny late-morning light streaming in, cheerful and airy. Bright, fresh, natural colors with a warm neutral white balance; no teal, no green or blue color cast, no dim or gloomy light, nothing run-down or dirty. Phone-camera look: focus on the face and hands, background slightly soft, framing a little off-center, a little natural grain. Shelves and counters naturally full of the shop's goods, tools and a few everyday items at the edges of the frame, tidy but lived-in. Absolutely no text anywhere: no signs, no menus, no posters, no price tags, no labels, no papers with writing, no logos with letters; packaging is plain and unlabeled. Real skin with visible pores and natural fine lines, natural eyebrows, clear, healthy, kind eyes of normal natural shape and equal size, a relaxed friendly gaze. No microphone, no interviewer, no camera equipment, no other person facing the camera, no watermark. Not a stock photo, not an advertisement.",
+   "refs": [
+    "demos/kf-live/media/c197b837.webp"
+   ]
+  },
+  {
+   "src": "demos/kf-live/media/76a5e825.webp",
+   "w": 584,
+   "h": 1040,
+   "model": "Seedream 5.0 Lite",
+   "date": "2026-10-16",
+   "prompt": "Casual smartphone photo, vertical 9:16, snapped by a regular customer standing about two meters away in front of the counter. The same Korean man as in the reference image, with exactly the same face, hairstyle and outfit. He is standing beside the car with both feet on the floor, checking the engine with a flashlight, both feet firmly on the floor, body naturally supported, in a physically natural and realistic position, roughly in the center of the frame from about the knees up. Working as an owner of an auto repair shop. He is chatting while working, lips slightly parted mid-sentence with a warm smile, eyes on the work, not looking at the camera, an unposed moment. Character: a serious, concentrated expression that breaks into a small half smile at one corner of the mouth. Setting: a bright clean auto repair garage with the big shutter open to daylight, a red tool cart and a silver car with its hood open. Clean, cheerful, well-kept and lived-in, a pleasant positive atmosphere. Lighting: bright natural daylight from a big front window filling the shop. Bright, fresh, natural colors with a warm neutral white balance; no teal, no green or blue color cast, no dim or gloomy light, nothing run-down or dirty. Phone-camera look: focus on the face and hands, background slightly soft, the edge of the counter softly blurred in the near foreground, a little natural grain. Shelves and counters naturally full of the shop's goods, tools and a few everyday items at the edges of the frame, tidy but lived-in. Absolutely no text anywhere: no signs, no menus, no posters, no price tags, no labels, no papers with writing, no logos with letters; packaging is plain and unlabeled. Real skin with visible pores and natural fine lines, natural eyebrows, clear, healthy, kind eyes of normal natural shape and equal size, a relaxed friendly gaze. No microphone, no interviewer, no camera equipment, no other person facing the camera, no watermark. Not a stock photo, not an advertisement.",
+   "refs": [
+    "demos/kf-live/media/baf7831a.webp"
+   ]
+  },
+  {
+   "src": "demos/kf-live/media/2dd9859e.webp",
+   "w": 584,
+   "h": 1040,
+   "model": "Seedream 5.0 Lite",
+   "date": "2026-10-16",
+   "prompt": "Casual smartphone photo, vertical 9:16, snapped by a regular customer standing about two meters away in front of the counter. The same Korean man as in the reference image, with exactly the same face, hairstyle and outfit. He is standing behind the counter and holding up a small finished cream cake on a cake board a little to show it to a customer standing at the side of the counter, out of frame, eyes on that customer, both feet firmly on the floor, body naturally supported, in a physically natural and realistic position, roughly in the center of the frame from about the knees up. Working as an owner of a small cake shop. He is chatting while working, lips slightly parted mid-sentence with a friendly expression, not looking at the camera, an unposed moment. Character: a shy, sweet smile and a careful, gentle way of handling small things with his big hands. Setting: a bright pastel cake shop kitchen with a turntable, piping bags, fresh strawberries and small finished cakes. Clean, cheerful, well-kept and lived-in, a pleasant positive atmosphere. Lighting: bright natural daylight from a big front window filling the shop. Bright, fresh, natural colors with a warm neutral white balance; no teal, no green or blue color cast, no dim or gloomy light, nothing run-down or dirty. Phone-camera look: focus on the face and hands, background slightly soft, the edge of the counter softly blurred in the near foreground, a little natural grain. Shelves and counters naturally full of the shop's goods, tools and a few everyday items at the edges of the frame, tidy but lived-in. Absolutely no text anywhere: no signs, no menus, no posters, no price tags, no labels, no papers with writing, no logos with letters; packaging is plain and unlabeled. Real skin with visible pores and natural fine lines, natural eyebrows, clear, healthy, kind eyes of normal natural shape and equal size, a relaxed friendly gaze. No microphone, no interviewer, no camera equipment, no other person facing the camera, no watermark. Not a stock photo, not an advertisement.",
+   "refs": [
+    "demos/kf-live/media/b0b098f8.webp"
+   ]
+  },
+  {
+   "src": "demos/kf-live/media/06814cac.webp",
+   "w": 1100,
+   "h": 618,
+   "model": "Seedream 5.0 Lite",
+   "date": "2026-10-16",
+   "prompt": "Real unretouched photo, three-panel character reference sheet of one real Korean person, 16:9 landscape, shot in a bright photo studio on a plain light-gray seamless backdrop, three vertical panels separated by thin dividers: left panel, a full-body front view standing naturally facing the camera with both arms relaxed at the sides; middle panel, a full-body back view of the same person in the same standing pose seen from behind, nothing held behind the back; right panel, the widest, a close-up portrait of the face and shoulders looking at the camera with the signature expression. Full-body panels show head to toe with shoes and feet on the floor. Identical face, hair and outfit in every panel. Empty hands. Bright soft even studio light, clean natural colors, 50mm lens, true-to-life photograph. No text, no labels, no logos anywhere. Person: An attractive but ordinary-looking Korean man, 40 years old, good-looking in an everyday approachable way, like a handsome neighborhood shop owner rather than a celebrity, not a model, not an idol. A lean build, a clean-cut face with a defined jawline, focused calm eyes, short neat hair. Clear, healthy, kind eyes of normal natural shape and equal size, a relaxed friendly gaze. Not perfect: a slightly crooked front tooth when smiling, faint freckles on the nose, a slightly asymmetric smile. Real skin with visible pores and a few tiny blemishes, age-appropriate fine lines, natural not-groomed eyebrows, no airbrushing, no beauty filter, no heavy makeup. Natural black or dark brown hair with no gray hair. Expression and body language: a focused, proud expression with a faint satisfied smile, very neat working posture. Working as an owner of a small neighborhood bakery. Wearing a white t-shirt under a beige apron lightly dusted with flour, an opaque white cotton baker cap covering all of the hair and beige pants, clean and neat with natural fabric creases, comfortable work shoes. Natural relaxed standing posture, weight slightly on one leg."
+  },
+  {
+   "src": "demos/kf-live/media/92d7f176.webp",
+   "w": 1100,
+   "h": 618,
+   "model": "Seedream 5.0 Lite",
+   "date": "2026-10-16",
+   "prompt": "Real unretouched photo, three-panel character reference sheet of one real Korean person, 16:9 landscape, shot in a bright photo studio on a plain light-gray seamless backdrop, three vertical panels separated by thin dividers: left panel, a full-body front view standing naturally facing the camera with both arms relaxed at the sides; middle panel, a full-body back view of the same person in the same standing pose seen from behind, nothing held behind the back; right panel, the widest, a close-up portrait of the face and shoulders looking at the camera with the signature expression. Full-body panels show head to toe with shoes and feet on the floor. Identical face, hair and outfit in every panel. Empty hands. Bright soft even studio light, clean natural colors, 50mm lens, true-to-life photograph. No text, no labels, no logos anywhere. Person: An attractive but ordinary-looking Korean woman, 42 years old, good-looking in an everyday approachable way, like a handsome neighborhood shop owner rather than a celebrity, not a model, not an idol. A slim build, a calm oval face, long hair in a low bun, natural bare face. Clear, healthy, kind eyes of normal natural shape and equal size, a relaxed friendly gaze. Not perfect: a slightly crooked front tooth when smiling, slightly uneven skin tone with visible pores, a slightly asymmetric smile. Real skin with visible pores and a few tiny blemishes, age-appropriate fine lines, natural not-groomed eyebrows, no airbrushing, no beauty filter, no heavy makeup. Natural black or dark brown hair with no gray hair. Expression and body language: a calm, serene concentration with a faint gentle smile. Working as an owner of a small flower shop. Wearing a dark green canvas apron over a cream knit cardigan and light blue jeans, clean and neat with natural fabric creases, comfortable work shoes. Natural relaxed standing posture, weight slightly on one leg."
+  },
+  {
+   "src": "demos/kf-live/media/f1c3b892.webp",
+   "w": 1100,
+   "h": 618,
+   "model": "Seedream 5.0 Lite",
+   "date": "2026-10-16",
+   "prompt": "Real unretouched photo, three-panel character reference sheet of one real Korean person, 16:9 landscape, shot in a bright photo studio on a plain light-gray seamless backdrop, three vertical panels separated by thin dividers: left panel, a full-body front view standing naturally facing the camera with both arms relaxed at the sides; middle panel, a full-body back view of the same person in the same standing pose seen from behind, nothing held behind the back; right panel, the widest, a close-up portrait of the face and shoulders looking at the camera with the signature expression. Full-body panels show head to toe with shoes and feet on the floor. Identical face, hair and outfit in every panel. Empty hands. Bright soft even studio light, clean natural colors, 50mm lens, true-to-life photograph. No text, no labels, no logos anywhere. Person: An attractive but ordinary-looking Korean woman, 39 years old, good-looking in an everyday approachable way, like a handsome neighborhood shop owner rather than a celebrity, not a model, not an idol. A petite slim build, a soft round face, gently downturned round eyes, a mid-height ponytail. Clear, healthy, kind eyes of normal natural shape and equal size, a relaxed friendly gaze. Not perfect: a faint small scar near one eyebrow, faint acne scars on the cheeks, a slightly crooked front tooth when smiling. Real skin with visible pores and a few tiny blemishes, age-appropriate fine lines, natural not-groomed eyebrows, no airbrushing, no beauty filter, no heavy makeup. Natural black or dark brown hair with no gray hair. Expression and body language: a sweet, friendly smile and soft gentle movements. Working as a pet grooming shop owner. Wearing a mint grooming smock over a white t-shirt and gray jogger pants, clean and neat with natural fabric creases, comfortable work shoes. Natural relaxed standing posture, weight slightly on one leg."
+  },
+  {
+   "src": "demos/kf-live/media/47fa90b3.webp",
+   "w": 1100,
+   "h": 618,
+   "model": "Seedream 5.0 Lite",
+   "date": "2026-10-16",
+   "prompt": "Real unretouched photo, three-panel character reference sheet of one real Korean person, 16:9 landscape, shot in a bright photo studio on a plain light-gray seamless backdrop, three vertical panels separated by thin dividers: left panel, a full-body front view standing naturally facing the camera with both arms relaxed at the sides; middle panel, a full-body back view of the same person in the same standing pose seen from behind, nothing held behind the back; right panel, the widest, a close-up portrait of the face and shoulders looking at the camera with the signature expression. Full-body panels show head to toe with shoes and feet on the floor. Identical face, hair and outfit in every panel. Empty hands. Bright soft even studio light, clean natural colors, 50mm lens, true-to-life photograph. No text, no labels, no logos anywhere. Person: An attractive but ordinary-looking Korean woman, 38 years old, good-looking in an everyday approachable way, like a handsome neighborhood shop owner rather than a celebrity, not a model, not an idol. A very petite small build, a youthful round face, a short ponytail, strong forearms for her size. Clear, healthy, kind eyes of normal natural shape and equal size, a relaxed friendly gaze. Not perfect: a small mole near the lips, a small mole on one cheek, a slightly uneven jawline. Real skin with visible pores and a few tiny blemishes, age-appropriate fine lines, natural not-groomed eyebrows, no airbrushing, no beauty filter, no heavy makeup. Natural black or dark brown hair with no gray hair. Expression and body language: a cheerful determined smile while doing heavy work easily. Working as an owner of a neighborhood fruit and vegetable shop. Wearing a red fleece jacket under a dark green apron with a front pocket and gray work pants, clean and neat with natural fabric creases, comfortable work shoes. Natural relaxed standing posture, weight slightly on one leg."
+  },
+  {
+   "src": "demos/kf-live/media/f4d17a6b.webp",
+   "w": 1100,
+   "h": 618,
+   "model": "Seedream 5.0 Lite",
+   "date": "2026-10-16",
+   "prompt": "Real unretouched photo, three-panel character reference sheet of one real Korean person, 16:9 landscape, shot in a bright photo studio on a plain light-gray seamless backdrop, three vertical panels separated by thin dividers: left panel, a full-body front view standing naturally facing the camera with both arms relaxed at the sides; middle panel, a full-body back view of the same person in the same standing pose seen from behind, nothing held behind the back; right panel, the widest, a close-up portrait of the face and shoulders looking at the camera with the signature expression. Full-body panels show head to toe with shoes and feet on the floor. Identical face, hair and outfit in every panel. Empty hands. Bright soft even studio light, clean natural colors, 50mm lens, true-to-life photograph. No text, no labels, no logos anywhere. Person: An attractive but ordinary-looking Korean man, 38 years old, good-looking in an everyday approachable way, like a handsome neighborhood shop owner rather than a celebrity, not a model, not an idol. A slim average build, a soft oval face, gentle double eyelids, softly wavy medium-short hair, thin metal-frame glasses. Clear, healthy, kind eyes of normal natural shape and equal size, a relaxed friendly gaze. Not perfect: a slightly uneven jawline, a slightly asymmetric smile, faint freckles on the nose. Real skin with visible pores and a few tiny blemishes, age-appropriate fine lines, natural not-groomed eyebrows, no airbrushing, no beauty filter, no heavy makeup. Natural black or dark brown hair with no gray hair. Expression and body language: a soft, attentive smile and neat, tidy appearance. Working as an owner of a small neighborhood cafe. Wearing a brown cross-back apron over a cream knit sweater and beige pants, clean and neat with natural fabric creases, comfortable work shoes. Natural relaxed standing posture, weight slightly on one leg."
+  },
+  {
+   "src": "demos/kf-live/media/ee31cce1.webp",
+   "w": 1100,
+   "h": 618,
+   "model": "Seedream 5.0 Lite",
+   "date": "2026-10-16",
+   "prompt": "Real unretouched photo, three-panel character reference sheet of one real Korean person, 16:9 landscape, shot in a bright photo studio on a plain light-gray seamless backdrop, three vertical panels separated by thin dividers: left panel, a full-body front view standing naturally facing the camera with both arms relaxed at the sides; middle panel, a full-body back view of the same person in the same standing pose seen from behind, nothing held behind the back; right panel, the widest, a close-up portrait of the face and shoulders looking at the camera with the signature expression. Full-body panels show head to toe with shoes and feet on the floor. Identical face, hair and outfit in every panel. Empty hands. Bright soft even studio light, clean natural colors, 50mm lens, true-to-life photograph. No text, no labels, no logos anywhere. Person: An attractive but ordinary-looking Korean man, 37 years old, good-looking in an everyday approachable way, like a handsome neighborhood shop owner rather than a celebrity, not a model, not an idol. An average build with a slight belly, a round expressive face, bright eyes, short two-block haircut, wearing black horn-rimmed glasses. Clear, healthy, kind eyes of normal natural shape and equal size, a relaxed friendly gaze. Not perfect: slightly thin lips, slightly uneven skin tone with visible pores, a slightly wide nose. Real skin with visible pores and a few tiny blemishes, age-appropriate fine lines, natural not-groomed eyebrows, no airbrushing, no beauty filter, no heavy makeup. Natural black or dark brown hair with no gray hair. Expression and body language: a big cheerful grin showing slightly uneven teeth, lively animated face. Working as an owner of a neighborhood fried chicken shop. Wearing a white t-shirt under a red apron, a red cap pulled down covering the hair and blue jeans, clean and neat with natural fabric creases, comfortable work shoes. Natural relaxed standing posture, weight slightly on one leg."
+  },
+  {
+   "src": "demos/kf-live/media/caccc900.webp",
+   "w": 1100,
+   "h": 618,
+   "model": "Seedream 5.0 Lite",
+   "date": "2026-10-16",
+   "prompt": "Real unretouched photo, three-panel character reference sheet of one real Korean person, 16:9 landscape, shot in a bright photo studio on a plain light-gray seamless backdrop, three vertical panels separated by thin dividers: left panel, a full-body front view standing naturally facing the camera with both arms relaxed at the sides; middle panel, a full-body back view of the same person in the same standing pose seen from behind, nothing held behind the back; right panel, the widest, a close-up portrait of the face and shoulders looking at the camera with the signature expression. Full-body panels show head to toe with shoes and feet on the floor. Identical face, hair and outfit in every panel. Empty hands. Bright soft even studio light, clean natural colors, 50mm lens, true-to-life photograph. No text, no labels, no logos anywhere. Person: An attractive but ordinary-looking Korean woman, 34 years old, good-looking in an everyday approachable way, like a handsome neighborhood shop owner rather than a celebrity, not a model, not an idol. An athletic toned build, a healthy tanned face, a high ponytail. Clear, healthy, kind eyes of normal natural shape and equal size, a relaxed friendly gaze. Not perfect: ears that stick out a little, faint acne scars on the cheeks, slightly uneven eyebrows with a few stray hairs. Real skin with visible pores and a few tiny blemishes, age-appropriate fine lines, natural not-groomed eyebrows, no airbrushing, no beauty filter, no heavy makeup. Natural black or dark brown hair with no gray hair. Expression and body language: an energetic encouraging smile and upright sporty posture. Working as a gym owner and personal trainer. Wearing a navy short-sleeve gym t-shirt with a small plain logo and gray training pants, clean and neat with natural fabric creases, comfortable work shoes. Natural relaxed standing posture, weight slightly on one leg."
+  },
+  {
+   "src": "demos/kf-live/media/69215894.webp",
+   "w": 1100,
+   "h": 618,
+   "model": "Seedream 5.0 Lite",
+   "date": "2026-10-16",
+   "prompt": "Real unretouched photo, three-panel character reference sheet of one real Korean person, 16:9 landscape, shot in a bright photo studio on a plain light-gray seamless backdrop, three vertical panels separated by thin dividers: left panel, a full-body front view standing naturally facing the camera with both arms relaxed at the sides; middle panel, a full-body back view of the same person in the same standing pose seen from behind, nothing held behind the back; right panel, the widest, a close-up portrait of the face and shoulders looking at the camera with the signature expression. Full-body panels show head to toe with shoes and feet on the floor. Identical face, hair and outfit in every panel. Empty hands. Bright soft even studio light, clean natural colors, 50mm lens, true-to-life photograph. No text, no labels, no logos anywhere. Person: An attractive but ordinary-looking Korean man, 40 years old, good-looking in an everyday approachable way, like a handsome neighborhood shop owner rather than a celebrity, not a model, not an idol. An athletic muscular build with broad chest and strong arms, a square jaw, friendly bright eyes, short crew cut, a slightly tanned complexion. Clear, healthy, kind eyes of normal natural shape and equal size, a relaxed friendly gaze. Not perfect: a small mole on one cheek, a little redness on the cheeks, a slightly asymmetric smile. Real skin with visible pores and a few tiny blemishes, age-appropriate fine lines, natural not-groomed eyebrows, no airbrushing, no beauty filter, no heavy makeup. Natural black or dark brown hair with no gray hair. Expression and body language: a bright, kind open smile, gentle body language despite the strong build. Working as a taekwondo studio master. Wearing a white taekwondo uniform with a black belt, clean and neat with natural fabric creases, comfortable work shoes. Natural relaxed standing posture, weight slightly on one leg."
+  },
+  {
+   "src": "demos/kf-live/media/2f53ea2a.webp",
+   "w": 1100,
+   "h": 618,
+   "model": "Seedream 5.0 Lite",
+   "date": "2026-10-16",
+   "prompt": "Real unretouched photo, three-panel character reference sheet of one real Korean person, 16:9 landscape, shot in a bright photo studio on a plain light-gray seamless backdrop, three vertical panels separated by thin dividers: left panel, a full-body front view standing naturally facing the camera with both arms relaxed at the sides; middle panel, a full-body back view of the same person in the same standing pose seen from behind, nothing held behind the back; right panel, the widest, a close-up portrait of the face and shoulders looking at the camera with the signature expression. Full-body panels show head to toe with shoes and feet on the floor. Identical face, hair and outfit in every panel. Empty hands. Bright soft even studio light, clean natural colors, 50mm lens, true-to-life photograph. No text, no labels, no logos anywhere. Person: An attractive but ordinary-looking Korean woman, 43 years old, good-looking in an everyday approachable way, like a handsome neighborhood shop owner rather than a celebrity, not a model, not an idol. A slim build, a neat straight bob at the jaw, a sharp oval face, slightly upturned eyes, natural light makeup. Clear, healthy, kind eyes of normal natural shape and equal size, a relaxed friendly gaze. Not perfect: slightly thin lips, a slightly crooked front tooth when smiling, a faint small scar near one eyebrow. Real skin with visible pores and a few tiny blemishes, age-appropriate fine lines, natural not-groomed eyebrows, no airbrushing, no beauty filter, no heavy makeup. Natural black or dark brown hair with no gray hair. Expression and body language: a composed, competent expression with a warm, reassuring smile. Working as a private academy director. Wearing a light blue oxford shirt under a navy cardigan with a lanyard ID card and gray slacks, clean and neat with natural fabric creases, comfortable work shoes. Natural relaxed standing posture, weight slightly on one leg."
+  },
+  {
+   "src": "demos/kf-live/media/bd486eb2.webp",
+   "w": 1100,
+   "h": 618,
+   "model": "Seedream 5.0 Lite",
+   "date": "2026-10-16",
+   "prompt": "Real unretouched photo, three-panel character reference sheet of one real Korean person, 16:9 landscape, shot in a bright photo studio on a plain light-gray seamless backdrop, three vertical panels separated by thin dividers: left panel, a full-body front view standing naturally facing the camera with both arms relaxed at the sides; middle panel, a full-body back view of the same person in the same standing pose seen from behind, nothing held behind the back; right panel, the widest, a close-up portrait of the face and shoulders looking at the camera with the signature expression. Full-body panels show head to toe with shoes and feet on the floor. Identical face, hair and outfit in every panel. Empty hands. Bright soft even studio light, clean natural colors, 50mm lens, true-to-life photograph. No text, no labels, no logos anywhere. Person: An attractive but ordinary-looking Korean woman, 36 years old, good-looking in an everyday approachable way, like a handsome neighborhood shop owner rather than a celebrity, not a model, not an idol. An athletic toned build, a healthy tanned face, a high ponytail. Clear, healthy, kind eyes of normal natural shape and equal size, a relaxed friendly gaze. Not perfect: faint freckles on the nose, a slightly uneven jawline, faint acne scars on the cheeks. Real skin with visible pores and a few tiny blemishes, age-appropriate fine lines, natural not-groomed eyebrows, no airbrushing, no beauty filter, no heavy makeup. Natural black or dark brown hair with no gray hair. Expression and body language: an energetic encouraging smile and upright sporty posture. Working as a taekwondo studio master. Wearing a white taekwondo uniform with a black belt, clean and neat with natural fabric creases, comfortable work shoes. Natural relaxed standing posture, weight slightly on one leg."
+  },
+  {
+   "src": "demos/kf-live/media/c197b837.webp",
+   "w": 1100,
+   "h": 618,
+   "model": "Seedream 5.0 Lite",
+   "date": "2026-10-16",
+   "prompt": "Real unretouched photo, three-panel character reference sheet of one real Korean person, 16:9 landscape, shot in a bright photo studio on a plain light-gray seamless backdrop, three vertical panels separated by thin dividers: left panel, a full-body front view standing naturally facing the camera with both arms relaxed at the sides; middle panel, a full-body back view of the same person in the same standing pose seen from behind, nothing held behind the back; right panel, the widest, a close-up portrait of the face and shoulders looking at the camera with the signature expression. Full-body panels show head to toe with shoes and feet on the floor. Identical face, hair and outfit in every panel. Empty hands. Bright soft even studio light, clean natural colors, 50mm lens, true-to-life photograph. No text, no labels, no logos anywhere. Person: An attractive but ordinary-looking Korean man, 32 years old, good-looking in an everyday approachable way, like a handsome neighborhood shop owner rather than a celebrity, not a model, not an idol. A slim average build, a soft oval face, gentle double eyelids, softly wavy medium-short hair, thin metal-frame glasses. Clear, healthy, kind eyes of normal natural shape and equal size, a relaxed friendly gaze. Not perfect: slightly thin lips, a slightly asymmetric smile, a faint small scar near one eyebrow. Real skin with visible pores and a few tiny blemishes, age-appropriate fine lines, natural not-groomed eyebrows, no airbrushing, no beauty filter, no heavy makeup. Natural black or dark brown hair with no gray hair. Expression and body language: a soft, attentive smile and neat, tidy appearance. Working as an owner of a small flower shop. Wearing a beige linen apron over a light blue striped shirt and navy wide pants, clean and neat with natural fabric creases, comfortable work shoes. Natural relaxed standing posture, weight slightly on one leg."
+  },
+  {
+   "src": "demos/kf-live/media/baf7831a.webp",
+   "w": 1100,
+   "h": 618,
+   "model": "Seedream 5.0 Lite",
+   "date": "2026-10-16",
+   "prompt": "Real unretouched photo, three-panel character reference sheet of one real Korean person, 16:9 landscape, shot in a bright photo studio on a plain light-gray seamless backdrop, three vertical panels separated by thin dividers: left panel, a full-body front view standing naturally facing the camera with both arms relaxed at the sides; middle panel, a full-body back view of the same person in the same standing pose seen from behind, nothing held behind the back; right panel, the widest, a close-up portrait of the face and shoulders looking at the camera with the signature expression. Full-body panels show head to toe with shoes and feet on the floor. Identical face, hair and outfit in every panel. Empty hands. Bright soft even studio light, clean natural colors, 50mm lens, true-to-life photograph. No text, no labels, no logos anywhere. Person: An attractive but ordinary-looking Korean man, 36 years old, good-looking in an everyday approachable way, like a handsome neighborhood shop owner rather than a celebrity, not a model, not an idol. A lean, wiry build, a slightly angular face with defined cheekbones, thick straight eyebrows that are a little unruly, calm focused eyes, short side-parted hair. Clear, healthy, kind eyes of normal natural shape and equal size, a relaxed friendly gaze. Not perfect: a slightly asymmetric smile, ears that stick out a little, slightly uneven skin tone with visible pores. Real skin with visible pores and a few tiny blemishes, age-appropriate fine lines, natural not-groomed eyebrows, no airbrushing, no beauty filter, no heavy makeup. Natural black or dark brown hair with no gray hair. Expression and body language: a serious, concentrated expression that breaks into a small half smile at one corner of the mouth. Working as an owner of an auto repair shop. Wearing dark navy mechanic coveralls with a small plain name patch, clean and well-kept, clean and neat with natural fabric creases, comfortable work shoes. Natural relaxed standing posture, weight slightly on one leg."
+  },
+  {
+   "src": "demos/kf-live/media/b0b098f8.webp",
+   "w": 1100,
+   "h": 618,
+   "model": "Seedream 5.0 Lite",
+   "date": "2026-10-16",
+   "prompt": "Real unretouched photo, three-panel character reference sheet of one real Korean person, 16:9 landscape, shot in a bright photo studio on a plain light-gray seamless backdrop, three vertical panels separated by thin dividers: left panel, a full-body front view standing naturally facing the camera with both arms relaxed at the sides; middle panel, a full-body back view of the same person in the same standing pose seen from behind, nothing held behind the back; right panel, the widest, a close-up portrait of the face and shoulders looking at the camera with the signature expression. Full-body panels show head to toe with shoes and feet on the floor. Identical face, hair and outfit in every panel. Empty hands. Bright soft even studio light, clean natural colors, 50mm lens, true-to-life photograph. No text, no labels, no logos anywhere. Person: An attractive but ordinary-looking Korean man, 35 years old, good-looking in an everyday approachable way, like a handsome neighborhood shop owner rather than a celebrity, not a model, not an idol. Very tall and broad-shouldered with big hands, a round friendly face, gently downturned round eyes like a big puppy, short slightly messy hair. Clear, healthy, kind eyes of normal natural shape and equal size, a relaxed friendly gaze. Not perfect: ears that stick out a little, a small mole near the lips, a faint small scar near one eyebrow. Real skin with visible pores and a few tiny blemishes, age-appropriate fine lines, natural not-groomed eyebrows, no airbrushing, no beauty filter, no heavy makeup. Natural black or dark brown hair with no gray hair. Expression and body language: a shy, sweet smile and a careful, gentle way of handling small things with his big hands. Working as an owner of a small cake shop. Wearing a cream knit sweater under a beige apron, the hair tied back under a white bandana, clean and neat with natural fabric creases, comfortable work shoes. Natural relaxed standing posture, weight slightly on one leg."
+  },
+  {
+   "src": "demos/kf-live/media/555f1590.webp",
+   "w": 1100,
+   "h": 618,
+   "model": "Seedream 5.0 Lite",
+   "date": "2026-10-16",
+   "prompt": "Real unretouched photo, three-panel character reference sheet of one real Korean person, 16:9 landscape, shot in a bright photo studio on a plain light-gray seamless backdrop, three vertical panels separated by thin dividers: left panel, a full-body front view standing naturally facing the camera with both arms relaxed at the sides; middle panel, a full-body back view of the same person in the same standing pose seen from behind, nothing held behind the back; right panel, the widest, a close-up portrait of the face and shoulders looking at the camera with the signature expression. Full-body panels show head to toe with shoes and feet on the floor. Identical face, hair and outfit in every panel. Empty hands. Bright soft even studio light, clean natural colors, 50mm lens, true-to-life photograph. No text, no labels, no logos anywhere. Person: An attractive but ordinary-looking Korean woman, 35 years old, good-looking in an everyday approachable way, like a handsome neighborhood shop owner rather than a celebrity, not a model, not an idol. A petite slim build, a soft round face, gently downturned round eyes, a mid-height ponytail. Clear, healthy, kind eyes of normal natural shape and equal size, a relaxed friendly gaze. Not perfect: slightly uneven eyebrows with a few stray hairs, a small mole on one cheek, a faint small scar near one eyebrow. Real skin with visible pores and a few tiny blemishes, age-appropriate fine lines, natural not-groomed eyebrows, no airbrushing, no beauty filter, no heavy makeup. Natural black or dark brown hair with no gray hair. Expression and body language: a sweet, friendly smile and soft gentle movements. Working as a neighborhood hair salon owner. Wearing a black waist apron over an oatmeal knit top and wide jeans, clean and neat with natural fabric creases, comfortable work shoes. Natural relaxed standing posture, weight slightly on one leg."
+  },
+  {
+   "src": "demos/kf-live/media/3ff52e2b.webp",
+   "w": 1100,
+   "h": 618,
+   "model": "Seedream 5.0 Lite",
+   "date": "2026-10-16",
+   "prompt": "Real unretouched photo, three-panel character reference sheet of one real Korean person, 16:9 landscape, shot in a bright photo studio on a plain light-gray seamless backdrop, three vertical panels separated by thin dividers: left panel, a full-body front view standing naturally facing the camera with both arms relaxed at the sides; middle panel, a full-body back view of the same person in the same standing pose seen from behind, nothing held behind the back; right panel, the widest, a close-up portrait of the face and shoulders looking at the camera with the signature expression. Full-body panels show head to toe with shoes and feet on the floor. Identical face, hair and outfit in every panel. Empty hands. Bright soft even studio light, clean natural colors, 50mm lens, true-to-life photograph. No text, no labels, no logos anywhere. Person: An attractive but ordinary-looking Korean man, 41 years old, good-looking in an everyday approachable way, like a handsome neighborhood shop owner rather than a celebrity, not a model, not an idol. A sturdy broad build, a sun-tanned square face with laugh lines, short cropped hair, strong hands, wearing black horn-rimmed glasses. Clear, healthy, kind eyes of normal natural shape and equal size, a relaxed friendly gaze. Not perfect: a small mole on one cheek, a little redness on the cheeks, a faint small scar near one eyebrow. Real skin with visible pores and a few tiny blemishes, age-appropriate fine lines, natural not-groomed eyebrows, no airbrushing, no beauty filter, no heavy makeup. Natural black or dark brown hair with no gray hair. Expression and body language: a hearty, reliable grin and a solid, confident stance. Working as an owner of a small interior remodeling company. Wearing a navy quarter-zip work sweatshirt and khaki work pants with a tape measure clipped to the belt, clean and neat with natural fabric creases, comfortable work shoes. Natural relaxed standing posture, weight slightly on one leg."
+  },
+  {
+   "src": "demos/kf-live/media/d86cb822.webp",
+   "w": 1100,
+   "h": 618,
+   "model": "Seedream 5.0 Lite",
+   "date": "2026-10-16",
+   "prompt": "Real unretouched photo, three-panel character reference sheet of one real Korean person, 16:9 landscape, shot in a bright photo studio on a plain light-gray seamless backdrop, three vertical panels separated by thin dividers: left panel, a full-body front view standing naturally facing the camera with both arms relaxed at the sides; middle panel, a full-body back view of the same person in the same standing pose seen from behind, nothing held behind the back; right panel, the widest, a close-up portrait of the face and shoulders looking at the camera with the signature expression. Full-body panels show head to toe with shoes and feet on the floor. Identical face, hair and outfit in every panel. Empty hands. Bright soft even studio light, clean natural colors, 50mm lens, true-to-life photograph. No text, no labels, no logos anywhere. Person: An attractive but ordinary-looking Korean man, 38 years old, good-looking in an everyday approachable way, like a handsome neighborhood shop owner rather than a celebrity, not a model, not an idol. An athletic muscular build with broad chest and strong arms, a square jaw, friendly bright eyes, short crew cut, a slightly tanned complexion. Clear, healthy, kind eyes of normal natural shape and equal size, a relaxed friendly gaze. Not perfect: faint freckles on the nose, a faint small scar near one eyebrow, a little redness on the cheeks. Real skin with visible pores and a few tiny blemishes, age-appropriate fine lines, natural not-groomed eyebrows, no airbrushing, no beauty filter, no heavy makeup. Natural black or dark brown hair with no gray hair. Expression and body language: a bright, kind open smile, gentle body language despite the strong build. Working as a gym owner and personal trainer. Wearing a navy short-sleeve gym t-shirt with a small plain logo and gray training pants, clean and neat with natural fabric creases, comfortable work shoes. Natural relaxed standing posture, weight slightly on one leg."
+  },
+  {
+   "src": "demos/kf-live/media/9d9879d0.webp",
+   "w": 1100,
+   "h": 618,
+   "model": "Seedream 5.0 Lite",
+   "date": "2026-10-16",
+   "prompt": "Real unretouched photo, three-panel character reference sheet of one real Korean person, 16:9 landscape, shot in a bright photo studio on a plain light-gray seamless backdrop, three vertical panels separated by thin dividers: left panel, a full-body front view standing naturally facing the camera with both arms relaxed at the sides; middle panel, a full-body back view of the same person in the same standing pose seen from behind, nothing held behind the back; right panel, the widest, a close-up portrait of the face and shoulders looking at the camera with the signature expression. Full-body panels show head to toe with shoes and feet on the floor. Identical face, hair and outfit in every panel. Empty hands. Bright soft even studio light, clean natural colors, 50mm lens, true-to-life photograph. No text, no labels, no logos anywhere. Person: An attractive but ordinary-looking Korean woman, 41 years old, good-looking in an everyday approachable way, like a handsome neighborhood shop owner rather than a celebrity, not a model, not an idol. A slim build, a neat straight bob at the jaw, a sharp oval face, slightly upturned eyes, natural light makeup. Clear, healthy, kind eyes of normal natural shape and equal size, a relaxed friendly gaze. Not perfect: slightly uneven eyebrows with a few stray hairs, a slightly wide nose, faint acne scars on the cheeks. Real skin with visible pores and a few tiny blemishes, age-appropriate fine lines, natural not-groomed eyebrows, no airbrushing, no beauty filter, no heavy makeup. Natural black or dark brown hair with no gray hair. Expression and body language: a composed, competent expression with a warm, reassuring smile. Working as a pharmacist who owns a neighborhood pharmacy. Wearing a white pharmacist gown over a light blue shirt with a small blank name badge and navy slacks, clean and neat with natural fabric creases, comfortable work shoes. Natural relaxed standing posture, weight slightly on one leg."
+  },
+  {
+   "src": "demos/kf-live/media/61f1b54e.webp",
+   "w": 1100,
+   "h": 618,
+   "model": "Seedream 5.0 Lite",
+   "date": "2026-10-16",
+   "prompt": "Real unretouched photo, three-panel character reference sheet of one real Korean person, 16:9 landscape, shot in a bright photo studio on a plain light-gray seamless backdrop, three vertical panels separated by thin dividers: left panel, a full-body front view standing naturally facing the camera with both arms relaxed at the sides; middle panel, a full-body back view of the same person in the same standing pose seen from behind, nothing held behind the back; right panel, the widest, a close-up portrait of the face and shoulders looking at the camera with the signature expression. Full-body panels show head to toe with shoes and feet on the floor. Identical face, hair and outfit in every panel. Empty hands. Bright soft even studio light, clean natural colors, 50mm lens, true-to-life photograph. No text, no labels, no logos anywhere. Person: An attractive but ordinary-looking Korean woman, 40 years old, good-looking in an everyday approachable way, like a handsome neighborhood shop owner rather than a celebrity, not a model, not an idol. A sturdy energetic build, a round face with tanned cheeks, a short layered perm. Clear, healthy, kind eyes of normal natural shape and equal size, a relaxed friendly gaze. Not perfect: a slightly asymmetric smile, a small mole on one cheek, a slightly crooked front tooth when smiling. Real skin with visible pores and a few tiny blemishes, age-appropriate fine lines, natural not-groomed eyebrows, no airbrushing, no beauty filter, no heavy makeup. Natural black or dark brown hair with no gray hair. Expression and body language: a big bright laugh, energetic and quick. Working as an owner of a side-dish shop. Wearing a navy apron over a beige knit top, an opaque white cotton kitchen cap covering all of the hair, floral cotton arm sleeves and black pants, clean and neat with natural fabric creases, comfortable work shoes. Natural relaxed standing posture, weight slightly on one leg."
+  }
+ ]
+}
