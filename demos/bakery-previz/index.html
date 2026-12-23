@@ -23,6 +23,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1
 .shot{display:grid;grid-template-columns:44px 1fr;gap:8px;align-items:center;padding:6px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit}
 .shot.on{border-color:var(--acc);box-shadow:inset 3px 0 0 var(--acc)}
 .shot img,.shot .noimg{width:44px;height:66px;object-fit:cover;border-radius:4px;background:#e7e4dd}
+.shot:has(.noimg){grid-template-columns:1fr;padding:8px 10px}.shot .noimg{display:none}
 .shot .nm{font-weight:600}.shot .meta{font-family:var(--f-mono);font-size:11px;color:var(--sub)}
 .tag{font-size:11px;font-weight:600}.tag.sv{color:var(--ok)}.tag.dr{color:var(--warn)}
 .item{display:flex;align-items:center;gap:6px;padding:4px 6px;border-radius:6px;cursor:pointer}

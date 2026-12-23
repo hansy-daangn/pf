@@ -2256,8 +2256,8 @@
     "src": "assets/stage/cr_10y_jeju2_0_16p8.webp",
     "s": "assets/stage/cr_10y_jeju2_0_16p8.s.webp",
     "at": 16.8,
-    "ar": 1.0,
-    "c": "#444648",
+    "ar": 1.7778,
+    "c": "#71787c",
     "from": "assets/v/cr_10y_jeju2.mp4"
    },
    "1": {
@@ -2332,8 +2332,8 @@
     "src": "assets/stage/cr_10y_moim_0_2p9.webp",
     "s": "assets/stage/cr_10y_moim_0_2p9.s.webp",
     "at": 2.9,
-    "ar": 1.0,
-    "c": "#39392f",
+    "ar": 1.7778,
+    "c": "#57594a",
     "from": "assets/v/cr_10y_moim.mp4"
    },
    "1": {
@@ -3857,8 +3857,8 @@
     "src": "assets/stage/mg_keyword_chuseok_1_1p7.webp",
     "s": "assets/stage/mg_keyword_chuseok_1_1p7.s.webp",
     "at": 1.7,
-    "ar": 0.5639,
-    "c": "#485f6d",
+    "ar": 1.7778,
+    "c": "#3d5a70",
     "from": "assets/v/mg_keyword_chuseok-2.mp4"
    },
    "2": {
@@ -4072,33 +4072,33 @@
   ],
   "dk": {
    "0": {
-    "src": "assets/deck/mg_bizreview_0_15p8.webp",
-    "from": "assets/v/mg_bizreview.sd.mp4@15.8"
+    "src": "assets/deck/mg_bizreview_0_0p9.webp",
+    "from": "assets/v/mg_bizreview.sd.mp4@0.9"
    }
   },
   "st": {
    "0": {
-    "src": "assets/stage/mg_bizreview_0_15p8.webp",
-    "s": "assets/stage/mg_bizreview_0_15p8.s.webp",
-    "at": 15.8,
+    "src": "assets/stage/mg_bizreview_0_0p9.webp",
+    "s": "assets/stage/mg_bizreview_0_0p9.s.webp",
+    "at": 0.9,
     "ar": 1.7778,
-    "c": "#f2f4f0",
+    "c": "#f4f3f1",
     "from": "assets/v/mg_bizreview.mp4"
    },
    "1": {
-    "src": "assets/stage/mg_bizreview_1_15p8.webp",
-    "s": "assets/stage/mg_bizreview_1_15p8.s.webp",
-    "at": 15.8,
+    "src": "assets/stage/mg_bizreview_1_0p9.webp",
+    "s": "assets/stage/mg_bizreview_1_0p9.s.webp",
+    "at": 0.9,
     "ar": 0.5639,
-    "c": "#f3f5f0",
+    "c": "#f6f6f4",
     "from": "assets/v/mg_bizreview-2.mp4"
    },
    "2": {
-    "src": "assets/stage/mg_bizreview_2_15p8.webp",
-    "s": "assets/stage/mg_bizreview_2_15p8.s.webp",
-    "at": 15.8,
+    "src": "assets/stage/mg_bizreview_2_0p9.webp",
+    "s": "assets/stage/mg_bizreview_2_0p9.s.webp",
+    "at": 0.9,
     "ar": 1.0,
-    "c": "#eaede6",
+    "c": "#f0efeb",
     "from": "assets/v/mg_bizreview-3.mp4"
    }
   }

@@ -369,8 +369,8 @@
 <div class="sc" role="group" aria-label="장면 고르기">${MAKE.sc.map((x, i) => `<button type="button" data-k="${i}" aria-pressed="${!i}">${esc(x.t)}</button>`).join('')}</div></div>
 <div class="pr">${row('a', MAKE.a[0], MAKE.a[1])}${row('b', MAKE.b[0], MAKE.b[1])}</div></div></div></section>`; };
   const makeMount = (root, sig) => { const box = $('.mkw', root); if (!box) return; const w = BY[MAKE.w], v = vidsOf(w)[0], B = 'demos/seedance-board-v4/', vid = document.createElement('video'), bs = $$('.sc button', box); let k = 0, on = false;
-    vid.muted = true; vid.playsInline = true; vid.preload = 'none'; vid.setAttribute('aria-hidden', 'true'); const st = i => url(`assets/make/v${i}.jpg`), vf = $('.v .fa', box); vf.innerHTML = `<img class="i2" src="${st(0)}" alt="">`; vf.append(vid);
-    const run = () => { const [a] = MAKE.sc[k].at; vid.classList.remove('on'); if (!on || RM || SAVE || !Auto.on() || document.hidden || $('.theater.on')) { vid.pause(); return; } if (!vid.src) vid.src = url(v.sd || v.hd);
+    vid.muted = true; vid.playsInline = true; vid.preload = 'auto'; vid.setAttribute('aria-hidden', 'true'); const st = i => url(`assets/make/v${i}.jpg`), vf = $('.v .fa', box); vf.innerHTML = `<img class="i2" src="${st(0)}" alt="">`; vf.append(vid);
+    const run = () => { const [a] = MAKE.sc[k].at; vid.classList.remove('on'); if (!on || RM || SAVE || !Auto.on() || document.hidden || $('.theater.on')) { vid.pause(); return; } if (!vid.src) { vid.src = url(v.sd || v.hd); vid.load(); }
       const go = () => { vid.currentTime = a; vid.play().then(() => vid.classList.add('on')).catch(() => { }); }; vid.readyState ? go() : vid.addEventListener('loadedmetadata', go, { once: true }); };
     vid.addEventListener('timeupdate', () => { const [a, b] = MAKE.sc[k].at; if (vid.currentTime > b || vid.currentTime < a - .3) vid.currentTime = a; });
     const set = i => { if (i === k) return; k = i; bs.forEach((b, n) => b.setAttribute('aria-pressed', n === i)); const x = MAKE.sc[i]; $('.i0', box).src = url(`${B}pv/${x.pv}.jpg`); $('.i1', box).src = url(`${B}th/${x.im}.jpg`); $('.i2', box).src = st(i); run(); };
@@ -384,7 +384,7 @@
   const Deck = (() => {
     const list = () => (S.H.decks || []).map(d => {
       const cards = (d.cards || []).map(c => { const w = BY[c.w], v = w && vidsOf(w)[c.v || 0]; if (!v || (w.grade ?? 3) > 2) return null; const x = ((S.X[w.id] || {}).dk || {})[c.v || 0], ep = String(v.label || '').split(' — ');
-        return { w, v, vi: c.v || 0, t: c.t || ep[0], s: c.t ? '' : ep.slice(1).join(' — ').replace(/\s*·?\s*\d+초$/, ''), img: x && x.from === `${v.sd || v.hd}@${c.at ?? ''}` ? x.src : v.thumb || posterOf(w), sx: +c.sx || 0, ar: +((v.w || 16) / (v.h || 9)).toFixed(4) }; }).filter(Boolean);
+        return { w, v, vi: c.v || 0, at: +c.at || 0, t: c.t || ep[0], s: c.t ? '' : ep.slice(1).join(' — ').replace(/\s*·?\s*\d+초$/, ''), img: x && x.from === `${v.sd || v.hd}@${c.at ?? ''}` ? x.src : v.thumb || posterOf(w), sx: +c.sx || 0, ar: +((v.w || 16) / (v.h || 9)).toFixed(4) }; }).filter(Boolean);
       return { ...d, cards }; }).filter(d => d.cards.length > 1);
     const used = () => new Set(v2() ? list().flatMap(d => d.cards.map(c => c.w.id)) : []);
     const vOf = v => (v.ig && VW && VW.ig && VW.ig[v.ig]) || null;
@@ -403,14 +403,14 @@
       if (RM || SAVE || !Auto.on() || document.hidden || $('.theater.on')) return; if (live && live.host === host) { live.end = end; return; } stop(); const v = freshVideo(pickSmall(x), at, { loopTo: at }), me = { host, v, end }; $('.fa', host).appendChild(v); live = me; v.addEventListener('timeupdate', () => { if (me.end && v.currentTime >= me.end - .08) v.currentTime = at; }); v.play().catch(() => { }); };
     const views = root => vwReady.then(() => {   // 조회수가 있는 묶음: 길이 자리에 편별 조회수, 아래에 기준일
       $$('.dk', root).forEach(s => { let d = '', n = 0; $$('.vw[data-ig]', s).forEach(e => { const x = e.dataset.ig && vOf({ ig: e.dataset.ig }); if (!x) return; e.textContent = fmtViews(x.v) + '회'; n++; if (x.d > d) d = x.d; }); const p = $('.src', s); if (n && p) { p.hidden = false; const L = p.dataset.w.split(' ').map(id => likesOf(BY[id])).filter(Boolean), lk = L.reduce((t, x) => t + x.n, 0); p.textContent = `인스타그램 조회수${lk ? ` · 본편 좋아요 합계 ${fmtViews(lk)}` : ''} · ${+d.slice(5, 7)}월 ${+d.slice(8, 10)}일 기준`; } }); });
-    const flipMount = (f, d, box, order, inView, sig) => { const fc = $$('.fc', f), ls = $$('.ls a:not(.ext)', box), ar = $$('.ar', f), n = fc.length; let at = 0, hov = false, t = 0;
-      const seg = i => { const c = d.cards[i]; return (c.w.media || {}).billboard ? segOf(c.w) : [0, 6]; };   // 가만히 있을 땐 앞부분만 반복, 올리면 끝까지
+    const flipMount = (f, d, box, order, inView, sig) => { const fc = $$('.fc', f), ls = $$('.ls a:not(.ext)', box), ar = $$('.ar', f), n = fc.length; let at = 0, hov = false, t = 0, moved = 0;
+      const seg = i => { const c = d.cards[i]; return [c.at, ((c.w.media || {}).billboard || [0, c.at + 6.7])[1]]; };   // 표지와 같은 초에서 시작. 가만히 있을 땐 앞부분만 반복, 올리면 끝까지
       const idle = () => { if (inView.get(f) > .6) play(fc[at], d.cards[at].v, ...(hov ? [seg(at)[0]] : seg(at))); };
       const mark = () => { f.dataset.at = at; f.style.setProperty('--at', at); ls.forEach((b, i) => b.classList.toggle('at', i === at)); ar.forEach((b, k) => { const i = at + (k ? 1 : -1); b.disabled = !d.cards[i]; if (d.cards[i]) $('span', b).textContent = d.cards[i].t; }); fc.forEach((c, i) => c.toggleAttribute('inert', i !== at)); };
-      const to = i => { if (i < 0 || i >= n || i === at) return; at = i; mark(); clearTimeout(t); t = setTimeout(idle, RM ? 0 : 180); };
+      const to = i => { if (i < 0 || i >= n || i === at) return; at = i; moved = Date.now(); mark(); stop(); clearTimeout(t); t = setTimeout(idle, RM ? 0 : 420); };   // 다 넘어간 뒤 재생
       const open = () => Theater.open(d.cards[at].w.id, { queue: order, autoplay: true }), plain = e => !(e.metaKey || e.ctrlKey || e.shiftKey);
       if (HOVER) { f.addEventListener('pointerenter', () => { hov = true; idle(); }, sig); f.addEventListener('pointerleave', () => { hov = false; if (live && f.contains(live.host)) live.end = 0; }, sig); ls.forEach((b, i) => b.addEventListener('pointerenter', () => { hov = true; to(i); }, sig)); }   // 손을 떼도 보던 영상은 이어서
-      ar.forEach((b, k) => b.addEventListener('click', e => { e.preventDefault(); to(at + (k ? 1 : -1)); }, sig)); fc.forEach(c => c.addEventListener('click', e => { if (plain(e)) { e.preventDefault(); open(); } }, sig)); ls.forEach((b, i) => b.addEventListener('click', e => { if (plain(e)) { e.preventDefault(); to(i); open(); } }, sig));
+      ar.forEach((b, k) => b.addEventListener('click', e => { e.preventDefault(); to(at + (k ? 1 : -1)); if (b.disabled) ar[1 - k].focus({ preventScroll: true }); }, sig)); fc.forEach(c => c.addEventListener('click', e => { if (plain(e)) { e.preventDefault(); if (Date.now() - moved > 500) open(); } }, sig)); ls.forEach((b, i) => b.addEventListener('click', e => { if (plain(e)) { e.preventDefault(); to(i); open(); } }, sig));
       ls.forEach((b, i) => b.addEventListener('focus', () => b.matches(':focus-visible') && to(i), sig)); let x0 = null; f.addEventListener('pointerdown', e => { x0 = e.pointerType === 'mouse' ? null : e.clientX; }, sig); f.addEventListener('pointerup', e => { if (x0 != null && Math.abs(e.clientX - x0) > 40) to(at + (e.clientX < x0 ? 1 : -1)); x0 = null; }, sig);
       mark(); return { f, idle, rest: () => { }, on: to, l: true }; };
     const render = root => {
@@ -882,7 +882,8 @@
       const L = GEN[w.id]; if (!Array.isArray(L) || !L.length) return; let i = 0; const mv = g => /\.mp4$/.test(g.src);
       box.innerHTML = `<h3>생성 결과와 프롬프트 <small>${L.length}</small></h3><div class="gst">${L.map((g, k) => `<button type="button" data-k="${k}" aria-pressed="${!k}" aria-label="${mv(g) ? '영상' : '이미지'} ${k + 1}, ${esc(g.model)}"><img src="${esc(url(g.thumb || g.src))}" alt="" loading="lazy" decoding="async">${mv(g) ? ico('play', 'sm') : ''}</button>`).join('')}</div><div class="gv"></div>`; box.hidden = false;
       const V = $('.gv', box), draw = () => { const g = L[i]; $$('.gst button', box).forEach((b, k) => b.setAttribute('aria-pressed', k === i));
-        V.innerHTML = `<div class="gm">${mv(g) ? `<video src="${esc(url(g.src))}" poster="${esc(url(g.thumb || ''))}" muted loop autoplay playsinline></video>` : `<img src="${esc(url(g.src))}" alt="">`}</div><div class="gs"><p class="gm2"><b>${esc(g.model)}</b><span class="num">${esc(String(g.date || '').replace(/-/g, '. '))}</span><button type="button" class="btn ghost sm">프롬프트 복사</button></p>${(g.refs || []).length ? `<div class="gr"><h5>함께 넣은 첨부</h5><p>${g.refs.map((r, k) => `<button type="button" data-r="${k}" aria-label="첨부 ${k + 1} 크게 보기"><img src="${esc(url(r))}" alt=""></button>`).join('')}</p></div>` : ''}</div><pre tabindex="0"></pre>`;
+        V.innerHTML = `<div class="gm">${mv(g) ? `<video src="${esc(url(g.src))}" poster="${esc(url(g.thumb || ''))}" muted loop autoplay playsinline></video>` : `<button type="button" class="gz" aria-label="결과 크게 보기"><img src="${esc(url(g.src))}" alt=""></button>`}</div><div class="gs"><p class="gm2"><b>${esc(g.model)}</b><span class="num">${esc(String(g.date || '').replace(/-/g, '. '))}</span><button type="button" class="btn ghost sm">프롬프트 복사</button></p>${(g.refs || []).length ? `<div class="gr"><h5>함께 넣은 첨부</h5><p>${g.refs.map((r, k) => `<button type="button" data-r="${k}" aria-label="첨부 ${k + 1} 크게 보기"><img src="${esc(url(r))}" alt=""></button>`).join('')}</p></div>` : ''}</div><pre tabindex="0"></pre>`;
+        const gz = $('.gz', V), wide = () => V.classList.toggle('w', !!gz && gz.firstChild.naturalWidth > gz.firstChild.naturalHeight * 1.2); wide(); if (gz) { gz.firstChild.onload = wide; const P = L.filter(x => !mv(x)); gz.onclick = () => Lightbox.open(P.map(x => ({ src: x.src, label: x.model })), P.indexOf(g), gz); }
         $('pre', V).textContent = g.prompt; $('.btn', V).onclick = async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText(g.prompt); b.textContent = '복사했습니다'; } catch (x) { b.textContent = '복사하지 못했습니다'; } setTimeout(() => { b.textContent = '프롬프트 복사'; }, 1400); };
         $$('[data-r]', V).forEach(b => b.onclick = () => Lightbox.open(g.refs.map((r, k) => ({ src: r, label: `첨부 ${k + 1}` })), +b.dataset.r, b)); };
       $('.gst', box).onclick = e => { const b = e.target.closest('button'); if (b) { i = +b.dataset.k; draw(); } }; draw();
@@ -918,7 +919,7 @@
       else if (kind === 'youtube') { setAspect(16, 9); frame = document.createElement('iframe'); frame.allow = 'autoplay; fullscreen; picture-in-picture'; frame.title = w.title; frame.src = `https://www.youtube-nocookie.com/embed/${w.media.youtube}?autoplay=${autoplay ? 1 : 0}&rel=0&playsinline=1`; el.vw.prepend(frame); }
       else if (kind === 'iframe') {
         embs = (w.links.embeds && w.links.embeds.length) ? w.links.embeds : [{ label: '데모', src: w.links.embed }]; setAspect(16, 10);
-        frame = document.createElement('iframe'); frame.title = w.title; frame.setAttribute('allow', 'fullscreen; clipboard-write; accelerometer; gyroscope'); frame.src = url(embs[0].src); el.vw.prepend(frame);
+        frame = document.createElement('iframe'); frame.title = w.title; frame.setAttribute('allow', 'fullscreen; clipboard-write; accelerometer; gyroscope'); frame.src = url(embs[0].src); const F = frame; F.addEventListener('load', () => { try { F.contentWindow.addEventListener('keydown', e => { if (e.key === 'Escape' && !e.defaultPrevented) close(); }); } catch (e) { } }); el.vw.prepend(frame);   // 체험판이 키를 가져가도 Esc로 닫힘
       }
       else { const im = new Image(); im.alt = w.title; im.src = url(poster); im.onload = () => setAspect(im.naturalWidth || 16, im.naturalHeight || 9); setAspect(16, 9); el.vw.prepend(im); }
       el.vw.classList.toggle('paused', kind === 'video' && !autoplay);
@@ -1174,7 +1175,7 @@
       document.title = document.body.dataset.title || document.title;
       const back = land() || lastFocus; back && back.focus && back.focus({ preventScroll: true }); Snd.closed(V); window.__featResume && window.__featResume(); msSet();   // P19 마지막으로 본 작품 카드로
     };
-    addEventListener('popstate', () => { if (T.classList.contains('on')) close(true); });
+    addEventListener('popstate', () => { if (T.classList.contains('on')) return close(true); const id = new URLSearchParams(location.search).get('w'), s = hist.st(); if (s && s.t && BY[id]) { pushed = true; scrollKeep(true); open(id, { queue: queue.includes(id) ? queue : [id], autoplay: true }); } });   // 「앞으로」로 되돌아오면 다시 열기
     const toggle = () => { if (!cur || kindOf(cur) !== 'video') return; V.paused ? V.play().catch(() => { }) : V.pause(); };
     const toInfo = () => { T.scrollTop = 0; el.lay.scrollTo({ top: Math.max(0, el.panel.offsetTop - 16), behavior: RM ? 'auto' : 'smooth' }); };
     $('.close', T).addEventListener('click', () => close());

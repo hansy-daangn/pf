@@ -84,3 +84,5 @@
 .theater .why div{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:var(--s1)}
 .theater .why dt{font-size:var(--t-sm);font-weight:600;color:var(--ink-2);line-height:1.6}
 .theater .why dd{margin:0;line-height:1.55;text-wrap:pretty}
+.theater .gen .gz{display:block;width:100%;cursor:zoom-in}
+.theater .gen .gv.w{grid-template-columns:minmax(0,1fr)}
