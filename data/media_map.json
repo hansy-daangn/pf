@@ -31,8 +31,8 @@
  },
  "bakery-vlog": {
   "videos": [
-   "",
    "video_LocalAds_aivlogBakery_1920x1080_2611_1.mp4",
+   "",
    "video_LocalAds_aivlogBakery_1080x1080_2611.mp4"
   ]
  },
@@ -56,9 +56,10 @@
  },
  "mg_keyword_chuseok": {
   "videos": [
-   "maugrowth_fleamarket_keyword-chuseok_1080x1920_2609__1_.mp4",
    "maugrowth_fleamarket_keyword-chuseok_1920x1080_2609__1_.mp4",
-   "maugrowth_fleamarket_keyword-chuseok_1080x1080_2609.mp4"
+   "maugrowth_fleamarket_keyword-chuseok_1080x1920_2609__1_.mp4",
+   "maugrowth_fleamarket_keyword-chuseok_1080x1080_2609.mp4",
+   "maugrowth_fleamarket_keyword-chuseok_1080x1920_2609__2_.mp4"
   ]
  },
  "td_raffle_v": {
@@ -75,22 +76,22 @@
  },
  "td_pickup": {
   "videos": [
-   "PickUpMonthly_2603_1080x1920_fix_1.mp4",
    "PickUpMonthly_2603_1920x1080_1.mp4",
+   "PickUpMonthly_2603_1080x1920_fix_1.mp4",
    "PickUpMonthly_2603_1080x1080_1.mp4"
   ]
  },
  "ai_closet1": {
   "videos": [
-   "maugrowth_always_closet1_1080x1920_2603.mp4",
    "maugrowth_always_closet1_1920x1080_2603.mp4",
+   "maugrowth_always_closet1_1080x1920_2603.mp4",
    "maugrowth_always_closet1_1080x1080_2603.mp4"
   ]
  },
  "mg_rent1": {
   "videos": [
-   "video_realty_RentPromo1_1080x1920_2601_1.mp4",
    "video_realty_RentPromo1_1920x1080_2601_1.mp4",
+   "video_realty_RentPromo1_1080x1920_2601_1.mp4",
    "video_realty_RentPromo1_1080x1080_2601_1.mp4"
   ]
  },
@@ -101,78 +102,78 @@
  },
  "td_godaangn": {
   "videos": [
-   "maugrowth_goDaangn_1080x1920.mp4",
    "maugrowth_goDaangn_1920x1080.mp4",
+   "maugrowth_goDaangn_1080x1920.mp4",
    "maugrowth_goDaangn_1080x1080.mp4"
   ]
  },
  "sf_10000walk": {
   "videos": [
-   "maugrowth_10000walk_1080x1920.mp4",
    "maugrowth_10000walk_1920x1080.mp4",
+   "maugrowth_10000walk_1080x1920.mp4",
    "maugrowth_10000walk_1080x1080.mp4"
   ]
  },
  "mg_ahnabada": {
   "videos": [
-   "maugrowth_AhNaBaDaan_1080x1920.mp4",
    "maugrowth_AhNaBaDaan_1920x1080.mp4",
+   "maugrowth_AhNaBaDaan_1080x1920.mp4",
    "maugrowth_AhNaBaDaan_1080x1080.mp4"
   ]
  },
  "ai_article": {
   "videos": [
-   "maugrowth_multipleArticleAI_1080x1920.mp4",
    "maugrowth_multipleArticleAI_1920x1080.mp4",
+   "maugrowth_multipleArticleAI_1080x1920.mp4",
    "maugrowth_multipleArticleAI_1080x1080.mp4"
   ]
  },
  "td_mapwalk": {
   "videos": [
-   "maugrowth_MapWalkDaangn_9-16.mp4",
    "maugrowth_MapWalkDaangn_16-9.mp4",
+   "maugrowth_MapWalkDaangn_9-16.mp4",
    "maugrowth_MapWalkDaangn_1-1.mp4"
   ]
  },
  "td_nintendo": {
   "videos": [
-   "video_jobs_newyearBogum_1080x1920_2602.mp4",
    "video_jobs_newyearBogum_1920x1080_2602.mp4",
+   "video_jobs_newyearBogum_1080x1920_2602.mp4",
    "video_jobs_newyearBogum_1080x1080_2602.mp4"
   ]
  },
  "mg_jobs_spring": {
   "videos": [
-   "0224_jobs_spring.Promo_1080x1920.mp4",
    "0224_jobs_spring.Promo_1920x1080.mp4",
+   "0224_jobs_spring.Promo_1080x1920.mp4",
    "0224_jobs_spring.Promo_1080x1080.mp4"
   ]
  },
  "mg_simbatdan2": {
   "videos": [
-   "Simbatdan-NO_intro-1080x1920.mp4",
    "Simbatdan-NO_intro-1920x1080.mp4",
+   "Simbatdan-NO_intro-1080x1920.mp4",
    "Simbatdan-NO_intro-1080x1080.mp4"
   ]
  },
  "mg_simbatdan": {
   "videos": [
-   "Simbatdan-intro-1080x1920.mp4",
    "Simbatdan-intro-1920x1080.mp4",
+   "Simbatdan-intro-1080x1920.mp4",
    "Simbatdan-intro-1080x1080.mp4"
   ]
  },
  "ai_closet2": {
   "videos": [
-   "maugrowth_always_closet2_1080x1920_2603_1.mp4",
    "maugrowth_always_closet2_1920x1080_2603_1.mp4",
+   "maugrowth_always_closet2_1080x1920_2603_1.mp4",
    "maugrowth_always_closet2_1080x1080_2603_1.mp4"
   ]
  },
  "mg_rent2": {
   "videos": [
-   "video_realty_RentPromo2_1080x1920_2601_1.mp4",
    "video_realty_RentPromo2_1920x1080_2601_1.mp4",
+   "video_realty_RentPromo2_1080x1920_2601_1.mp4",
    "video_realty_RentPromo2_1080x1080_2601_1.mp4"
   ]
  },
@@ -183,8 +184,8 @@
  },
  "td_pickup2": {
   "videos": [
-   "PickUpMonthly_2603_intro_1080x1920_fix.mp4",
    "PickUpMonthly_2603_intro_1920x1080.mp4",
+   "PickUpMonthly_2603_intro_1080x1920_fix.mp4",
    "PickUpMonthly_2603_intro_1080x1080.mp4"
   ]
  },
@@ -200,35 +201,30 @@
  },
  "kw_newyear": {
   "videos": [
-   "keywordNewyear_1080x1920.mp4",
    "keywordNewyear_1920x1080.mp4",
+   "keywordNewyear_1080x1920.mp4",
    "keywordNewyear_1080x1080.mp4"
   ]
  },
  "kw_fall": {
   "videos": [
-   "kwFall_1080x1920.mp4",
    "kwFall_1920x1080_3.mp4",
+   "kwFall_1080x1920.mp4",
    "kwFall_1080x1080.mp4"
   ]
  },
  "kw_summer": {
   "videos": [
-   "kwSummer_1080x1920.mp4",
    "kwSummer_1920x1080.mp4",
+   "kwSummer_1080x1920.mp4",
    "kwSummer_1080x1080.mp4"
   ]
  },
  "mg_keyword_spring": {
   "videos": [
-   "keywordSpring_1080x1920.mp4",
    "keywordSpring_1920x1080.mp4",
+   "keywordSpring_1080x1920.mp4",
    "keywordSpring_1080x1080.mp4"
-  ]
- },
- "mg_keyword_chuseok2": {
-  "videos": [
-   "maugrowth_fleamarket_keyword-chuseok_1080x1920_2609__2_.mp4"
   ]
  },
  "cr_10y_moim": {
@@ -328,15 +324,15 @@
  },
  "mo_bogum4": {
   "videos": [
-   "video_maugrowth_bogum.img2vdo_1080x1920_2513.mp4",
    "video_maugrowth_bogum.img2vdo_1920x1080_2513.mp4",
+   "video_maugrowth_bogum.img2vdo_1080x1920_2513.mp4",
    "video_maugrowth_bogum.img2vdo_1080x1080_2512.mp4"
   ]
  },
  "sf_bug": {
   "videos": [
-   "maugrowth_job_bugKiller_v2_1080x1920.mp4",
    "maugrowth_job_bugKiller_v2_1920x1080.mp4",
+   "maugrowth_job_bugKiller_v2_1080x1920.mp4",
    "maugrowth_job_bugKiller_v2_1920x1920.mp4"
   ]
  },

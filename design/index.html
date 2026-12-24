@@ -76,7 +76,7 @@ body.dz{--radius:10px;display:grid;grid-template-columns:416px minmax(0,1fr);gri
 </style></head>
 <body class="dz" data-base="./">
 <header><h1>내 사이트 고르기</h1>
- <span class="seg" id="pg" role="group" aria-label="미리볼 화면"><button data-p="home" aria-pressed="true">홈</button><button data-p="works">작업</button><button data-p="tools">도구</button><button data-p="resume">이력서</button><button data-p="theater">작품 화면</button></span>
+ <span class="seg" id="pg" role="group" aria-label="미리볼 화면"><button data-p="home" aria-pressed="true">홈</button><button data-p="works">작업</button><button data-p="tools">툴 개발</button><button data-p="theater">작품 화면</button></span>
  <span class="st" id="st" role="status" aria-live="polite"></span><button class="bt" id="rt" hidden>다시 시도</button><button class="bt" id="undo" disabled>되돌리기</button><button class="bt" id="redo" disabled>다시 실행</button><button class="bt" id="rs" disabled>모두 처음으로</button><button class="bt" id="cp" disabled>복사해서 클로드에게 보내기</button><button class="bt cn" id="cn" disabled>이대로 사이트에 올리기</button>
 </header>
 <aside><div class="seg" role="tablist" id="tb"><button role="tab" id="t-set" data-tab="set" aria-selected="true" aria-controls="pn">시안</button><button role="tab" id="t-say" data-tab="say" aria-selected="false" aria-controls="pn">글</button><button role="tab" id="t-pick" data-tab="pick" aria-selected="false" aria-controls="pn">디자인</button><button role="tab" id="t-memo" data-tab="memo" aria-selected="false" aria-controls="pn">고칠 점</button></div><div class="pn" id="pn" role="tabpanel" aria-labelledby="t-set" tabindex="-1"></div><div class="lk"><a href="index.html" target="_blank" rel="noopener">지금 공개된 사이트 ↗</a><a href="edit/">작품 순서와 영상 바꾸기</a></div></aside>
@@ -88,7 +88,7 @@ body.dz{--radius:10px;display:grid;grid-template-columns:416px minmax(0,1fr);gri
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const J = o => JSON.stringify(o), DEV = () => Math.max(1440, cur ? +cur.pick.sitew || 0 : 0);
   const GH = 'https://api.github.com', R = '/repos/hansy-daangn/pf', TK = 'pf.gh', DK = 'pf.design.draft', MK = 'pf.design.memo', HMAX = 200;
-  const PG = { home: 'index.html', works: 'works.html', tools: 'tools.html', resume: 'resume.html' };
+  const PG = { home: 'index.html', works: 'works.html', tools: 'tools.html' };
   let token = localStorage.getItem(TK) || '', D = null, W = null, BY = {}, saved = null, cur = null;   // cur = { pick: 디자인 번호, say: 고른 글 }
   let tab = 'set', page = 'home', work = 'td_declutter', open = '', hist = [], fut = [], hold = null;
   let memos = []; try { memos = JSON.parse(localStorage.getItem(MK) || '[]'); } catch (e) { }   // 고칠 점: [{ p 화면, a 구역, t 누른 곳, n 할 말 }]
@@ -189,9 +189,9 @@ body.dz{--radius:10px;display:grid;grid-template-columns:416px minmax(0,1fr);gri
   const setsH = () => `<p class="hint">하나를 누르면 오른쪽 사이트가 통째로 바뀝니다. 직접 고르거나 쓴 글은 그대로 남습니다.</p><div class="g1 sets">${D.sets.map((s, i) => `<button class="op" data-set="${i}" aria-pressed="${isSet(s)}"><img src="assets/pick/set_${esc(s.id)}.webp" alt=""><b>${esc(s.name)}</b><small>${esc(s.desc)}</small></button>`).join('')}</div>`;
 
   /* ---- 글 ---- */
-  const CP = { jjin: '찐당근', open: '개업 인터뷰', keyword: '당근가', '10y': '달라진 일상', nayeon: '나연', bogum: '카페 사장님' };
-  const sec = (k, p) => p === 'nav' ? '메뉴와 맨 아래' : p === 'works' ? '작업 탭' : p === 'tools' ? '도구 탭' : p === 'theater' ? '작품 화면 제목' : p === 'resume' ? (k.startsWith('cv.p') ? '이력서 성과' : k.startsWith('cv.h.') ? '이력서 제목' : '이력서') : /^[de]\./.test(k) ? '캠페인: ' + CP[k.split('.')[1]] : k.startsWith('make') || k === 'h.make' ? 'AI 영상 과정' : /^k\.|^h\.more|^u\.all/.test(k) ? '다른 작업' : /^l\.|^u\./.test(k) ? '작은 제목' : k === 'h.deck' ? '캠페인' : '첫 화면';
-  const groups = p => { const G = {}; Object.entries(W.words).filter(([, x]) => x.page === p).forEach(([k]) => (G[sec(k, p)] = G[sec(k, p)] || []).push(k)); const at = h => h === '첫 화면' ? 0 : /^캠페인/.test(h) ? 1 : h === 'AI 영상 과정' ? 2 : h === '다른 작업' ? 3 : /작은 제목|이력서 제목/.test(h) ? 9 : 4; return Object.entries(G).sort((a, b) => at(a[0]) - at(b[0])); };
+  const CP = { jjin: '찐당근', open: '개업 인터뷰', keyword: '중고거래 카탈로그', nayeon: '나연', bogum: '카페 사장님' };
+  const sec = (k, p) => p === 'nav' ? '메뉴와 맨 아래' : p === 'works' ? '작업 탭' : p === 'tools' ? '툴 개발 탭' : p === 'theater' ? '작품 화면 제목' : /^[de]\./.test(k) ? '캠페인: ' + CP[k.split('.')[1]] : k.startsWith('make') || k === 'h.make' ? 'AI 영상 과정' : /^[ks]\.image|^i\./.test(k) ? '이미지' : /^k\.|^h\.more|^u\.all/.test(k) ? '다른 작업' : /^s\.|^h\.skill/.test(k) ? '주요 역량' : /^l\.|^u\./.test(k) ? '작은 제목' : k === 'h.deck' ? '캠페인' : '첫 화면';
+  const groups = p => { const G = {}; Object.entries(W.words).filter(([, x]) => x.page === p).forEach(([k]) => (G[sec(k, p)] = G[sec(k, p)] || []).push(k)); const at = h => h === '첫 화면' ? 0 : h === '주요 역량' ? 1 : /^캠페인/.test(h) ? 2 : h === 'AI 영상 과정' ? 3 : h === '다른 작업' ? 4 : h === '이미지' ? 5 : h === '작은 제목' ? 9 : 6; return Object.entries(G).sort((a, b) => at(a[0]) - at(b[0])); };
   const row = (k, n) => { const v = now(k), on = open === k, o = opts(k), mine = !o.includes(v);
     return `<div class="w${on ? ' on' : ''}" data-w="${esc(k)}"><button type="button" data-open="${esc(k)}" aria-expanded="${on}"><small>${esc(n)}${k in cur.say ? '<b class="nw">바꿈</b>' : ''}</small><span>${esc(v) || '비워 둠'}</span></button>${on ? `<div>${o.map((x, i) => `<button type="button" class="op" data-i="${i}" aria-pressed="${x === v}">${esc(x) || '비워 두기'}</button>`).join('')}${o.includes('') || !v || /\.title$|^nav|^tab|^me\./.test(k) ? '' : `<div class="two"><button type="button" data-z="1">비워 두기</button></div>`}${v !== base(k) ? `<div class="two"><button type="button" data-z="0">처음 글로</button></div>` : ''}<label class="fr">직접 쓰기<textarea data-own rows="3" placeholder="여기에 쓰면 바로 보입니다">${mine ? esc(v) : ''}</textarea></label></div>` : ''}</div>`; };
   const jump = L => L.length < 2 ? '' : `<div class="jp">${L.map((x, i) => `<button type="button" data-j="g${i}">${esc(x)}</button>`).join('')}</div>`;

@@ -15,7 +15,8 @@
 | v2.3 | EP5 영상 추가, 묶음에서 손을 뗄 때 깜빡임 수정 | https://v2-3-pf.hansy-dawn.workers.dev/ | `875c9b62-efcc-4fd6-b110-c782bdc0034b` | 커밋 `6c8f5b4` |
 | v3 | 작업·도구 탭을 넘겨 보는 채널로, 홈에 빵집 3D 비교와 성과 | https://v3-pf.hansy-dawn.workers.dev/ | `31d1be48-fa0c-458b-9732-bd7475a0c930` | 커밋 `ceda4e6` |
 | v4 | 작업·도구 탭 전체 썸네일, 작품 재구성, 문제→해결→결과, 도구 6종, 생성 프롬프트 | https://v4-pf.hansy-dawn.workers.dev/ | `8716ab76-eb2c-4d76-b64a-a460d438b62a` | 커밋 `7b26247` |
-| **v5** (운영 중) | 홈 첫 화면·겹침 카드 통일, 쉬운 글, 맡은 일 먼저, 고르기 화면 | https://v5-pf.hansy-dawn.workers.dev/ | `5acedefd-c3f0-42f4-ba9e-b3ab3e7ce854` | 이 저장소 main |
+| v5 | 홈 첫 화면·겹침 카드 통일, 쉬운 글, 맡은 일 먼저, 고르기 화면 | https://v5-pf.hansy-dawn.workers.dev/ | `5acedefd-c3f0-42f4-ba9e-b3ab3e7ce854` | 커밋 `3496a2a` |
+| **v6** (운영 중) | 탭 3개, 역량별 대표작, 16:9 통일, 내가 만든 작품만, 이미지 모두 | https://v6-pf.hansy-dawn.workers.dev/ | `682f174b-6836-459b-8ba9-a42f3899943e` | 이 저장소 main |
 
 - 저장소의 `v1/` 폴더는 이보다 더 옛날(2026-09) 사이트 보존본 — 위 표의 v1과 다름
 
@@ -35,7 +36,7 @@ async () => (await cloudflare.request({ method: 'POST', path: `/accounts/${accou
 3. `deploy/upload.py put <폴더> <run>` → MCP: `POST /workers/scripts/pf/assets-upload-session` (body `{manifest}`) → 결과를 KV `<run>/session`에 `{account, jwt, buckets}`로 저장 → `deploy/upload.py assets <폴더> <run>` → 완료 JWT가 KV `<run>/done`
 4. MCP: `POST /workers/scripts/pf/versions` (multipart: `metadata` + `worker.js` + `meta.js`)
    - `assets.config` = `{html_handling:'none', not_found_handling:'none', run_worker_first:true}`
-   - 바인딩: `ASSETS` · `LIVE`=`https://raw.githubusercontent.com/hansy-daangn/pf/main` · `LIVE_KEY`=`list`(v4는 `gal`, v3은 `ch`, v2.x는 `decks`)
+   - 바인딩: `ASSETS` · `LIVE`=`https://raw.githubusercontent.com/hansy-daangn/pf/main` · `LIVE_KEY`=`skills`(v5는 `list`, v4는 `gal`, v3은 `ch`, v2.x는 `decks`)
    - `annotations`: `workers/alias`=`v3-1`처럼(고정 주소가 됨) · `workers/tag` · `workers/message`
 5. 고정 주소에서 확인 → 위 「되돌리기」 코드로 새 version_id를 100%로
 6. 위 버전 표에 한 줄 추가

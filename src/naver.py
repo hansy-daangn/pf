@@ -82,7 +82,7 @@ FIT = [
          '피규어 양산 프로젝트에서 ComfyUI로 로컬 생성을 돌려 생성 → 채점 → 검증 순환을 시도했고, 논문에서는 Stable Diffusion 워크플로우(ControlNet·IP-Adapter·인페인트)를 노드·파라미터를 바꿔 가며 반복 수정했습니다.',
          [('#t-aipp', '피규어 양산 체계'), (P + 'works.html?w=fusion_paper', '논문')]),
         ('다양한 AI 이미지·영상 생성 플랫폼',
-         'Higgsfield 안의 Seedream·Soul·Nano Banana·GPT Image·Kling·Seedance·Genjutsu, Midjourney, Veo3, Stable Diffusion, Suno·Udio를 작업에 썼습니다.',
+         'Higgsfield 안의 Seedream·Soul·Nano Banana·GPT Image·Kling·Seedance·Genjutsu, Midjourney, Stable Diffusion, Suno·Udio를 작업에 썼습니다.',
          [('#stack', '쓰는 도구')]),
     ]),
 ]
@@ -166,7 +166,7 @@ TESTS = [
 
 STACK = [
     ('이미지 생성', ['Seedream 5.0', 'Soul 2.0', 'Nano Banana 2 · Pro', 'GPT Image 2 · 2.5', 'Midjourney', 'Stable Diffusion · ControlNet · IP-Adapter']),
-    ('영상 생성', ['Seedance 2.5', 'Kling 3.0', 'Genjutsu 영상→영상', 'Veo3']),
+    ('영상 생성', ['Seedance 2.5', 'Kling 3.0', 'Genjutsu 영상→영상']),
     ('음악 · 음성', ['Suno', 'Udio', '타입캐스트']),
     ('워크플로우', ['Higgsfield', 'ComfyUI', 'Claude Code · MCP', 'Blender 애드온', 'three.js']),
     ('후반 · 3D', ['After Effects 익스프레션', 'Premiere Pro', 'DaVinci Resolve', 'Cinema 4D · Redshift', 'Blender', 'Figma']),
@@ -287,7 +287,7 @@ def build():
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%230e0e10%22/%3E%3Crect x=%228%22 y=%2213%22 width=%2216%22 height=%226%22 fill=%22%23cc1433%22/%3E%3C/svg%3E">
 <style>{CSS}</style></head><body>
-<header class="nav"><div class="wrap in"><a class="logo" href="{P}index.html">HANSY</a><nav class="tabs" aria-label="주요 메뉴"><a href="{P}index.html">홈</a><a href="{P}works.html">작업</a><a href="{P}tools.html">도구 · 자동화</a><a href="{P}resume.html">이력서</a></nav><a class="btn" href="{P}index.html">전체 포트폴리오</a></div></header>
+<header class="nav"><div class="wrap in"><a class="logo" href="{P}index.html">HANSY</a><nav class="tabs" aria-label="주요 메뉴"><a href="{P}index.html">홈</a><a href="{P}works.html">작업</a><a href="{P}tools.html">툴 개발</a></nav><a class="btn" href="{P}index.html">전체 포트폴리오</a></div></header>
 <main>''')
     # hero
     reel = ''.join(
@@ -298,7 +298,7 @@ def build():
 <h1>AI로 영상을 만들고,<br>같은 품질로 다시 만드는 방법까지 남깁니다</h1>
 <div class="g"><div>
 <p class="sub">당근 마케팅팀에서 AI 영상·모션·3D 광고를 기획부터 편집까지 만들고 있습니다. 잘 나온 한 컷에서 멈추지 않고 프롬프트 규칙·템플릿·생성 도구로 굳혀 팀이 쓰게 했습니다.</p>
-<div class="who"><b>김한결</b>당근 마케팅 디자이너 · 2025년 7월 ~</div>
+<div class="who"><b>김한결</b>당근 마케팅팀 디자이너 · 2025년 7월 ~</div>
 <nav class="toc" aria-label="이 페이지"><a href="#fit">공고와 맞춰 보기</a><a href="#ai">AI 영상</a><a href="#tools">템플릿 · 도구</a><a href="#series">대규모 영상</a><a href="#tests">비교 기록</a><a href="#cv">이력</a></nav>
 </div><div class="reel">{reel}</div></div></div></div>''')
 
@@ -376,13 +376,12 @@ def build():
 
     # cv
     o.append(f'''<section id="cv"><div class="wrap"><div class="sh"><div class="no">07</div><div><h2>이력</h2></div></div><div class="cv">
-<b class="k">경력</b><div class="d"><strong>당근마켓 마케팅실 마케팅 디자인 파트 · 마케팅 디자이너</strong> · 2025.07 ~ 재직 중<br>구글·몰로코·메타 광고 소재(모션·3D·AI 영상), 온드 영상, 생성·리포팅 도구 개발</div>
-<b class="k">병역</b><div class="d"><strong>육군사관학교 영상콘텐츠디자이너병</strong> · 2021.03 ~ 2022.09 · 병장 만기전역</div>
+<b class="k">경력</b><div class="d"><strong>당근 마케팅팀 디자이너</strong> · 2025.07 ~ 재직 중<br>구글·몰로코·메타 광고 소재(모션·3D·AI 영상), 온드 영상, 생성·리포팅 도구 개발</div>
 <b class="k">학력</b><div class="d"><strong>동아방송예술대학교 콘텐츠제작학과(전공심화)</strong> · 2024 ~ 2025<br><strong>동아방송예술대학교 영상제작과</strong> · 2019 ~ 2024 · 졸업작품 단편영화 감독·편집</div>
 <b class="k">논문</b><div class="d"><strong>생성형 AI를 활용한 3D 스캐닝 기반의 가상 현실 제작 연구</strong> · 2024 · 제1저자<br>한국방송미디어공학회 대학생 및 주니어 논문 경진대회 최우수</div>
 <b class="k">수상</b><div class="d">12건 — 3D 5 · 모션 3 · 단편영화 1 · 홍보 1 · 촬영 1 · 논문 1</div>
 </div></div></section>
-<div class="end"><div class="wrap"><h2>김한결</h2><p><a href="mailto:hansy@daangn.com">hansy@daangn.com</a></p><div class="row"><a class="btn" href="{P}index.html">전체 포트폴리오</a><a class="btn ghost" href="{P}resume.html">이력서</a><a class="btn ghost" href="{P}tools.html">도구 · 자동화</a></div></div></div>
+<div class="end"><div class="wrap"><h2>김한결</h2><p><a href="mailto:hansy@daangn.com">hansy@daangn.com</a></p><div class="row"><a class="btn" href="{P}index.html">전체 포트폴리오</a><a class="btn ghost" href="{P}tools.html">툴 개발</a></div></div></div>
 </main><script>{JS}</script></body></html>''')
     out = REPO / 'naver' / 'index.html'
     out.parent.mkdir(exist_ok=True)

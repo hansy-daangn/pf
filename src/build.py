@@ -16,6 +16,8 @@ for _w in W:
     for _k in ('title', 'one', 'how', 'gain'):
         if f"w.{_w['id']}.{_k}" in SAY: (_w if _k == 'title' else _w.setdefault('copy', {}))[_k] = SAY[f"w.{_w['id']}.{_k}"]
 W = [w for w in W if w.get('grade', 3) <= 2]
+_no169 = [w['id'] for w in W for v in [[x['w'] / x['h'] for x in (w['media'].get('videos') or []) if x.get('w')]] if v and abs(v[0] - 16 / 9) > .04 and any(abs(r - 16 / 9) < .04 for r in v)]
+if _no169: print('16:9가 있는데 첫 규격이 아닌 작품(works.json videos 순서를 바꿔 주세요):', _no169)
 BY = {w['id']: w for w in W}
 def e(s): return html.escape(str(s if s is not None else ''))
 def nb(s): return ' '.join(f'<span class="nb">{e(x)}</span>' for x in str(s).split(' '))
@@ -201,7 +203,7 @@ for _d in H.get('decks') or []:   # 홈 캠페인 묶음 카드 표지: 영상�
     for _c in _d.get('cards') or []:
         _w = BY.get(_c['w']); _k = _c.get('v', 0); _v = (videos(_w) if _w else [])[_k:_k + 1]
         if not _v or (_v[0].get('thumb') and 'at' not in _c): continue
-        _v = _v[0]; _from = f"{_v.get('sd') or _v['hd']}@{_c.get('at', '')}"; _rel = f"assets/deck/{_c['w']}_{_k}_{_c.get('at', 0):g}".replace('.', 'p') + '.webp'
+        _v = _v[0]; _from = f"{_v.get('sd') or _v['hd']}@{_c['at'] if 'at' in _c else '':{'g' if 'at' in _c else ''}}"; _rel = f"assets/deck/{_c['w']}_{_k}_{_c.get('at', 0):g}".replace('.', 'p') + '.webp'
         if not (REPO / _rel).exists():
             (REPO / 'assets/deck').mkdir(parents=True, exist_ok=True)
             for _old in (REPO / 'assets/deck').glob(f"{_c['w']}_{_k}_*.webp"): _old.unlink()
@@ -270,7 +272,7 @@ def gallery(mode):
     items = [w for w in W if (w['group'] == 'tools') == (mode == 'tool')]
     return f'<section id="gal" data-mode="{mode}" aria-label="{"도구" if mode == "tool" else "작업"} 전체"></section>{noscript(items)}'
 def nav(cur):
-    tabs = [('index.html', 'tab.home'), ('works.html', 'tab.works'), ('tools.html', 'tab.tools'), ('resume.html', 'tab.cv')]
+    tabs = [('index.html', 'tab.home'), ('works.html', 'tab.works'), ('tools.html', 'tab.tools')]
     t = ''.join(f'<a href="{h}"{" aria-current=\"page\"" if h == cur else ""}>{tt("span", k)}{"<i class=\"ul\" aria-hidden=\"true\"></i>" if h == cur else ""}</a>' for h, k in tabs)   # .ul = 현재 탭 밑줄(탭을 옮기면 새 탭으로 미끄러짐, P37)
     return f'<a class="skip" href="#main">본문 바로가기</a><header class="nav"><div class="wrap in"><a class="lg" href="index.html" data-t="nav.logo">{e(T("nav.logo"))}</a><nav class="tabs" aria-label="주요 메뉴">{t}</nav></div></header>'
 def foot():
@@ -290,9 +292,10 @@ def noscript(items):
 def me():
     """첫 화면: 누구인지 · 무엇을 쓰는지 · 어떤 일을 했는지. 글은 모두 words.json"""
     row = lambda k: f'<div>{tt("dt", "l." + k)}{tt("dd", "f." + k)}</div>'
+    tool = ''.join(f'<li data-k="{k}">{tt("span", "l." + k)}{tt("span", "f." + k)}</li>' for k in ('edit', '3d', 'ai', 'code'))
     return f'''<section class="me"><div class="wrap in"><img class="ph" src="assets/img/profile.jpg" alt="김한결" width="700" height="1050">
 <div class="hi">{tt("p", "me.name", "nm")}{tt("h1", "hero")}{tt("p", "intro", "ld")}<a class="ml" href="mailto:{e(EMAIL)}">{e(EMAIL)}</a></div>
-<dl class="info">{"".join(row(k) for k in ("now", "before", "edu", "prize"))}</dl><dl class="info">{"".join(row(k) for k in ("edit", "3d", "ai", "code"))}</dl></div></section>'''
+<dl class="info"><div>{tt("dt", "l.career")}<dd>{tt("b", "f.now")}{tt("span", "f.when", "wn")}{tt("p", "f.did")}</dd></div>{row("edu")}{row("prize")}<div class="tl">{tt("dt", "l.tool")}<dd><ul>{tool}</ul></dd></div></dl></div></section>'''
 def home(edit=False):
     feat0 = next((BY[i] for i in H.get('billboard') or [] if i in BY), None)
     body = f'''<body class="home" data-base="./"{' data-edit="1"' if edit else ''}>{nav('index.html')}<main>
@@ -308,44 +311,7 @@ def works():
 
 def tools():
     body = f'''<body data-base="./">{nav('tools.html')}<main>{gallery('tool')}</main>{foot()}{tail(CHJS)}'''
-    return head('도구, 김한결 포트폴리오', '김한결이 되풀이되는 일을 줄이려고 직접 만든 도구입니다. 시연을 보고 바로 써 볼 수 있습니다.', 'tools.html', vp=VP()) + body
-
-def ym(s):
-    s = str(s or '').strip()
-    s = re.sub(r'(\d{4})-(\d{2})-\d{2}', r'\1.\2', s); s = re.sub(r'(\d{4})-(\d{2})', r'\1.\2', s)
-    return s
-ALLBY = {w["id"]: w for w in W}
-def cvw(i):   # 이력서 줄 옆 작품 그림 — 누르면 그 자리에서 상영관
-    st = (X.get(i) or {}).get('st', {}).get('0') if i else None
-    return f'<a class="cvt" data-id="{i}" href="works.html?w={i}" aria-label="{e(ALLBY[i]["title"])} 보기"><img src="{st["src"]}" alt="" loading="lazy"></a>' if st else ''
-def cvproof():   # 이력서 맨 위 대표 성과 3건 — 작품이 재생되고 누르면 상영관
-    li = [f'<li><a data-id="{p["w"]}" data-k="{p.get("v",0)}" href="works.html?w={p["w"]}"><span class="vz" data-v="{p["w"]}" data-k="{p.get("v",0)}"><img src="{X[p["w"]]["st"][str(p.get("v",0))]["src"]}" alt=""></span>{tt("b", f"cv.p{i}.n")}{tt("span", f"cv.p{i}.t", "t")}{tt("span", f"cv.p{i}.s", "s")}</a></li>' for i, p in enumerate(R.get('proof', [])) if X.get(p['w'], {}).get('st')]
-    return '<ul class="pf3">' + ''.join(li) + '</ul>' if li else ''
-def resume():
-    h3 = lambda k: f'<h3 id="cv-{k}" data-t="cv.h.{k}">{e(T("cv.h." + k))}</h3>'
-    def tbl(rows, cls=''): return f'<table class="{cls}">' + ''.join(rows) + '</table>'
-    edu = [x for x in R.get('education', []) if '고등학교' not in x.get('school', '')]
-    edu_t = tbl(f'<tr><td class="d">{e(ym(x["period"]))}</td><td><b>{e(x["school"])}</b><span class="sm">{e(x.get("major",""))}</span></td></tr>' for x in edu)
-    car = tbl(f'<tr><td class="d">{e(ym(x["period"]))}</td><td><b>{e(x["org"])}</b>{tt("span", f"cv.c{i}", "sm")}</td></tr>' for i, x in enumerate(R.get('career', [])))
-    def skl(k, v): return ', '.join(e(x) for x in v) if isinstance(v, list) else e(v)
-    sk = tbl((f'<tr><td class="d">{e(k)}</td><td>{skl(k, v)}</td></tr>' for k, v in (R.get('skills') or {}).items()), 'skills')
-    aw = R.get('awards', [])
-    uni = [a for a in aw if a.get('date', '') >= '2019-03']; hs = [a for a in aw if a.get('date', '') < '2019-03']
-    def awrow(a): return f'<tr><td class="d">{e(ym(a.get("date","")))}</td><td>{cvw(a.get("w"))}<b>{e(a.get("name",""))}</b> <b class="pz">{e(a.get("prize",""))}</b><span class="sm">{e(", ".join(x for x in (a.get("field"), a.get("role"), a.get("host")) if x))}</span></td></tr>'
-    awards = h3('awards') + tbl(awrow(a) for a in uni) + (f'<details><summary>고등학교 때 받은 상 {len(hs)}개</summary>' + tbl(awrow(a) for a in hs) + '</details>' if hs else '')
-    papers = ''.join(f'<tr><td class="d">{e(p.get("year",""))}</td><td><b>{e(p.get("title",""))}</b><span class="sm">{e(", ".join(x for x in (p.get("role"), p.get("venue"), p.get("award")) if x))}</span><span class="sm">{e(p.get("summary",""))}</span></td></tr>' for p in R.get('papers', []))
-    toc = '<nav class="toc" aria-label="이력서 목차">' + ''.join(f'<a href="#cv-{k}">{n}</a>' for k, n in [('career', '경력'), ('edu', '학력'), ('skills', '기술'), ('awards', '수상')] + ([('papers', '논문')] if papers else [])) + '</nav>'   # cvtoc 2에서만 보임
-    body = f'''<body data-base="./">{nav('resume.html')}<main><div class="wrap sec cvw"><div class="cv">
-<header class="idc"><img src="assets/img/profile.jpg" alt="김한결" width="104" height="136"><div><h1 class="nm">{e(R["name"])}</h1><div class="em"><a href="mailto:{e(EMAIL)}">{e(EMAIL)}</a><br><a href="https://github.com/hansy-daangn" target="_blank" rel="noopener">github.com/hansy-daangn</a></div>{tt("div", "cv.base", "base")}</div>{toc}</header>
-{tt("p", "cv.tag", "tag")}{tt("p", "cv.sum", "ds")}
-{cvproof()}
-{h3("career")}{car}
-{h3("edu")}{edu_t}
-{h3("skills")}{sk}
-{awards}
-{h3("papers") + '<table>' + papers + '</table>' if papers else ''}
-</div></div></main>{foot()}{tail()}'''
-    return head('이력서, 김한결 포트폴리오', '김한결의 경력, 학력, 기술, 수상, 논문.', 'resume.html', vp=VP()) + body
+    return head(T('tab.tools') + ', 김한결 포트폴리오', '김한결이 직접 개발한 팀 도구들입니다. 시연을 보고 바로 써 볼 수 있습니다.', 'tools.html', vp=VP()) + body
 
 (OUT/'css').mkdir(exist_ok=True); (OUT/'js').mkdir(exist_ok=True)
 (OUT/'css/site.css').write_text('\n'.join(f'/* ===== {f.name} ===== */\n' + f.read_text(encoding='utf-8') for f in sorted((SRC/'css').glob('*.css'))), encoding='utf-8'); shutil.copy(SRC/'site.js', OUT/'js/site.js')
@@ -359,9 +325,10 @@ for f in ('edit.css',):
 if (SRC/'design.html').exists():
     (OUT/'design').mkdir(exist_ok=True); (OUT/'design/index.html').write_text((SRC/'design.html').read_text(encoding='utf-8'), encoding='utf-8')
 (OUT/'edit.html').write_text('<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=edit/"><title>편집으로 이동</title>', encoding='utf-8')
-for name, fn in [('index.html', home), ('works.html', works), ('tools.html', tools), ('resume.html', resume)]:
+for name, fn in [('index.html', home), ('works.html', works), ('tools.html', tools)]:
     (OUT/name).write_text(fn().replace('<body', '<body' + BODY_ATTR, 1).replace('<main>', '<main id="main">', 1), encoding='utf-8')   # 본문 바로가기(P50) 목적지
-if (OUT/'about.html').exists(): (OUT/'about.html').write_text('<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=resume.html"><title>이력서로 이동</title>', encoding='utf-8')
+for name in ('resume.html', 'about.html'):   # 이력서 내용은 홈 첫 화면에 있음. 예전 주소로 들어오면 홈으로
+    (OUT/name).write_text(f'<!DOCTYPE html><html lang="ko"><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="{SITE}"><meta http-equiv="refresh" content="0;url=./"><title>홈으로 이동</title><a href="./">홈으로</a></html>', encoding='utf-8')
 (OUT/'.nojekyll').write_text('')
 # 작품별 공유 페이지(카톡·슬랙 미리보기용) — 열면 상영관으로 이동
 (OUT/'w').mkdir(exist_ok=True)
@@ -373,7 +340,7 @@ for w in W:
     (OUT/'w'/f"{w['id']}.html").write_text(f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>{e(w["title"])}, 김한결 포트폴리오</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{SITE}works.html?w={e(w["id"])}">
 <meta property="og:title" content="{e(w["title"])}, 김한결 포트폴리오"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{SITE}{e(og)}"><meta property="og:type" content="video.other"><meta name="twitter:card" content="summary_large_image">
 <meta http-equiv="refresh" content="0;url=../works.html?w={e(w["id"])}"></head><body><a href="../works.html?w={e(w["id"])}">{e(w["title"])}</a><script>location.replace('../works.html?w={e(w["id"])}'+(location.search?'&'+location.search.slice(1):''))</script></body></html>''', encoding='utf-8')
-urls = ['', 'works.html', 'tools.html', 'resume.html'] + [f"w/{w['id']}.html" for w in W if has_media(w)]
+urls = ['', 'works.html', 'tools.html'] + [f"w/{w['id']}.html" for w in W if has_media(w)]
 (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{SITE}{u}</loc></url>' for u in urls) + '</urlset>\n', encoding='utf-8')
 (OUT/'robots.txt').write_text(f'User-agent: *\nDisallow: /edit/\nDisallow: /design/\nDisallow: /upload/\nSitemap: {SITE}sitemap.xml\n', encoding='utf-8')
 (OUT/'404.html').write_text(head('페이지를 찾을 수 없음, 김한결 포트폴리오', '김한결 포트폴리오', '404.html').replace('href="css/site.css"', 'href="/css/site.css"') + f'''<body{BODY_ATTR}><main><div class="wrap sec"><h1 class="pg-h">페이지를 찾을 수 없습니다</h1><p><a class="btn" href="/">홈으로</a></p></div></main></body></html>''', encoding='utf-8')

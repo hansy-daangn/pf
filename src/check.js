@@ -2,7 +2,7 @@
 const { chromium } = require('playwright');
 (async () => {
   const B = process.argv[2], errs = [], b = await chromium.launch();
-  const pages = ['index.html', 'works.html', 'tools.html', 'resume.html', 'works.html?w=td_declutter', 'works.html?w=nayeon-campaign', 'index.html?w=biz-interview&v=3', 'edit/', 'design/', 'naver/'];
+  const pages = ['index.html', 'works.html', 'tools.html', 'works.html?w=td_declutter', 'works.html?w=nayeon-campaign', 'index.html?w=biz-interview&v=3', 'edit/', 'design/', 'naver/'];
   const open = async (path, mob, fn) => {
     const tag = (mob ? '모바일 ' : '') + path, c = await b.newContext(mob ? { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } : { viewport: { width: 1440, height: 900 } }), g = await c.newPage();
     g.on('pageerror', e => errs.push(`${tag} ${e.message}`));
@@ -11,10 +11,10 @@ const { chromium } = require('playwright');
     try { await g.goto(B + path, { waitUntil: 'domcontentloaded' }); await g.waitForTimeout(1500); if (fn) await fn(g, m => errs.push(`${tag} ${m}`)); } catch (e) { errs.push(`${tag} ${e.message.split('\n')[0]}`); }
     await c.close();
   };
-  const home = async (g, bad) => {   // 첫 화면(소개 + 대표 작업이 한 화면에) · 묶음은 모두 같은 틀 · AI 과정 · 종류별 줄
-    const h = await g.evaluate(() => ({ me: document.querySelectorAll('.me .info dd').length, h1: (document.querySelector('.me h1') || {}).textContent, pk: [...document.querySelectorAll('.pk .pc')].map(e => Math.round(e.getBoundingClientRect().bottom)), dk: [...document.querySelectorAll('.dk')].map(d => [...d.querySelector('.bx').children].map(e => e.className).join('+') + d.querySelectorAll('.fan .fc').length), kr: [...document.querySelectorAll('.kr')].map(r => r.querySelectorAll('.pc').length), nav: document.querySelectorAll('.nav a').length, junk: /쇼릴|HANSY|마케팅 디자이너/.test(document.body.innerText) }));
-    if (h.me < 6 || !h.h1) bad(`소개가 비어 있음 ${JSON.stringify(h.me)}`); if (h.pk.length !== 5 || Math.max(...h.pk) > 890) bad(`대표 작업이 첫 화면을 넘음 ${h.pk}`); if (h.dk.length < 5 || new Set(h.dk.map(x => x.replace(/\d+$/, ''))).size !== 1) bad(`묶음 틀이 서로 다름 ${h.dk}`);
-    if (h.kr.length !== 5 || Math.min(...h.kr) < 3) bad(`종류별 줄 ${h.kr}`); if (h.nav !== 5) bad(`상단에 로고와 탭 네 개 말고 다른 것이 있음 ${h.nav}`); if (h.junk) bad('뺀 글이 다시 보임');
+  const home = async (g, bad) => {   // 첫 화면(소개 + 주요 역량) · 역량끼리 위아래 선이 같음 · 묶음은 모두 같은 틀 · AI 과정 · 종류별 줄
+    const h = await g.evaluate(() => ({ me: document.querySelectorAll('.me .info dd').length, h1: (document.querySelector('.me h1') || {}).textContent, pk: [...document.querySelectorAll('.pk .sg')].filter(e => e.offsetWidth).map(g => { const r = [...g.querySelectorAll('.pc')].map(e => e.getBoundingClientRect()); return [Math.round(Math.min(...r.map(x => x.top))), Math.round(Math.max(...r.map(x => x.bottom)))].join('-'); }), im: document.querySelectorAll('.ig a').length, wide: document.documentElement.scrollWidth, dk: [...document.querySelectorAll('.dk')].map(d => [...d.querySelector('.bx').children].map(e => e.className).join('+') + d.querySelectorAll('.fan .fc').length), kr: [...document.querySelectorAll('.kr')].map(r => r.querySelectorAll('.pc').length), nav: document.querySelectorAll('.nav a').length, junk: /쇼릴|HANSY|마케팅 디자이너|마케팅 디자인 파트|이력서|군필|병장|입사|Veo/.test(document.body.innerText) }));
+    if (h.me < 4 || !h.h1) bad(`소개가 비어 있음 ${JSON.stringify(h.me)}`); if (h.pk.length < 3 || new Set(h.pk).size !== 1 || +h.pk[0].split('-')[1] > 950) bad(`주요 역량이 첫 화면을 넘거나 줄이 안 맞음 ${h.pk}`); if (h.im < 30) bad(`이미지가 빠짐 ${h.im}`); if (h.wide > 1440) bad(`옆으로 넘침 ${h.wide}`); if (h.dk.length < 5 || new Set(h.dk.map(x => x.replace(/\d+$/, ''))).size !== 1) bad(`묶음 틀이 서로 다름 ${h.dk}`);
+    if (h.kr.length !== 5 || Math.min(...h.kr) < 2) bad(`종류별 줄 ${h.kr}`); if (h.nav !== 4) bad(`상단에 로고와 탭 세 개 말고 다른 것이 있음 ${h.nav}`); if (h.junk) bad('뺀 글이 다시 보임');
     const m = g.locator('.mk'); await m.scrollIntoViewIfNeeded(); await g.waitForTimeout(500); const src = () => g.evaluate(() => [...document.querySelectorAll('.mk .bx:not(.cp) img')].map(i => i.getAttribute('src')).join()), x = await src(); await m.locator('.ch button').nth(1).click(); await g.waitForTimeout(500); if (await src() === x) bad('AI 과정 장면이 안 바뀜');
   };
   const fan = async (g, bad) => {   // 겹친 카드: 한 장마다 넉넉히 보이고, 그 자리에 올리면 바로 그 카드가 맨 앞으로 · 누르면 그 편이 열림
