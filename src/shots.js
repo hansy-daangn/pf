@@ -4,7 +4,7 @@ const { chromium } = require('playwright'), fs = require('fs'), { execFileSync }
 const base = process.argv[2] || 'http://127.0.0.1:8123/', only = new RegExp(process.argv[3] || '.'), R = __dirname + '/../', out = R + 'assets/pick/', D = JSON.parse(fs.readFileSync(R + 'data/design.json'));
 const PAGE = { home: 'index.html', works: 'works.html', theater: 'works.html?w=bakery-vlog' };
 // 달라지는 곳만 크게: [기준이 되는 곳, 찍을 폭(px), 왼쪽 끝에서 얼마나, 위에서 얼마나]
-const FAN = '.dk:nth-of-type(2) .fan', CLIP = { face: ['.me .hi', 480, -10, -10], tel: ['.me .hi', 480, -10, -10], fan: [FAN, 1040, -20, -60], tilt: [FAN, 700, -20, -20], epn: [FAN, 520, -20, 150], vbs: [FAN, 520, -20, 150], drl: ['.dk:nth-of-type(2)', 640, -20, -20], cs: ['.pk .pc:nth-of-type(2)', 560, -10, 60], gcap: ['#gal .gc:nth-of-type(1)', 640, -10, 110], gsize: ['#gal', 1440, -60, 0] };
+const FAN = '.dk:nth-of-type(2) .fan', CLIP = { face: ['.me .hi', 480, -10, -10], tel: ['.me .hi', 480, -10, -10], fan: [FAN, 1040, -20, -60], tilt: [FAN, 700, -20, -20], epn: [FAN, 520, -20, 150], vbs: [FAN, 520, -20, 150], drl: ['.dk:nth-of-type(2)', 640, -20, -20], cs: ['.pk .pc', 560, -10, 60], tlv: ['.me .info', 760, -20, -20], gcap: ['#gal .gc:nth-of-type(1)', 640, -10, 110], gsize: ['#gal', 1440, -60, 0] };
 const PY = 'import sys,io\nfrom PIL import Image\nim=Image.open(io.BytesIO(sys.stdin.buffer.read())).convert("RGB")\nw=int(sys.argv[2])\nim.resize((w,round(w*.625)),Image.LANCZOS).save(sys.argv[1],quality=80,method=6)';
 const jobs = D.sets.map(s => ({ f: `set_${s.id}`, page: 'home', pick: s.pick, say: s.say, w: 760 }));
 for (const [k, m] of Object.entries(D.modules)) for (const v of m.th || []) jobs.push({ f: `${k}_${v}`, page: m.page, sel: m.sel, pick: { [k]: v }, say: {}, w: 380 });

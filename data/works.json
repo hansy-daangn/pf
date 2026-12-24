@@ -66,56 +66,6 @@
      "sd": "assets/v/td_declutter-4.sd.mp4"
     }
    ],
-   "images": [
-    {
-     "label": "1.91:1 — 배너 · 이미지",
-     "src": "assets/i/td_declutter-1.png",
-     "w": 1200,
-     "h": 628
-    },
-    {
-     "label": "1:1 — 정방 · 이미지",
-     "src": "assets/i/td_declutter-2.png",
-     "w": 720,
-     "h": 720
-    },
-    {
-     "label": "360×540 — 배너 · 이미지",
-     "src": "assets/i/td_declutter-3.png",
-     "w": 320,
-     "h": 480
-    },
-    {
-     "label": "3:4 — 세로 · 이미지",
-     "src": "assets/i/td_declutter-4.png",
-     "w": 720,
-     "h": 960
-    },
-    {
-     "label": "3:4 — 세로 · 이미지",
-     "src": "assets/i/td_declutter-5.png",
-     "w": 768,
-     "h": 1024
-    },
-    {
-     "label": "320×250 — 배너 · 이미지",
-     "src": "assets/i/td_declutter-6.png",
-     "w": 300,
-     "h": 250
-    },
-    {
-     "label": "480×320 — 배너 · 이미지",
-     "src": "assets/i/td_declutter-7.png",
-     "w": 480,
-     "h": 320
-    },
-    {
-     "label": "320×100 — 배너 · 이미지",
-     "src": "assets/i/td_declutter-8.png",
-     "w": 320,
-     "h": 100
-    }
-   ],
    "start": 0.3,
    "billboard": [
     0.3,
@@ -454,7 +404,7 @@
  },
  {
   "id": "jj_short3",
-  "grade": 1,
+  "grade": 3,
   "group": "performance",
   "title": "찐당근 — 선곡이 눈부신 카페",
   "subtitle": "편집 · 모션 · 2026-06",
@@ -516,7 +466,7 @@
  },
  {
   "id": "jj_short2",
-  "grade": 1,
+  "grade": 3,
   "group": "performance",
   "title": "찐당근 — 과묵한 손님의 반전",
   "subtitle": "편집 · 모션 · 2026-06",
@@ -578,7 +528,7 @@
  },
  {
   "id": "jj_short1",
-  "grade": 1,
+  "grade": 3,
   "group": "performance",
   "title": "찐당근 — 초보 사장님의 하루",
   "subtitle": "편집 · 모션 · 2026-06",
@@ -640,7 +590,7 @@
  },
  {
   "id": "jj_review",
-  "grade": 1,
+  "grade": 3,
   "group": "performance",
   "title": "찐당근 — 토박이가 알려 주는 후기",
   "subtitle": "편집 · 모션 · 2026-06",
@@ -711,7 +661,7 @@
  },
  {
   "id": "jj_regular",
-  "grade": 1,
+  "grade": 3,
   "group": "performance",
   "title": "찐당근 — 동네 단골 혜택",
   "subtitle": "편집 · 모션 · 2026-06",
@@ -782,7 +732,7 @@
  },
  {
   "id": "jj_ad",
-  "grade": 1,
+  "grade": 3,
   "group": "performance",
   "title": "찐당근 — 당근에 광고했더니",
   "subtitle": "편집 · 모션 · 2026-06",
@@ -853,7 +803,7 @@
  },
  {
   "id": "jj_owner",
-  "grade": 1,
+  "grade": 3,
   "group": "performance",
   "title": "찐당근 — 바쁘니까 사장이다",
   "subtitle": "편집 · 모션 · 2026-06",
@@ -1090,21 +1040,14 @@
   "id": "local-runners-teaser",
   "grade": 1,
   "group": "ai",
-  "title": "로컬러너스 예고편",
+  "title": "로컬러너스 티징 필름",
   "subtitle": "기획 · 생성 · 편집 · 2026-09",
   "year": 2026,
   "period": "2026-09",
   "role": "기획 · AI 생성 · 편집 — BGM 프롬프트 포함",
   "tools": [
    "Higgsfield",
-   "Seedream",
-   "Seedance",
-   "Kling",
-   "GPT Image",
-   "Nano Banana",
-   "Midjourney",
-   "Premiere Pro",
-   "Suno"
+   "Premiere Pro"
   ],
   "channels": [
    "Instagram"
@@ -1323,7 +1266,7 @@
   "id": "bakery-vlog",
   "grade": 1,
   "group": "ai",
-  "title": "AI로 만든 빵집 셀프캠",
+  "title": "AI 빵집 브이로그",
   "subtitle": "AI 영상 · 2026-10 ~ 2026-11",
   "year": 2026,
   "period": "2026-10 ~ 2026-11",
@@ -1332,9 +1275,7 @@
    "Blender",
    "three.js",
    "Higgsfield",
-   "Seedance",
-   "CapCut",
-   "Claude Code"
+   "CapCut"
   ],
   "channels": [],
   "formats": [
@@ -1347,20 +1288,20 @@
    "shot": "assets/shots/seedance-board-v4.jpg",
    "videos": [
     {
-     "label": "9:16 — 세로 · 영상",
-     "hd": "assets/v/bakery-vlog.mp4",
-     "w": 1080,
-     "h": 1920,
-     "dur": 28.96,
-     "sd": "assets/v/bakery-vlog.sd.mp4"
-    },
-    {
      "label": "16:9 — 가로 · 영상",
      "hd": "assets/v/bakery-vlog-2.mp4",
      "w": 1920,
      "h": 1080,
      "dur": 28.5,
      "sd": "assets/v/bakery-vlog-2.sd.mp4"
+    },
+    {
+     "label": "9:16 — 세로 · 영상",
+     "hd": "assets/v/bakery-vlog.mp4",
+     "w": 1080,
+     "h": 1920,
+     "dur": 28.96,
+     "sd": "assets/v/bakery-vlog.sd.mp4"
     },
     {
      "label": "1:1 — 정방 · 영상",
@@ -1466,8 +1407,7 @@
   "period": "2025-10 ~ 2025-11",
   "role": "스토리보드 · 가사안 · AI 음원 · 모션 · 편집 · 사이즈 전개",
   "tools": [
-   "After Effects",
-   "Suno"
+   "After Effects"
   ],
   "channels": [
    "Moloco"
@@ -1485,20 +1425,20 @@
    "poster": "assets/poster/td_godaangn.jpg",
    "videos": [
     {
-     "label": "9:16 — 세로 · 영상",
-     "hd": "assets/v/td_godaangn.mp4",
-     "w": 1080,
-     "h": 1920,
-     "dur": 25.45,
-     "sd": "assets/v/td_godaangn.sd.mp4"
-    },
-    {
      "label": "16:9 — 가로 · 영상",
      "hd": "assets/v/td_godaangn-2.mp4",
      "w": 1920,
      "h": 1080,
      "dur": 25.45,
      "sd": "assets/v/td_godaangn-2.sd.mp4"
+    },
+    {
+     "label": "9:16 — 세로 · 영상",
+     "hd": "assets/v/td_godaangn.mp4",
+     "w": 1080,
+     "h": 1920,
+     "dur": 25.45,
+     "sd": "assets/v/td_godaangn.sd.mp4"
     },
     {
      "label": "1:1 — 정방 · 영상",
@@ -1509,45 +1449,8 @@
      "sd": "assets/v/td_godaangn-3.sd.mp4"
     }
    ],
-   "images": [
-    {
-     "label": "3:4 — 세로 · 이미지",
-     "src": "assets/i/td_godaangn-1.png",
-     "w": 1200,
-     "h": 1600
-    },
-    {
-     "label": "3:4 — 세로 · 이미지",
-     "src": "assets/i/td_godaangn-2.png",
-     "w": 768,
-     "h": 1024
-    },
-    {
-     "label": "3:4 — 세로 · 이미지",
-     "src": "assets/i/td_godaangn-3.png",
-     "w": 720,
-     "h": 960
-    },
-    {
-     "label": "320×480 — 배너 · 이미지",
-     "src": "assets/i/td_godaangn-4.png",
-     "w": 320,
-     "h": 480
-    },
-    {
-     "label": "1:1 — 정방 · 이미지",
-     "src": "assets/i/td_godaangn-5.png",
-     "w": 720,
-     "h": 720
-    },
-    {
-     "label": "1.91:1 — 배너 · 이미지",
-     "src": "assets/i/td_godaangn-6.png",
-     "w": 1200,
-     "h": 628
-    }
-   ],
-   "start": 0
+   "start": 0,
+   "cut": 0.8
   },
   "links": {
    "live": null,
@@ -1747,26 +1650,6 @@
      "sd": "assets/v/td_raffle_v-3.sd.mp4"
     }
    ],
-   "images": [
-    {
-     "label": "9:16 — 세로 · 이미지",
-     "src": "assets/i/td_raffle_v-1.png",
-     "w": 720,
-     "h": 1280
-    },
-    {
-     "label": "320×480 — 배너 · 이미지",
-     "src": "assets/i/td_raffle_v-2.png",
-     "w": 320,
-     "h": 480
-    },
-    {
-     "label": "1:1 — 정방 · 이미지",
-     "src": "assets/i/td_raffle_v-3.png",
-     "w": 720,
-     "h": 720
-    }
-   ],
    "start": 0,
    "cut": 1.3
   },
@@ -1924,14 +1807,12 @@
   "id": "local-runners-boosting",
   "grade": 1,
   "group": "performance",
-  "title": "로컬러너스 — 달리기 기록 꾸미기",
+  "title": "로컬러너스 런꾸 템플릿",
   "subtitle": "온드 · 모션 · 2026-10",
   "year": 2026,
   "period": "2026-10",
   "role": "기획 · AI 캐스팅(캐릭터 11명) · AI 인물·배경 변환 · 촬영 소스 편집 · 모션 그래픽 (단독)",
   "tools": [
-   "Seedream",
-   "GPT Image",
    "Premiere Pro"
   ],
   "channels": [
@@ -1985,7 +1866,7 @@
   "id": "mg_keyword_spring",
   "grade": 1,
   "group": "performance",
-  "title": "당근가 — 봄 인기 매물",
+  "title": "당근 중고거래 카탈로그 — 봄",
   "subtitle": "모션 · AE 익스프레션 · 2025-07 ~ 2026-03",
   "year": 2026,
   "period": "2026-03",
@@ -2007,20 +1888,20 @@
    "poster": "assets/poster/mg_keyword_spring.jpg",
    "videos": [
     {
-     "label": "9:16 — 세로 · 영상",
-     "hd": "assets/v/mg_keyword_spring.mp4",
-     "w": 1080,
-     "h": 1920,
-     "dur": 20.63,
-     "sd": "assets/v/mg_keyword_spring.sd.mp4"
-    },
-    {
      "label": "16:9 — 가로 · 영상",
      "hd": "assets/v/mg_keyword_spring-2.mp4",
      "w": 1920,
      "h": 1080,
      "dur": 20.71,
      "sd": "assets/v/mg_keyword_spring-2.sd.mp4"
+    },
+    {
+     "label": "9:16 — 세로 · 영상",
+     "hd": "assets/v/mg_keyword_spring.mp4",
+     "w": 1080,
+     "h": 1920,
+     "dur": 20.63,
+     "sd": "assets/v/mg_keyword_spring.sd.mp4"
     },
     {
      "label": "1:1 — 정방 · 영상",
@@ -2131,7 +2012,7 @@
   "id": "kw_summer",
   "grade": 1,
   "group": "performance",
-  "title": "당근가 — 여름 필수템",
+  "title": "당근 중고거래 카탈로그 — 여름",
   "subtitle": "모션 · AE 익스프레션 · 2025-07 ~ 2026-03",
   "year": 2025,
   "period": "2025-07 ~ 2025-08",
@@ -2153,20 +2034,20 @@
    "poster": "assets/poster/kw_summer.jpg",
    "videos": [
     {
-     "label": "9:16 — 세로 · 영상",
-     "hd": "assets/v/kw_summer.mp4",
-     "w": 1080,
-     "h": 1920,
-     "dur": 20.84,
-     "sd": "assets/v/kw_summer.sd.mp4"
-    },
-    {
      "label": "16:9 — 가로 · 영상",
      "hd": "assets/v/kw_summer-2.mp4",
      "w": 1920,
      "h": 1080,
      "dur": 20.59,
      "sd": "assets/v/kw_summer-2.sd.mp4"
+    },
+    {
+     "label": "9:16 — 세로 · 영상",
+     "hd": "assets/v/kw_summer.mp4",
+     "w": 1080,
+     "h": 1920,
+     "dur": 20.84,
+     "sd": "assets/v/kw_summer.sd.mp4"
     },
     {
      "label": "1:1 — 정방 · 영상",
@@ -2209,7 +2090,7 @@
   "id": "kw_fall",
   "grade": 1,
   "group": "performance",
-  "title": "당근가 — 가을 필수템",
+  "title": "당근 중고거래 카탈로그 — 가을",
   "subtitle": "모션 · AE 익스프레션 · 2025-07 ~ 2026-03",
   "year": 2025,
   "period": "2025-09",
@@ -2231,14 +2112,6 @@
    "poster": "assets/poster/kw_fall.jpg",
    "videos": [
     {
-     "label": "9:16 — 세로 · 영상",
-     "hd": "assets/v/kw_fall.mp4",
-     "w": 1080,
-     "h": 1920,
-     "dur": 20.84,
-     "sd": "assets/v/kw_fall.sd.mp4"
-    },
-    {
      "label": "16:9 — 가로 · 영상",
      "hd": "assets/v/kw_fall-2.mp4",
      "w": 1920,
@@ -2247,12 +2120,27 @@
      "sd": "assets/v/kw_fall-2.sd.mp4"
     },
     {
+     "label": "9:16 — 세로 · 영상",
+     "hd": "assets/v/kw_fall.mp4",
+     "w": 1080,
+     "h": 1920,
+     "dur": 20.84,
+     "sd": "assets/v/kw_fall.sd.mp4"
+    },
+    {
      "label": "1:1 — 정방 · 영상",
      "hd": "assets/v/kw_fall-3.mp4",
      "w": 1080,
      "h": 1080,
      "dur": 20.89,
      "sd": "assets/v/kw_fall-3.sd.mp4"
+    },
+    {
+     "label": "짧은 버전 · 3:4 — 세로 · 영상",
+     "hd": "assets/v/kw_fall15.mp4",
+     "w": 720,
+     "h": 960,
+     "dur": 15
     }
    ],
    "start": 2.3
@@ -2284,69 +2172,10 @@
   "mine": "모션, 편집"
  },
  {
-  "id": "kw_fall15",
-  "grade": 1,
-  "group": "performance",
-  "title": "당근가 — 가을 필수템 짧은 버전",
-  "subtitle": "모션 · AE 익스프레션 · 2025-07 ~ 2026-03",
-  "year": 2025,
-  "period": "2025-09",
-  "role": "템플릿 설계 · 익스프레션 · 모션 — 매물 가격·카피는 마케터와 조정",
-  "tools": [
-   "After Effects",
-   "Figma",
-   "Photoshop"
-  ],
-  "channels": [
-   "Moloco"
-  ],
-  "formats": [
-   "3:4"
-  ],
-  "media": {
-   "poster": "assets/poster/kw_fall15.jpg",
-   "videos": [
-    {
-     "label": "3:4 — 세로 · 영상",
-     "hd": "assets/v/kw_fall15.mp4",
-     "w": 720,
-     "h": 960,
-     "dur": 15
-    }
-   ],
-   "start": 0
-  },
-  "links": {
-   "live": null,
-   "github": null,
-   "artifact": null,
-   "embed": null
-  },
-  "copy": {
-   "one": "가을 영상을 더 짧게 줄이고, 마지막을 당근 앱 화면으로 끝냈습니다",
-   "how": "상품 네 가지는 그대로 두고, 사진 위 설명을 빼 가격이 먼저 읽히게 했습니다",
-   "gain": "세로가 조금 짧은 화면 비율까지 갖춰, 가을 광고를 실을 수 있는 자리가 늘었습니다"
-  },
-  "metrics": [],
-  "tags": [
-   "템플릿",
-   "익스프레션",
-   "키네틱 타이포"
-  ],
-  "sort": 5.02,
-  "kinds": [
-   "motion"
-  ],
-  "type": "모션그래픽",
-  "contrib": "영상은 혼자, 가격과 문구는 마케터와 함께",
-  "dur": "15초",
-  "mine": "모션, 편집"
- },
- {
   "id": "kw_fall_job",
   "grade": 1,
   "group": "performance",
-  "title": "당근가 — 추석 알바",
+  "title": "추석 알바 광고",
   "subtitle": "모션 · AE 익스프레션 · 2025-07 ~ 2026-03",
   "year": 2025,
   "period": "2025-09",
@@ -2405,7 +2234,7 @@
   "id": "kw_newyear",
   "grade": 1,
   "group": "performance",
-  "title": "당근가 — 설날 인기 매물",
+  "title": "당근 중고거래 카탈로그 — 설날",
   "subtitle": "모션 · AE 익스프레션 · 2025-07 ~ 2026-03",
   "year": 2026,
   "period": "2026-01 ~ 2026-02",
@@ -2427,20 +2256,20 @@
    "poster": "assets/poster/kw_newyear.jpg",
    "videos": [
     {
-     "label": "9:16 — 세로 · 영상",
-     "hd": "assets/v/kw_newyear.mp4",
-     "w": 1080,
-     "h": 1920,
-     "dur": 20.84,
-     "sd": "assets/v/kw_newyear.sd.mp4"
-    },
-    {
      "label": "16:9 — 가로 · 영상",
      "hd": "assets/v/kw_newyear-2.mp4",
      "w": 1920,
      "h": 1080,
      "dur": 20.95,
      "sd": "assets/v/kw_newyear-2.sd.mp4"
+    },
+    {
+     "label": "9:16 — 세로 · 영상",
+     "hd": "assets/v/kw_newyear.mp4",
+     "w": 1080,
+     "h": 1920,
+     "dur": 20.84,
+     "sd": "assets/v/kw_newyear.sd.mp4"
     },
     {
      "label": "1:1 — 정방 · 영상",
@@ -2460,7 +2289,7 @@
    "embed": null
   },
   "copy": {
-   "one": "가격과 사진만 바꾸면 되는 당근가 영상 틀로 만든 설날 광고입니다",
+   "one": "가격과 사진만 바꾸면 되는 중고거래 카탈로그 영상 틀로 만든 설날 광고입니다",
    "how": "틀을 조금 고쳐 영상과 이미지가 한 번에 나오게 했습니다",
    "gain": "이미지를 따로 만드는 시간을 아꼈고, 가격도 실제 거래되는 값에 맞췄습니다"
   },
@@ -2577,19 +2406,18 @@
  },
  {
   "id": "cr_10y",
-  "grade": 1,
+  "grade": 3,
   "group": "performance",
   "title": "당근을 만나고 달라진 일상 — 드럼",
   "subtitle": "모션 · 배너 · 규격 세트 · 2025-08 ~ 2025-11",
   "year": 2025,
   "period": "2025-08 ~ 2025-11",
-  "role": "모션(영상 시리즈) · 디스플레이 배너 12규격 디자인 — 캠페인 기획은 마케터",
+  "role": "글자, 시작과 끝 화면",
   "tools": [
    "After Effects",
    "Premiere Pro",
    "Photoshop",
-   "Figma",
-   "AI 화면 확장"
+   "Figma"
   ],
   "channels": [
    "Moloco"
@@ -2636,8 +2464,8 @@
   },
   "copy": {
    "one": "아이가 그만둔 드럼을 이웃 어르신이 이어받은 이야기입니다",
-   "how": "긴 인터뷰에서 중고거래 이야기만 골라 다시 편집하고 시작과 끝 장면을 새로 붙였습니다. 모자란 화면은 AI로 넓혔습니다",
-   "gain": "새로 찍지 않고, 이미 있던 인터뷰 하나에서 중고거래, 알바, 모임을 알리는 광고 여섯 편을 얻었습니다"
+   "how": "이미 있는 영상의 위아래에 검은 띠를 깔고 글자를 얹은 뒤 시작과 끝 화면을 붙였습니다",
+   "gain": "주인공이 달라도 한 시리즈로 보입니다"
   },
   "metrics": [
    {
@@ -2689,45 +2517,24 @@
    "live"
   ],
   "type": "실사 영상",
-  "contrib": "편집, 모션, 이미지 광고는 혼자, 원본 인터뷰는 브랜드 팀",
+  "contrib": "이미 있는 영상에 위아래 검은 띠와 글자, 시작과 끝 화면만 넣음",
   "dur": "66초",
-  "story": {
-   "steps": [
-    {
-     "h": "긴 인터뷰를 이야기별로 나누기",
-     "p": "당근 10주년 인터뷰를 중고거래, 알바, 모임 이야기로 나눠 광고용으로 다시 잘랐습니다. 모임 편은 늘어지는 앞부분을 덜어 내 이야기가 빨리 시작됩니다."
-    },
-    {
-     "h": "모자란 화면을 AI로 채우기",
-     "p": "화면 크기를 바꾸면서 비는 곳은 AI로 이어 그렸습니다. 원래 찍은 장면과 달라 보이는 부분과 갑자기 튀는 컷은 다시 살펴, 보는 흐름이 깨지지 않게 했습니다."
-    },
-    {
-     "h": "처음과 끝을 한 시리즈로",
-     "p": "서비스마다 「당근알바로 새 삶을 시작한 이야기」 같은 제목 화면을 붙이고, 끝 화면과 소리를 하나로 맞췄습니다. 주인공이 달라도 같은 시리즈로 보입니다."
-    },
-    {
-     "h": "비교할 수 있게 두 가지로",
-     "p": "제목 화면이 있는 영상과 없는 영상을 함께 만들어, 어느 쪽이 더 잘 통하는지 비교할 수 있게 했습니다. 이후 세로와 정사각형 영상으로도 넓혔습니다."
-    }
-   ]
-  },
-  "mine": "편집, 모션, 이미지"
+  "mine": "글자, 시작과 끝 화면"
  },
  {
   "id": "cr_10y_move",
-  "grade": 1,
+  "grade": 3,
   "group": "performance",
   "title": "당근을 만나고 달라진 일상 — 이사 정리",
   "subtitle": "모션 · 배너 · 규격 세트 · 2025-08 ~ 2025-11",
   "year": 2025,
   "period": "2025-08 ~ 2025-11",
-  "role": "모션(영상 시리즈) · 디스플레이 배너 12규격 디자인 — 캠페인 기획은 마케터",
+  "role": "글자, 시작과 끝 화면",
   "tools": [
    "After Effects",
    "Premiere Pro",
    "Photoshop",
-   "Figma",
-   "AI 화면 확장"
+   "Figma"
   ],
   "channels": [
    "Moloco"
@@ -2804,8 +2611,8 @@
   },
   "copy": {
    "one": "이사를 앞두고 아이와 함께 물건을 떠나보내는 이야기입니다",
-   "how": "긴 인터뷰에서 아이와 함께 물건을 고르고, 못 버리던 장난감까지 나누는 부분만 골라 이었습니다",
-   "gain": "새로 찍지 않고, 이사를 앞둔 사람에게 맞는 광고 한 편과 이미지 광고를 얻었습니다"
+   "how": "이미 있는 영상의 위아래에 검은 띠를 깔고 글자를 얹은 뒤 시작과 끝 화면을 붙였습니다",
+   "gain": "주인공이 달라도 한 시리즈로 보입니다"
   },
   "metrics": [],
   "tags": [
@@ -2818,25 +2625,24 @@
    "live"
   ],
   "type": "실사 영상",
-  "contrib": "편집, 모션, 이미지 광고는 혼자, 원본 인터뷰는 브랜드 팀",
+  "contrib": "이미 있는 영상에 위아래 검은 띠와 글자, 시작과 끝 화면만 넣음",
   "dur": "30초",
-  "mine": "편집, 모션, 이미지"
+  "mine": "글자, 시작과 끝 화면"
  },
  {
   "id": "cr_10y_kid",
-  "grade": 1,
+  "grade": 3,
   "group": "performance",
   "title": "당근을 만나고 달라진 일상 — 아이 준비물",
   "subtitle": "모션 · 배너 · 규격 세트 · 2025-08 ~ 2025-11",
   "year": 2025,
   "period": "2025-08 ~ 2025-11",
-  "role": "모션(영상 시리즈) · 디스플레이 배너 12규격 디자인 — 캠페인 기획은 마케터",
+  "role": "글자, 시작과 끝 화면",
   "tools": [
    "After Effects",
    "Premiere Pro",
    "Photoshop",
-   "Figma",
-   "AI 화면 확장"
+   "Figma"
   ],
   "channels": [
    "Moloco"
@@ -2874,8 +2680,8 @@
   },
   "copy": {
    "one": "금방 크는 아이 물건을 그때그때 이웃에게서 구하는 이야기입니다",
-   "how": "인터뷰에서 아이 신발과 새 학기 준비물 이야기만 골라 잇고, 시작과 끝 장면을 새로 붙였습니다",
-   "gain": "새로 찍지 않고, 아이 키우는 사람에게 맞는 광고 한 편을 얻었습니다"
+   "how": "이미 있는 영상의 위아래에 검은 띠를 깔고 글자를 얹은 뒤 시작과 끝 화면을 붙였습니다",
+   "gain": "주인공이 달라도 한 시리즈로 보입니다"
   },
   "metrics": [],
   "tags": [
@@ -2888,25 +2694,24 @@
    "live"
   ],
   "type": "실사 영상",
-  "contrib": "편집, 모션, 이미지 광고는 혼자, 원본 인터뷰는 브랜드 팀",
+  "contrib": "이미 있는 영상에 위아래 검은 띠와 글자, 시작과 끝 화면만 넣음",
   "dur": "62초",
-  "mine": "편집, 모션, 이미지"
+  "mine": "글자, 시작과 끝 화면"
  },
  {
   "id": "cr_10y_jeju",
-  "grade": 1,
+  "grade": 3,
   "group": "performance",
   "title": "당근을 만나고 달라진 일상 — 제주 알바",
   "subtitle": "모션 · 배너 · 규격 세트 · 2025-08 ~ 2025-11",
   "year": 2025,
   "period": "2025-08 ~ 2025-11",
-  "role": "모션(영상 시리즈) · 디스플레이 배너 12규격 디자인 — 캠페인 기획은 마케터",
+  "role": "글자, 시작과 끝 화면",
   "tools": [
    "After Effects",
    "Premiere Pro",
    "Photoshop",
-   "Figma",
-   "AI 화면 확장"
+   "Figma"
   ],
   "channels": [
    "Moloco"
@@ -2944,8 +2749,8 @@
   },
   "copy": {
    "one": "제주에서 알바 열두 가지를 해 본 사람의 이야기입니다",
-   "how": "돌담 쌓기, 귤 따기 같은 제주 일 이야기에서 사장님들의 추천이 쌓이는 이야기로 이어지게 편집했습니다",
-   "gain": "새로 찍지 않고, 알바를 찾는 사람에게 맞는 광고 한 편을 얻었습니다"
+   "how": "이미 있는 영상의 위아래에 검은 띠를 깔고 글자를 얹은 뒤 시작과 끝 화면을 붙였습니다",
+   "gain": "주인공이 달라도 한 시리즈로 보입니다"
   },
   "metrics": [],
   "tags": [
@@ -2958,25 +2763,24 @@
    "live"
   ],
   "type": "실사 영상",
-  "contrib": "편집, 모션, 이미지 광고는 혼자, 원본 인터뷰는 브랜드 팀",
+  "contrib": "이미 있는 영상에 위아래 검은 띠와 글자, 시작과 끝 화면만 넣음",
   "dur": "36초",
-  "mine": "편집, 모션, 이미지"
+  "mine": "글자, 시작과 끝 화면"
  },
  {
   "id": "cr_10y_jeju2",
-  "grade": 1,
+  "grade": 3,
   "group": "performance",
   "title": "당근을 만나고 달라진 일상 — 제주 알바, 짧은 버전",
   "subtitle": "모션 · 배너 · 규격 세트 · 2025-08 ~ 2025-11",
   "year": 2025,
   "period": "2025-08 ~ 2025-11",
-  "role": "모션(영상 시리즈) · 디스플레이 배너 12규격 디자인 — 캠페인 기획은 마케터",
+  "role": "글자, 시작과 끝 화면",
   "tools": [
    "After Effects",
    "Premiere Pro",
    "Photoshop",
-   "Figma",
-   "AI 화면 확장"
+   "Figma"
   ],
   "channels": [
    "Moloco"
@@ -3014,8 +2818,8 @@
   },
   "copy": {
    "one": "제주 알바 이야기를 핵심만 남겨 짧게 줄였습니다",
-   "how": "여러 알바를 해 본 경험과 사장님들의 추천 이야기만 남기고 나머지는 덜어 냈습니다",
-   "gain": "같은 인터뷰로 길이가 다른 두 편을 만들어 골라 쓸 수 있습니다"
+   "how": "이미 있는 영상의 위아래에 검은 띠를 깔고 글자를 얹은 뒤 시작과 끝 화면을 붙였습니다",
+   "gain": "주인공이 달라도 한 시리즈로 보입니다"
   },
   "metrics": [],
   "tags": [
@@ -3028,25 +2832,24 @@
    "live"
   ],
   "type": "실사 영상",
-  "contrib": "편집, 모션, 이미지 광고는 혼자, 원본 인터뷰는 브랜드 팀",
+  "contrib": "이미 있는 영상에 위아래 검은 띠와 글자, 시작과 끝 화면만 넣음",
   "dur": "28초",
-  "mine": "편집, 모션, 이미지"
+  "mine": "글자, 시작과 끝 화면"
  },
  {
   "id": "cr_10y_moim",
-  "grade": 1,
+  "grade": 3,
   "group": "performance",
   "title": "당근을 만나고 달라진 일상 — 동네 모임",
   "subtitle": "모션 · 배너 · 규격 세트 · 2025-08 ~ 2025-11",
   "year": 2025,
   "period": "2025-08 ~ 2025-11",
-  "role": "모션(영상 시리즈) · 디스플레이 배너 12규격 디자인 — 캠페인 기획은 마케터",
+  "role": "글자, 시작과 끝 화면",
   "tools": [
    "After Effects",
    "Premiere Pro",
    "Photoshop",
-   "Figma",
-   "AI 화면 확장"
+   "Figma"
   ],
   "channels": [
    "Moloco"
@@ -3084,8 +2887,8 @@
   },
   "copy": {
    "one": "이사 온 동네에서 걸어서 만나는 친구를 사귄 이야기입니다",
-   "how": "늘어지는 앞부분을 덜어 내고, 물건을 팔다가 모임을 알게 된 이야기부터 바로 시작했습니다",
-   "gain": "새로 찍지 않고, 동네 친구를 찾는 사람에게 맞는 광고 한 편을 얻었습니다"
+   "how": "이미 있는 영상의 위아래에 검은 띠를 깔고 글자를 얹은 뒤 시작과 끝 화면을 붙였습니다",
+   "gain": "주인공이 달라도 한 시리즈로 보입니다"
   },
   "metrics": [],
   "tags": [
@@ -3098,9 +2901,9 @@
    "live"
   ],
   "type": "실사 영상",
-  "contrib": "편집, 모션, 이미지 광고는 혼자, 원본 인터뷰는 브랜드 팀",
+  "contrib": "이미 있는 영상에 위아래 검은 띠와 글자, 시작과 끝 화면만 넣음",
   "dur": "36초",
-  "mine": "편집, 모션, 이미지"
+  "mine": "글자, 시작과 끝 화면"
  },
  {
   "id": "td_pickup",
@@ -3130,20 +2933,20 @@
    "poster": "assets/poster/td_pickup.jpg",
    "videos": [
     {
-     "label": "9:16 — 세로 · 영상",
-     "hd": "assets/v/td_pickup.mp4",
-     "w": 1080,
-     "h": 1920,
-     "dur": 20.79,
-     "sd": "assets/v/td_pickup.sd.mp4"
-    },
-    {
      "label": "16:9 — 가로 · 영상",
      "hd": "assets/v/td_pickup-2.mp4",
      "w": 1920,
      "h": 1080,
      "dur": 20.21,
      "sd": "assets/v/td_pickup-2.sd.mp4"
+    },
+    {
+     "label": "9:16 — 세로 · 영상",
+     "hd": "assets/v/td_pickup.mp4",
+     "w": 1080,
+     "h": 1920,
+     "dur": 20.79,
+     "sd": "assets/v/td_pickup.sd.mp4"
     },
     {
      "label": "1:1 — 정방 · 영상",
@@ -3155,7 +2958,7 @@
     }
    ],
    "start": 0,
-   "cut": 2.4
+   "cut": 1.0
   },
   "links": {
    "live": null,
@@ -3329,20 +3132,20 @@
    "poster": "assets/poster/td_pickup2.jpg",
    "videos": [
     {
-     "label": "9:16 — 세로 · 영상",
-     "hd": "assets/v/td_pickup2.mp4",
-     "w": 1080,
-     "h": 1920,
-     "dur": 22.62,
-     "sd": "assets/v/td_pickup2.sd.mp4"
-    },
-    {
      "label": "16:9 — 가로 · 영상",
      "hd": "assets/v/td_pickup2-2.mp4",
      "w": 1920,
      "h": 1080,
      "dur": 22.04,
      "sd": "assets/v/td_pickup2-2.sd.mp4"
+    },
+    {
+     "label": "9:16 — 세로 · 영상",
+     "hd": "assets/v/td_pickup2.mp4",
+     "w": 1080,
+     "h": 1920,
+     "dur": 22.62,
+     "sd": "assets/v/td_pickup2.sd.mp4"
     },
     {
      "label": "1:1 — 정방 · 영상",
@@ -3353,7 +3156,8 @@
      "sd": "assets/v/td_pickup2-3.sd.mp4"
     }
    ],
-   "start": 0.8
+   "start": 0.8,
+   "cut": 2.8
   },
   "links": {
    "live": null,
@@ -3389,10 +3193,7 @@
   "year": 2026,
   "period": "2026-06",
   "role": "기획 · AI 생성 · 편집 · 색보정 — 메시지 방향은 기획자와 함께",
-  "tools": [
-   "GPT Image",
-   "Kling"
-  ],
+  "tools": [],
   "channels": [
    "앱 내"
   ],
@@ -3494,20 +3295,20 @@
    "poster": "assets/poster/td_nintendo.jpg",
    "videos": [
     {
-     "label": "9:16 — 세로 · 영상",
-     "hd": "assets/v/td_nintendo.mp4",
-     "w": 1080,
-     "h": 1920,
-     "dur": 20.14,
-     "sd": "assets/v/td_nintendo.sd.mp4"
-    },
-    {
      "label": "16:9 — 가로 · 영상",
      "hd": "assets/v/td_nintendo-2.mp4",
      "w": 1920,
      "h": 1080,
      "dur": 20.14,
      "sd": "assets/v/td_nintendo-2.sd.mp4"
+    },
+    {
+     "label": "9:16 — 세로 · 영상",
+     "hd": "assets/v/td_nintendo.mp4",
+     "w": 1080,
+     "h": 1920,
+     "dur": 20.14,
+     "sd": "assets/v/td_nintendo.sd.mp4"
     },
     {
      "label": "1:1 — 정방 · 영상",
@@ -3518,45 +3319,8 @@
      "sd": "assets/v/td_nintendo-3.sd.mp4"
     }
    ],
-   "images": [
-    {
-     "label": "3:4 — 세로 · 이미지",
-     "src": "assets/i/td_nintendo-1.jpg",
-     "w": 1200,
-     "h": 1600
-    },
-    {
-     "label": "9:16 — 세로 · 이미지",
-     "src": "assets/i/td_nintendo-2.png",
-     "w": 720,
-     "h": 1280
-    },
-    {
-     "label": "3:4 — 세로 · 이미지",
-     "src": "assets/i/td_nintendo-3.png",
-     "w": 768,
-     "h": 1024
-    },
-    {
-     "label": "3:4 — 세로 · 이미지",
-     "src": "assets/i/td_nintendo-4.png",
-     "w": 720,
-     "h": 960
-    },
-    {
-     "label": "320×480 — 배너 · 이미지",
-     "src": "assets/i/td_nintendo-5.png",
-     "w": 320,
-     "h": 480
-    },
-    {
-     "label": "1:1 — 정방 · 이미지",
-     "src": "assets/i/td_nintendo-6.png",
-     "w": 720,
-     "h": 720
-    }
-   ],
-   "start": 0
+   "start": 0,
+   "cut": 1.0
   },
   "links": {
    "live": null,
@@ -3658,20 +3422,20 @@
    "poster": "assets/poster/sf_bug.jpg",
    "videos": [
     {
-     "label": "9:16 — 세로 · 영상",
-     "hd": "assets/v/sf_bug.mp4",
-     "w": 1080,
-     "h": 1920,
-     "dur": 35.41,
-     "sd": "assets/v/sf_bug.sd.mp4"
-    },
-    {
      "label": "16:9 — 가로 · 영상",
      "hd": "assets/v/sf_bug-2.mp4",
      "w": 1920,
      "h": 1080,
      "dur": 35.41,
      "sd": "assets/v/sf_bug-2.sd.mp4"
+    },
+    {
+     "label": "9:16 — 세로 · 영상",
+     "hd": "assets/v/sf_bug.mp4",
+     "w": 1080,
+     "h": 1920,
+     "dur": 35.41,
+     "sd": "assets/v/sf_bug.sd.mp4"
     },
     {
      "label": "1:1 — 정방 · 영상",
@@ -3736,20 +3500,20 @@
    "poster": "assets/poster/mo_bogum4.jpg",
    "videos": [
     {
-     "label": "9:16 — 세로 · 영상",
-     "hd": "assets/v/mo_bogum4.mp4",
-     "w": 1080,
-     "h": 1920,
-     "dur": 24.0,
-     "sd": "assets/v/mo_bogum4.sd.mp4"
-    },
-    {
      "label": "16:9 — 가로 · 영상",
      "hd": "assets/v/mo_bogum4-2.mp4",
      "w": 1920,
      "h": 1080,
      "dur": 24.0,
      "sd": "assets/v/mo_bogum4-2.sd.mp4"
+    },
+    {
+     "label": "9:16 — 세로 · 영상",
+     "hd": "assets/v/mo_bogum4.mp4",
+     "w": 1080,
+     "h": 1920,
+     "dur": 24.0,
+     "sd": "assets/v/mo_bogum4.sd.mp4"
     },
     {
      "label": "1:1 — 정방 · 영상",
@@ -3816,20 +3580,20 @@
    "poster": "assets/poster/mg_rent1.jpg",
    "videos": [
     {
-     "label": "9:16 — 세로 · 영상",
-     "hd": "assets/v/mg_rent1.mp4",
-     "w": 1080,
-     "h": 1920,
-     "dur": 32.37,
-     "sd": "assets/v/mg_rent1.sd.mp4"
-    },
-    {
      "label": "16:9 — 가로 · 영상",
      "hd": "assets/v/mg_rent1-2.mp4",
      "w": 1920,
      "h": 1080,
      "dur": 32.37,
      "sd": "assets/v/mg_rent1-2.sd.mp4"
+    },
+    {
+     "label": "9:16 — 세로 · 영상",
+     "hd": "assets/v/mg_rent1.mp4",
+     "w": 1080,
+     "h": 1920,
+     "dur": 32.37,
+     "sd": "assets/v/mg_rent1.sd.mp4"
     },
     {
      "label": "1:1 — 정방 · 영상",
@@ -3890,93 +3654,8 @@
   "mine": "모션"
  },
  {
-  "id": "mg_rent_img",
-  "grade": 1,
-  "group": "performance",
-  "title": "살아 봐야 아는 정보",
-  "subtitle": "모션 · UI · 2026-01",
-  "year": 2026,
-  "period": "2026-01",
-  "role": "1·2차 프로모션 영상과 1차 이미지 소재 UI 모션 — 가설·카피·2차 스토리보드는 마케터",
-  "tools": [
-   "After Effects",
-   "Figma"
-  ],
-  "channels": [
-   "Moloco"
-  ],
-  "formats": [
-   "9:16",
-   "16:9",
-   "1:1",
-   "3:4",
-   "720×860",
-   "320×480"
-  ],
-  "media": {
-   "poster": "assets/poster/mg_rent_img.jpg",
-   "videos": [],
-   "images": [
-    {
-     "label": "9:16 — 세로 · 이미지",
-     "src": "assets/i/mg_rent1-1.png",
-     "w": 720,
-     "h": 1280
-    },
-    {
-     "label": "3:4 — 세로 · 이미지",
-     "src": "assets/i/mg_rent1-2.png",
-     "w": 768,
-     "h": 1024
-    },
-    {
-     "label": "720×860 — 배너 · 이미지",
-     "src": "assets/i/mg_rent1-3.png",
-     "w": 720,
-     "h": 960
-    },
-    {
-     "label": "9:16 — 세로 · 이미지",
-     "src": "assets/i/mg_rent1-4.png",
-     "w": 360,
-     "h": 640
-    },
-    {
-     "label": "320×480 — 배너 · 이미지",
-     "src": "assets/i/mg_rent1-5.png",
-     "w": 320,
-     "h": 480
-    }
-   ]
-  },
-  "links": {
-   "live": null,
-   "github": null,
-   "artifact": null,
-   "embed": null
-  },
-  "copy": {
-   "one": "실제로 살아 본 사람의 후기를 앞세운 집 구하기 이미지입니다",
-   "how": "후기를 길게 적는 대신, 욕실 벽에 머리를 대고 힘들어하는 캐릭터로 살아 봐야 아는 불편을 보여 줬습니다",
-   "gain": "글씨가 적어도 이 앱에서 무엇을 볼 수 있는지 전해집니다"
-  },
-  "metrics": [],
-  "tags": [
-   "UI 모션",
-   "프로모션",
-   "부동산"
-  ],
-  "sort": 10.04,
-  "kinds": [
-   "image"
-  ],
-  "type": "이미지",
-  "contrib": "제작은 혼자, 문구는 마케터",
-  "mine": "이미지 제작"
- },
- {
   "id": "mg_rent3",
-  "grade": 1,
+  "grade": 3,
   "group": "performance",
   "title": "0원 부동산 특강 예고편",
   "subtitle": "모션 · UI · 2026-01",
@@ -4058,20 +3737,20 @@
    "poster": "assets/poster/mg_rent2.jpg",
    "videos": [
     {
-     "label": "9:16 — 세로 · 영상",
-     "hd": "assets/v/mg_rent2.mp4",
-     "w": 1080,
-     "h": 1920,
-     "dur": 18.07,
-     "sd": "assets/v/mg_rent2.sd.mp4"
-    },
-    {
      "label": "16:9 — 가로 · 영상",
      "hd": "assets/v/mg_rent2-2.mp4",
      "w": 1920,
      "h": 1080,
      "dur": 18.07,
      "sd": "assets/v/mg_rent2-2.sd.mp4"
+    },
+    {
+     "label": "9:16 — 세로 · 영상",
+     "hd": "assets/v/mg_rent2.mp4",
+     "w": 1080,
+     "h": 1920,
+     "dur": 18.07,
+     "sd": "assets/v/mg_rent2.sd.mp4"
     },
     {
      "label": "1:1 — 정방 · 영상",
@@ -4082,7 +3761,8 @@
      "sd": "assets/v/mg_rent2-3.sd.mp4"
     }
    ],
-   "start": 1.9
+   "start": 1.9,
+   "cut": 3.0
   },
   "links": {
    "live": null,
@@ -4114,7 +3794,7 @@
   "id": "ai_closet1",
   "grade": 1,
   "group": "performance",
-  "title": "옷장 정리하고 30만 원",
+  "title": "옷장 정리 AI 1",
   "subtitle": "AI · UI 모션 · 2026-03 ~ 2026-04",
   "year": 2026,
   "period": "2026-03 ~ 2026-04",
@@ -4142,20 +3822,20 @@
    "poster": "assets/poster/ai_closet1.jpg",
    "videos": [
     {
-     "label": "9:16 — 세로 · 영상",
-     "hd": "assets/v/ai_closet1.mp4",
-     "w": 1080,
-     "h": 1920,
-     "dur": 18.07,
-     "sd": "assets/v/ai_closet1.sd.mp4"
-    },
-    {
      "label": "16:9 — 가로 · 영상",
      "hd": "assets/v/ai_closet1-2.mp4",
      "w": 1920,
      "h": 1080,
      "dur": 18.07,
      "sd": "assets/v/ai_closet1-2.sd.mp4"
+    },
+    {
+     "label": "9:16 — 세로 · 영상",
+     "hd": "assets/v/ai_closet1.mp4",
+     "w": 1080,
+     "h": 1920,
+     "dur": 18.07,
+     "sd": "assets/v/ai_closet1.sd.mp4"
     },
     {
      "label": "1:1 — 정방 · 영상",
@@ -4494,7 +4174,7 @@
   "id": "ai_closet2",
   "grade": 1,
   "group": "performance",
-  "title": "옷장 정리 — 다른 첫 장면",
+  "title": "옷장 정리 AI 2",
   "subtitle": "AI · UI 모션 · 2026-03 ~ 2026-04",
   "year": 2026,
   "period": "2026-03 ~ 2026-04",
@@ -4514,20 +4194,20 @@
    "poster": "assets/poster/ai_closet2.jpg",
    "videos": [
     {
-     "label": "9:16 — 세로 · 영상",
-     "hd": "assets/v/ai_closet2.mp4",
-     "w": 1080,
-     "h": 1920,
-     "dur": 19.08,
-     "sd": "assets/v/ai_closet2.sd.mp4"
-    },
-    {
      "label": "16:9 — 가로 · 영상",
      "hd": "assets/v/ai_closet2-2.mp4",
      "w": 1920,
      "h": 1080,
      "dur": 18.0,
      "sd": "assets/v/ai_closet2-2.sd.mp4"
+    },
+    {
+     "label": "9:16 — 세로 · 영상",
+     "hd": "assets/v/ai_closet2.mp4",
+     "w": 1080,
+     "h": 1920,
+     "dur": 19.08,
+     "sd": "assets/v/ai_closet2.sd.mp4"
     },
     {
      "label": "1:1 — 정방 · 영상",
@@ -4547,9 +4227,9 @@
    "embed": null
   },
   "copy": {
-   "one": "옷장 속 캐릭터가 두 팔을 벌리고 서 있는 장면으로 시작하는 두 번째 버전입니다",
+   "one": "옷장 속 캐릭터가 두 팔을 벌리고 서 있다가, 옷을 꺼내 팔고 돈을 버는 영상입니다",
    "how": "옷을 꺼내 담고, 당근 봉투와 돈을 드는 장면을 나눠 만든 뒤 하나로 이었습니다",
-   "gain": "앞부분만 바꿔 어느 쪽이 더 눈길을 끄는지 비교할 수 있습니다"
+   "gain": "옷장 정리 AI 1과 앞부분만 다르게 만들어, 어떤 시작이 더 눈길을 끄는지 비교할 수 있습니다"
   },
   "metrics": [],
   "tags": [
@@ -4593,20 +4273,20 @@
    "poster": "assets/poster/sf_10000walk.jpg",
    "videos": [
     {
-     "label": "9:16 — 세로 · 영상",
-     "hd": "assets/v/sf_10000walk.mp4",
-     "w": 1080,
-     "h": 1920,
-     "dur": 27.83,
-     "sd": "assets/v/sf_10000walk.sd.mp4"
-    },
-    {
      "label": "16:9 — 가로 · 영상",
      "hd": "assets/v/sf_10000walk-2.mp4",
      "w": 1920,
      "h": 1080,
      "dur": 27.83,
      "sd": "assets/v/sf_10000walk-2.sd.mp4"
+    },
+    {
+     "label": "9:16 — 세로 · 영상",
+     "hd": "assets/v/sf_10000walk.mp4",
+     "w": 1080,
+     "h": 1920,
+     "dur": 27.83,
+     "sd": "assets/v/sf_10000walk.sd.mp4"
     },
     {
      "label": "1:1 — 정방 · 영상",
@@ -4617,16 +4297,8 @@
      "sd": "assets/v/sf_10000walk-3.sd.mp4"
     }
    ],
-   "images": [
-    {
-     "label": "3:4 — 세로 · 이미지",
-     "src": "assets/i/sf_10000walk-1.png",
-     "w": 1200,
-     "h": 1600
-    }
-   ],
    "start": 0,
-   "cut": 1.2
+   "cut": 1.9
   },
   "links": {
    "live": null,
@@ -4801,93 +4473,10 @@
   "mine": "편집, 모션"
  },
  {
-  "id": "sf_walk_img",
-  "grade": 1,
-  "group": "performance",
-  "title": "이봉주 선수와 동네 걷기",
-  "subtitle": "모션 · UI · 2025-08",
-  "year": 2025,
-  "period": "2025-07 ~ 2025-08",
-  "role": "모션(인앱 UI 애니메이션 · 3D 오브젝트) · 사운드 · 사이즈 베리에이션",
-  "tools": [
-   "After Effects",
-   "Figma"
-  ],
-  "channels": [
-   "Moloco"
-  ],
-  "formats": [
-   "9:16",
-   "16:9",
-   "1:1",
-   "3:4",
-   "320×480"
-  ],
-  "media": {
-   "poster": "assets/poster/sf_walk_img.jpg",
-   "videos": [],
-   "images": [
-    {
-     "label": "9:16 — 세로 · 이미지",
-     "src": "assets/i/sf_10000walk-2.png",
-     "w": 720,
-     "h": 1280
-    },
-    {
-     "label": "3:4 — 세로 · 이미지",
-     "src": "assets/i/sf_10000walk-3.png",
-     "w": 768,
-     "h": 1024
-    },
-    {
-     "label": "3:4 — 세로 · 이미지",
-     "src": "assets/i/sf_10000walk-4.png",
-     "w": 720,
-     "h": 960
-    },
-    {
-     "label": "320×480 — 배너 · 이미지",
-     "src": "assets/i/sf_10000walk-5.png",
-     "w": 320,
-     "h": 480
-    },
-    {
-     "label": "1:1 — 정방 · 이미지",
-     "src": "assets/i/sf_10000walk-6.png",
-     "w": 720,
-     "h": 720
-    }
-   ]
-  },
-  "links": {
-   "live": null,
-   "github": null,
-   "artifact": null,
-   "embed": null
-  },
-  "copy": {
-   "one": "이봉주 선수와 함께한 걷기 행사를 알리는 이미지입니다",
-   "how": "이름을 제목 맨 앞에 쓰고, 그 아래에 받을 수 있는 선물을 크게 모아 보여 줬습니다",
-   "gain": "선물을 크게 보여 주는 것과 인물을 크게 보여 주는 것, 두 가지로 만들었습니다"
-  },
-  "metrics": [],
-  "tags": [
-   "UI 모션",
-   "게이미피케이션"
-  ],
-  "sort": 12.01,
-  "kinds": [
-   "image"
-  ],
-  "type": "이미지",
-  "contrib": "제작은 혼자, 기획은 마케터",
-  "mine": "이미지 제작"
- },
- {
   "id": "mg_keyword_chuseok",
   "grade": 1,
   "group": "performance",
-  "title": "당근가 — 추석 인기 매물",
+  "title": "당근 중고거래 카탈로그 — 추석",
   "subtitle": "모션 · 템플릿 · 2026-09",
   "year": 2026,
   "period": "2026-09",
@@ -4909,14 +4498,6 @@
    "poster": "assets/poster/mg_keyword_chuseok_v1.jpg",
    "videos": [
     {
-     "label": "9:16 — 세로 · 영상",
-     "hd": "assets/v/mg_keyword_chuseok.mp4",
-     "w": 1080,
-     "h": 1920,
-     "dur": 20.84,
-     "sd": "assets/v/mg_keyword_chuseok.sd.mp4"
-    },
-    {
      "label": "16:9 — 가로 · 영상",
      "hd": "assets/v/mg_keyword_chuseok-2.mp4",
      "w": 1920,
@@ -4925,12 +4506,28 @@
      "sd": "assets/v/mg_keyword_chuseok-2.sd.mp4"
     },
     {
+     "label": "9:16 — 세로 · 영상",
+     "hd": "assets/v/mg_keyword_chuseok.mp4",
+     "w": 1080,
+     "h": 1920,
+     "dur": 20.84,
+     "sd": "assets/v/mg_keyword_chuseok.sd.mp4"
+    },
+    {
      "label": "1:1 — 정방 · 영상",
      "hd": "assets/v/mg_keyword_chuseok-3.mp4",
      "w": 1080,
      "h": 1080,
      "dur": 20.84,
      "sd": "assets/v/mg_keyword_chuseok-3.sd.mp4"
+    },
+    {
+     "label": "다른 결말 · 9:16 — 세로 · 영상",
+     "hd": "assets/v/mg_keyword_chuseok2.mp4",
+     "w": 1080,
+     "h": 1920,
+     "dur": 20.84,
+     "sd": "assets/v/mg_keyword_chuseok2.sd.mp4"
     }
    ],
    "start": 0
@@ -4953,65 +4550,6 @@
   ],
   "featured": false,
   "sort": 12,
-  "dur": "21초",
-  "kinds": [
-   "motion"
-  ],
-  "type": "모션그래픽",
-  "contrib": "혼자, 가격과 문구는 마케터와 함께",
-  "mine": "모션, 편집"
- },
- {
-  "id": "mg_keyword_chuseok2",
-  "grade": 1,
-  "group": "performance",
-  "title": "당근가 — 추석 인기 매물, 다른 결말",
-  "subtitle": "모션 · 템플릿 · 2026-09",
-  "year": 2026,
-  "period": "2026-09",
-  "role": "템플릿 변형 · 모션 · 3규격 (단독) — 매물·카피는 마케터와 조정",
-  "tools": [
-   "After Effects",
-   "Photoshop"
-  ],
-  "channels": [
-   "Google",
-   "Moloco"
-  ],
-  "formats": [
-   "9:16"
-  ],
-  "media": {
-   "poster": "assets/poster/mg_keyword_chuseok2.jpg",
-   "videos": [
-    {
-     "label": "9:16 — 세로 · 영상",
-     "hd": "assets/v/mg_keyword_chuseok2.mp4",
-     "w": 1080,
-     "h": 1920,
-     "dur": 20.84,
-     "sd": "assets/v/mg_keyword_chuseok2.sd.mp4"
-    }
-   ],
-   "start": 0.8
-  },
-  "links": {
-   "live": null,
-   "github": null,
-   "artifact": null,
-   "embed": null
-  },
-  "copy": {
-   "one": "마지막 장면을 상품 상세 화면으로 바꾼 두 번째 버전입니다",
-   "how": "나머지는 똑같이 두고 끝부분만 바꿨습니다",
-   "gain": "어느 결말이 더 잘 통하는지 비교할 수 있습니다"
-  },
-  "metrics": [],
-  "tags": [
-   "템플릿",
-   "시즌"
-  ],
-  "sort": 12.03,
   "dur": "21초",
   "kinds": [
    "motion"
@@ -5101,7 +4639,6 @@
   "role": "제1저자 — 촬영 설계 · 스캔 · Stable Diffusion 워크플로우 · Blender 합성",
   "tools": [
    "RealityCapture",
-   "Stable Diffusion",
    "Blender"
   ],
   "channels": [],
@@ -5167,33 +4704,26 @@
   "mine": "촬영부터 합성까지 혼자"
  },
  {
-  "id": "fusion_datagarden",
+  "id": "fusion_elijah",
   "grade": 2,
   "group": "personal",
-  "title": "가상 전시 「데이터 가든」과 단편 영화 「일라이자」",
-  "subtitle": "기획 · 언리얼 / 감독 · 편집 · 2023 ~ 24",
-  "year": 2024,
-  "period": "2023 ~ 2024",
-  "role": "데이터 가든: 아이디어 기획 · 언리얼 레벨 디자인 / 일라이자: 감독 · 편집(AI · CG · DI)",
+  "title": "일라이자",
+  "subtitle": "단편 영화 · 2023",
+  "year": 2023,
+  "period": "2023",
+  "role": "감독 · 편집(AI · CG · DI)",
   "tools": [
-   "Unreal Engine",
    "Premiere Pro",
    "After Effects"
   ],
   "channels": [],
   "formats": [],
   "media": {
-   "poster": "assets/fig/combo1.jpg",
+   "poster": "assets/poster/fusion_elijah.jpg",
    "images": [
     {
-     "label": "데이터 가든",
-     "src": "assets/i/fusion_datagarden-1.jpg",
-     "w": 1600,
-     "h": 1200
-    },
-    {
      "label": "일라이자",
-     "src": "assets/i/fusion_datagarden-2.jpg",
+     "src": "assets/i/fusion_elijah-1.jpg",
      "w": 1600,
      "h": 900
     }
@@ -5206,9 +4736,9 @@
    "embed": null
   },
   "copy": {
-   "one": "관객이 직접 걸어 다니는 가상 전시와, 직접 감독한 단편 영화입니다",
-   "how": "전시는 게임 엔진으로 공간을 만들었고, 영화는 감독과 편집을 맡았습니다",
-   "gain": "단편 「일라이자」는 졸업작품전에서 대상을 받았습니다"
+   "one": "AI로 복제한 첫사랑을 만나는 이야기를 담은 단편 영화입니다",
+   "how": "감독과 편집을 함께 맡고, 편집하면서 AI와 컴퓨터그래픽, 색 보정까지 다뤘습니다",
+   "gain": "이야기의 방향부터 마지막 화면까지 이어서 책임졌고, 졸업작품전에서 대상을 받았습니다"
   },
   "metrics": [
    {
@@ -5218,33 +4748,86 @@
    }
   ],
   "tags": [
-   "전시",
    "단편영화"
   ],
   "featured": false,
-  "sort": 5,
+  "sort": 5.1,
   "kinds": [
    "live"
   ],
   "type": "실사 영상",
-  "contrib": "팀 작업에서 전시 기획과 공간 디자인, 단편 영화 감독과 편집",
+  "contrib": "팀 작업에서 감독과 편집",
   "story": {
    "steps": [
     {
-     "h": "질문 하나로 단편 영화 구상",
+     "h": "질문 하나로 시작한 이야기",
      "p": "「맞춰 주는 사랑은 왜 사랑일 수 없을까」라는 질문에서 단편 「일라이자」가 나왔습니다. AI로 복제한 첫사랑을 등장시켜, 어려운 질문을 사랑 이야기로 풀었습니다."
     },
     {
      "h": "감독과 편집을 함께 맡기",
      "p": "팀 작업에서 감독을 맡고, 편집에서는 AI와 컴퓨터그래픽, 색 보정까지 다뤘습니다. 이야기의 방향과 마지막 화면을 함께 책임진 작품으로, 졸업작품전 대상을 받았습니다."
-    },
-    {
-     "h": "쌓이는 데이터를 꽃밭으로",
-     "p": "다음 해 전시에서는 데이터가 얼마나 쉽게 쌓이는지를 가짜 꽃이 가득한 정원에 빗댔습니다. 아이디어를 내고, 게임을 만드는 프로그램인 언리얼 엔진으로 공간을 꾸몄습니다."
     }
    ]
   },
-  "mine": "공간 디자인, 감독, 편집"
+  "mine": "감독, 편집"
+ },
+ {
+  "id": "fusion_datagarden",
+  "grade": 2,
+  "group": "personal",
+  "title": "데이터 가든",
+  "subtitle": "가상 전시 · 2024",
+  "year": 2024,
+  "period": "2024",
+  "role": "아이디어 기획 · 언리얼 레벨 디자인",
+  "tools": [
+   "Unreal Engine"
+  ],
+  "channels": [],
+  "formats": [],
+  "media": {
+   "poster": "assets/poster/fusion_datagarden.jpg",
+   "images": [
+    {
+     "label": "데이터 가든",
+     "src": "assets/i/fusion_datagarden-1.jpg",
+     "w": 1600,
+     "h": 1200
+    }
+   ]
+  },
+  "links": {
+   "live": null,
+   "github": null,
+   "artifact": null,
+   "embed": null
+  },
+  "copy": {
+   "one": "가짜 꽃이 가득한 정원을 관객이 직접 걸어 다니는 가상 전시입니다",
+   "how": "데이터가 얼마나 쉽게 쌓이는지를 꽃밭에 빗대고, 게임을 만드는 프로그램인 언리얼 엔진으로 공간을 꾸몄습니다",
+   "gain": "눈에 보이지 않는 데이터를 직접 걸어 보며 느끼게 했습니다"
+  },
+  "metrics": [],
+  "tags": [
+   "전시",
+   "언리얼"
+  ],
+  "featured": false,
+  "sort": 5,
+  "kinds": [
+   "3d"
+  ],
+  "type": "3D",
+  "contrib": "팀 작업에서 아이디어 기획과 공간 디자인",
+  "story": {
+   "steps": [
+    {
+     "h": "쌓이는 데이터를 꽃밭으로",
+     "p": "데이터가 얼마나 쉽게 쌓이는지를 가짜 꽃이 가득한 정원에 빗댔습니다. 아이디어를 내고, 게임을 만드는 프로그램인 언리얼 엔진으로 공간을 꾸몄습니다."
+    }
+   ]
+  },
+  "mine": "기획, 공간 디자인"
  },
  {
   "id": "mg_charge",
@@ -5415,8 +4998,7 @@
   "period": "2025-10",
   "role": "AI 음원 · 타이포 · 편집 · 규격 전개",
   "tools": [
-   "After Effects",
-   "Suno"
+   "After Effects"
   ],
   "channels": [],
   "formats": [
@@ -5426,20 +5008,20 @@
    "poster": "assets/poster/mg_ahnabada.jpg",
    "videos": [
     {
-     "label": "9:16 — 세로 · 영상",
-     "hd": "assets/v/mg_ahnabada.mp4",
-     "w": 1080,
-     "h": 1920,
-     "dur": 14.93,
-     "sd": "assets/v/mg_ahnabada.sd.mp4"
-    },
-    {
      "label": "16:9 — 가로 · 영상",
      "hd": "assets/v/mg_ahnabada-2.mp4",
      "w": 1920,
      "h": 1080,
      "dur": 14.93,
      "sd": "assets/v/mg_ahnabada-2.sd.mp4"
+    },
+    {
+     "label": "9:16 — 세로 · 영상",
+     "hd": "assets/v/mg_ahnabada.mp4",
+     "w": 1080,
+     "h": 1920,
+     "dur": 14.93,
+     "sd": "assets/v/mg_ahnabada.sd.mp4"
     },
     {
      "label": "1:1 — 정방 · 영상",
@@ -5450,7 +5032,8 @@
      "sd": "assets/v/mg_ahnabada-3.sd.mp4"
     }
    ],
-   "start": 0
+   "start": 0,
+   "cut": 2.5
   },
   "links": {
    "live": null,
@@ -5503,20 +5086,20 @@
    "poster": "assets/poster/mg_simbatdan.jpg",
    "videos": [
     {
-     "label": "9:16 — 세로 · 영상",
-     "hd": "assets/v/mg_simbatdan.mp4",
-     "w": 1080,
-     "h": 1920,
-     "dur": 24.9,
-     "sd": "assets/v/mg_simbatdan.sd.mp4"
-    },
-    {
      "label": "16:9 — 가로 · 영상",
      "hd": "assets/v/mg_simbatdan-2.mp4",
      "w": 1920,
      "h": 1080,
      "dur": 24.45,
      "sd": "assets/v/mg_simbatdan-2.sd.mp4"
+    },
+    {
+     "label": "9:16 — 세로 · 영상",
+     "hd": "assets/v/mg_simbatdan.mp4",
+     "w": 1080,
+     "h": 1920,
+     "dur": 24.9,
+     "sd": "assets/v/mg_simbatdan.sd.mp4"
     },
     {
      "label": "1:1 — 정방 · 영상",
@@ -5613,20 +5196,20 @@
    "poster": "assets/poster/mg_simbatdan2.jpg",
    "videos": [
     {
-     "label": "9:16 — 세로 · 영상",
-     "hd": "assets/v/mg_simbatdan2.mp4",
-     "w": 1080,
-     "h": 1920,
-     "dur": 22.06,
-     "sd": "assets/v/mg_simbatdan2.sd.mp4"
-    },
-    {
      "label": "16:9 — 가로 · 영상",
      "hd": "assets/v/mg_simbatdan2-2.mp4",
      "w": 1920,
      "h": 1080,
      "dur": 21.62,
      "sd": "assets/v/mg_simbatdan2-2.sd.mp4"
+    },
+    {
+     "label": "9:16 — 세로 · 영상",
+     "hd": "assets/v/mg_simbatdan2.mp4",
+     "w": 1080,
+     "h": 1920,
+     "dur": 22.06,
+     "sd": "assets/v/mg_simbatdan2.sd.mp4"
     },
     {
      "label": "1:1 — 정방 · 영상",
@@ -5637,7 +5220,8 @@
      "sd": "assets/v/mg_simbatdan2-3.sd.mp4"
     }
    ],
-   "start": 0.6
+   "start": 0.6,
+   "cut": 1.7
   },
   "links": {
    "live": null,
@@ -5687,20 +5271,20 @@
    "poster": "assets/poster/td_mapwalk.jpg",
    "videos": [
     {
-     "label": "9:16 — 세로 · 영상",
-     "hd": "assets/v/td_mapwalk.mp4",
-     "w": 1080,
-     "h": 1920,
-     "dur": 15.83,
-     "sd": "assets/v/td_mapwalk.sd.mp4"
-    },
-    {
      "label": "16:9 — 가로 · 영상",
      "hd": "assets/v/td_mapwalk-2.mp4",
      "w": 1920,
      "h": 1080,
      "dur": 15.83,
      "sd": "assets/v/td_mapwalk-2.sd.mp4"
+    },
+    {
+     "label": "9:16 — 세로 · 영상",
+     "hd": "assets/v/td_mapwalk.mp4",
+     "w": 1080,
+     "h": 1920,
+     "dur": 15.83,
+     "sd": "assets/v/td_mapwalk.sd.mp4"
     },
     {
      "label": "1:1 — 정방 · 영상",
@@ -5777,20 +5361,20 @@
    "poster": "assets/poster/ai_article.jpg",
    "videos": [
     {
-     "label": "9:16 — 세로 · 영상",
-     "hd": "assets/v/ai_article.mp4",
-     "w": 1080,
-     "h": 1920,
-     "dur": 24.77,
-     "sd": "assets/v/ai_article.sd.mp4"
-    },
-    {
      "label": "16:9 — 가로 · 영상",
      "hd": "assets/v/ai_article-2.mp4",
      "w": 1920,
      "h": 1080,
      "dur": 24.77,
      "sd": "assets/v/ai_article-2.sd.mp4"
+    },
+    {
+     "label": "9:16 — 세로 · 영상",
+     "hd": "assets/v/ai_article.mp4",
+     "w": 1080,
+     "h": 1920,
+     "dur": 24.77,
+     "sd": "assets/v/ai_article.sd.mp4"
     },
     {
      "label": "1:1 — 정방 · 영상",
@@ -5920,20 +5504,20 @@
    "poster": "assets/poster/mg_jobs_spring.jpg",
    "videos": [
     {
-     "label": "9:16 — 세로 · 영상",
-     "hd": "assets/v/mg_jobs_spring.mp4",
-     "w": 1080,
-     "h": 1920,
-     "dur": 18.67,
-     "sd": "assets/v/mg_jobs_spring.sd.mp4"
-    },
-    {
      "label": "16:9 — 가로 · 영상",
      "hd": "assets/v/mg_jobs_spring-2.mp4",
      "w": 1920,
      "h": 1080,
      "dur": 18.52,
      "sd": "assets/v/mg_jobs_spring-2.sd.mp4"
+    },
+    {
+     "label": "9:16 — 세로 · 영상",
+     "hd": "assets/v/mg_jobs_spring.mp4",
+     "w": 1080,
+     "h": 1920,
+     "dur": 18.67,
+     "sd": "assets/v/mg_jobs_spring.sd.mp4"
     },
     {
      "label": "1:1 — 정방 · 영상",
@@ -6264,7 +5848,7 @@
   "id": "cr_instantbuy",
   "grade": 2,
   "group": "performance",
-  "title": "당근가 — 바로구매",
+  "title": "당근 중고거래 카탈로그 — 바로구매",
   "subtitle": "모션 · 템플릿 · 2026-07",
   "year": 2026,
   "period": "2026-07",
@@ -7484,7 +7068,7 @@
    "9:16"
   ],
   "type": "실사 영상",
-  "contrib": "촬영 준비, 촬영, 편집, 색감, 자막까지 주도, 기획은 캠페인 팀, 촬영 도움 한 명",
+  "contrib": "촬영 준비, 촬영, 편집, 색보정, 자막까지 주도, 기획은 캠페인 팀, 촬영 도움 한 명",
   "dur": "39초 · 41초 · 53초 · 62초 · 55초 · 49초",
   "media": {
    "poster": "assets/poster/biz-interview.jpg",
@@ -7659,7 +7243,7 @@
     }
    ]
   },
-  "mine": "촬영, 편집, 색감, 자막"
+  "mine": "촬영, 편집, 색보정, 자막"
  },
  {
   "id": "shopbuilder",
@@ -7754,5 +7338,1522 @@
    "gain": "긴 설명을 매번 쓰지 않아도 됩니다. 빵집 영상의 사장님도 이 방법으로 열세 장면을 이어 갔습니다",
    "try": "부위를 눌러 고르고 생성해 보세요. 직접 만든 시트 중 가까운 결과가 나옵니다"
   }
+ },
+ {
+  "id": "im_raffle",
+  "grade": 2,
+  "group": "performance",
+  "title": "연말선물 무료나눔",
+  "subtitle": "이미지 소재 · 2025-12",
+  "year": 2025,
+  "period": "2025-12",
+  "role": "이미지 제작",
+  "tools": [
+   "Figma",
+   "Photoshop"
+  ],
+  "channels": [],
+  "formats": [
+   "4:5",
+   "1:1",
+   "9:16",
+   "320×480"
+  ],
+  "media": {
+   "images": [
+    {
+     "label": "모두 · 4:5 — 세로 · 이미지",
+     "src": "assets/i/im_raffle-1.jpg",
+     "w": 1200,
+     "h": 1500
+    },
+    {
+     "label": "안마의자 · 1:1 — 정방 · 이미지",
+     "src": "assets/i/im_raffle-2.jpg",
+     "w": 720,
+     "h": 720
+    },
+    {
+     "label": "건강검진권 · 1:1 — 정방 · 이미지",
+     "src": "assets/i/im_raffle-3.jpg",
+     "w": 720,
+     "h": 720
+    },
+    {
+     "label": "지갑 · 1:1 — 정방 · 이미지",
+     "src": "assets/i/im_raffle-4.jpg",
+     "w": 720,
+     "h": 720
+    },
+    {
+     "label": "시계 · 1:1 — 정방 · 이미지",
+     "src": "assets/i/im_raffle-5.jpg",
+     "w": 720,
+     "h": 720
+    },
+    {
+     "label": "게임기 · 1:1 — 정방 · 이미지",
+     "src": "assets/i/im_raffle-6.jpg",
+     "w": 720,
+     "h": 720
+    },
+    {
+     "label": "케이크 · 1:1 — 정방 · 이미지",
+     "src": "assets/i/im_raffle-7.jpg",
+     "w": 720,
+     "h": 720
+    },
+    {
+     "label": "건강검진권 · 9:16 — 세로 · 이미지",
+     "src": "assets/i/td_raffle_v-1.png",
+     "w": 720,
+     "h": 1280
+    },
+    {
+     "label": "건강검진권 · 320×480 — 배너 · 이미지",
+     "src": "assets/i/td_raffle_v-2.png",
+     "w": 320,
+     "h": 480
+    },
+    {
+     "label": "건강검진권 · 1:1 — 정방 · 이미지",
+     "src": "assets/i/td_raffle_v-3.png",
+     "w": 720,
+     "h": 720
+    }
+   ],
+   "poster": "assets/poster/im_raffle.jpg"
+  },
+  "links": {
+   "live": null,
+   "github": null,
+   "artifact": null,
+   "embed": null
+  },
+  "copy": {
+   "one": "안마의자부터 케이크까지, 응모할 수 있는 선물 여섯 가지를 한눈에 보여 주는 이미지입니다",
+   "how": "포장지 같은 붉은 바탕 위에 선물을 한 칸에 하나씩 놓았습니다. 모두 모은 이미지와 하나씩 크게 보여 주는 이미지를 같은 모양으로 맞췄습니다",
+   "gain": "받고 싶은 선물은 사람마다 다르니, 그 사람에게 맞는 이미지를 골라 보여 줄 수 있습니다"
+  },
+  "metrics": [],
+  "tags": [
+   "이미지 소재",
+   "나눔"
+  ],
+  "kinds": [
+   "image"
+  ],
+  "type": "이미지",
+  "contrib": "이미지 제작",
+  "mine": "이미지 제작"
+ },
+ {
+  "id": "im_go1",
+  "grade": 2,
+  "group": "performance",
+  "title": "당근에 다 있당! 1",
+  "subtitle": "이미지 소재 · 2025-11",
+  "year": 2025,
+  "period": "2025-11",
+  "role": "이미지 제작",
+  "tools": [
+   "Figma",
+   "Photoshop"
+  ],
+  "channels": [],
+  "formats": [
+   "4:5"
+  ],
+  "media": {
+   "images": [
+    {
+     "label": "4:5 — 세로 · 이미지",
+     "src": "assets/i/im_go1-1.jpg",
+     "w": 1200,
+     "h": 1500
+    }
+   ],
+   "poster": "assets/poster/im_go1.jpg"
+  },
+  "links": {
+   "live": null,
+   "github": null,
+   "artifact": null,
+   "embed": null
+  },
+  "copy": {
+   "one": "중고거래, 중고차, 부동산, 모임을 그림 네 개로 보여 주는 이미지입니다",
+   "how": "문장을 위에 크게 두고 그림을 아래에 놓았습니다. 그림 칸은 앱 아이콘처럼 모서리를 둥글게 맞췄습니다",
+   "gain": "중고거래만 알던 사람도 다른 서비스가 있다는 것을 한 번에 알게 됩니다"
+  },
+  "metrics": [],
+  "tags": [
+   "이미지 소재",
+   "브랜드"
+  ],
+  "kinds": [
+   "image"
+  ],
+  "type": "이미지",
+  "contrib": "이미지 제작",
+  "mine": "이미지 제작"
+ },
+ {
+  "id": "im_go2",
+  "grade": 2,
+  "group": "performance",
+  "title": "당근에 다 있당! 2",
+  "subtitle": "이미지 소재 · 2025-11",
+  "year": 2025,
+  "period": "2025-11",
+  "role": "이미지 제작",
+  "tools": [
+   "Figma",
+   "Photoshop"
+  ],
+  "channels": [],
+  "formats": [
+   "4:5",
+   "3:4",
+   "320×480",
+   "1:1",
+   "1.91:1"
+  ],
+  "media": {
+   "images": [
+    {
+     "label": "4:5 — 세로 · 이미지",
+     "src": "assets/i/im_go2-1.jpg",
+     "w": 1200,
+     "h": 1500
+    },
+    {
+     "label": "3:4 — 세로 · 이미지",
+     "src": "assets/i/td_godaangn-1.png",
+     "w": 1200,
+     "h": 1600
+    },
+    {
+     "label": "3:4 — 세로 · 이미지",
+     "src": "assets/i/td_godaangn-2.png",
+     "w": 768,
+     "h": 1024
+    },
+    {
+     "label": "3:4 — 세로 · 이미지",
+     "src": "assets/i/td_godaangn-3.png",
+     "w": 720,
+     "h": 960
+    },
+    {
+     "label": "320×480 — 배너 · 이미지",
+     "src": "assets/i/td_godaangn-4.png",
+     "w": 320,
+     "h": 480
+    },
+    {
+     "label": "1:1 — 정방 · 이미지",
+     "src": "assets/i/td_godaangn-5.png",
+     "w": 720,
+     "h": 720
+    },
+    {
+     "label": "1.91:1 — 배너 · 이미지",
+     "src": "assets/i/td_godaangn-6.png",
+     "w": 1200,
+     "h": 628
+    }
+   ],
+   "poster": "assets/poster/im_go2.jpg"
+  },
+  "links": {
+   "live": null,
+   "github": null,
+   "artifact": null,
+   "embed": null
+  },
+  "copy": {
+   "one": "같은 내용에서 그림을 위로 올려, 그림이 먼저 보이게 한 이미지입니다",
+   "how": "그림 네 개를 위에 크게 두고 문장을 아래로 내렸습니다. 그림과 색은 첫 번째와 똑같이 두었습니다",
+   "gain": "문장과 그림 중 무엇이 먼저 보여야 더 눈에 띄는지 견주어 볼 수 있습니다"
+  },
+  "metrics": [],
+  "tags": [
+   "이미지 소재",
+   "브랜드"
+  ],
+  "kinds": [
+   "image"
+  ],
+  "type": "이미지",
+  "contrib": "이미지 제작",
+  "mine": "이미지 제작"
+ },
+ {
+  "id": "im_aisell1",
+  "grade": 2,
+  "group": "performance",
+  "title": "당근 AI가 대신 팔아드려요",
+  "subtitle": "이미지 소재 · 2025-11",
+  "year": 2025,
+  "period": "2025-11",
+  "role": "이미지 제작",
+  "tools": [
+   "Figma",
+   "Photoshop"
+  ],
+  "channels": [],
+  "formats": [
+   "4:5"
+  ],
+  "media": {
+   "images": [
+    {
+     "label": "4:5 — 세로 · 이미지",
+     "src": "assets/i/im_aisell1-1.jpg",
+     "w": 1200,
+     "h": 1500
+    }
+   ],
+   "poster": "assets/poster/im_aisell1.jpg"
+  },
+  "links": {
+   "live": null,
+   "github": null,
+   "artifact": null,
+   "embed": null
+  },
+  "copy": {
+   "one": "사진만 고르면 판매글이 써진다는 것을 물건 사진 네 장으로 보여 주는 이미지입니다",
+   "how": "「사진만 고르면」 다음에 화살표를 놓고 「판매글 완성」을 이었습니다. 아래에는 고른 순서대로 번호를 붙인 사진을 늘어놓았습니다",
+   "gain": "기능 이름을 몰라도 무엇을 하면 되는지 순서가 보입니다"
+  },
+  "metrics": [],
+  "tags": [
+   "이미지 소재",
+   "AI 기능"
+  ],
+  "kinds": [
+   "image"
+  ],
+  "type": "이미지",
+  "contrib": "이미지 제작",
+  "mine": "이미지 제작"
+ },
+ {
+  "id": "im_aisell2",
+  "grade": 2,
+  "group": "performance",
+  "title": "당근 AI가 글 써드려요",
+  "subtitle": "이미지 소재 · 2025-11",
+  "year": 2025,
+  "period": "2025-11",
+  "role": "이미지 제작",
+  "tools": [
+   "Figma",
+   "Photoshop"
+  ],
+  "channels": [],
+  "formats": [
+   "4:5"
+  ],
+  "media": {
+   "images": [
+    {
+     "label": "4:5 — 세로 · 이미지",
+     "src": "assets/i/im_aisell2-1.jpg",
+     "w": 1200,
+     "h": 1500
+    }
+   ],
+   "poster": "assets/poster/im_aisell2.jpg"
+  },
+  "links": {
+   "live": null,
+   "github": null,
+   "artifact": null,
+   "embed": null
+  },
+  "copy": {
+   "one": "사진만 고르면 판매글이 써진다는 것을 물건 사진 네 장으로 보여 주는 이미지입니다",
+   "how": "「글 써드려요」라고 해 주는 일을 그대로 적었습니다. 바탕은 당근을 떠올리기 쉬운 주황색으로 채웠습니다",
+   "gain": "AI가 무엇을 도와주는지 돌려 말하지 않아 바로 알 수 있습니다"
+  },
+  "metrics": [],
+  "tags": [
+   "이미지 소재",
+   "AI 기능"
+  ],
+  "kinds": [
+   "image"
+  ],
+  "type": "이미지",
+  "contrib": "이미지 제작",
+  "mine": "이미지 제작"
+ },
+ {
+  "id": "im_aisell3",
+  "grade": 2,
+  "group": "performance",
+  "title": "10초 만에 싹~ 당근해요",
+  "subtitle": "이미지 소재 · 2025-11",
+  "year": 2025,
+  "period": "2025-11",
+  "role": "이미지 제작",
+  "tools": [
+   "Figma",
+   "Photoshop"
+  ],
+  "channels": [],
+  "formats": [
+   "4:5"
+  ],
+  "media": {
+   "images": [
+    {
+     "label": "4:5 — 세로 · 이미지",
+     "src": "assets/i/im_aisell3-1.jpg",
+     "w": 1200,
+     "h": 1500
+    }
+   ],
+   "poster": "assets/poster/im_aisell3.jpg"
+  },
+  "links": {
+   "live": null,
+   "github": null,
+   "artifact": null,
+   "embed": null
+  },
+  "copy": {
+   "one": "사진만 고르면 판매글이 써진다는 것을 물건 사진 네 장으로 보여 주는 이미지입니다",
+   "how": "AI라는 말 대신 「10초 만에」를 앞세웠습니다. 하얀 바탕에 주황색은 설명 한 줄에만 써서 눈이 그쪽으로 가게 했습니다",
+   "gain": "AI가 낯선 사람도 금방 끝난다는 말로 편하게 다가갈 수 있습니다"
+  },
+  "metrics": [],
+  "tags": [
+   "이미지 소재",
+   "AI 기능"
+  ],
+  "kinds": [
+   "image"
+  ],
+  "type": "이미지",
+  "contrib": "이미지 제작",
+  "mine": "이미지 제작"
+ },
+ {
+  "id": "im_rent",
+  "grade": 2,
+  "group": "performance",
+  "title": "이사 가고 싶은 집 고르고 선물 받기",
+  "subtitle": "이미지 소재 · 2026-01",
+  "year": 2026,
+  "period": "2026-01",
+  "role": "이미지 제작",
+  "tools": [
+   "Figma",
+   "Photoshop"
+  ],
+  "channels": [],
+  "formats": [
+   "4:5"
+  ],
+  "media": {
+   "images": [
+    {
+     "label": "4:5 — 세로 · 이미지",
+     "src": "assets/i/im_rent-1.jpg",
+     "w": 1200,
+     "h": 1500
+    }
+   ],
+   "poster": "assets/poster/im_rent.jpg"
+  },
+  "links": {
+   "live": null,
+   "github": null,
+   "artifact": null,
+   "embed": null
+  },
+  "copy": {
+   "one": "라면, 로봇 청소기, 휴지처럼 이사할 때 반가운 선물을 모아 보여 주는 이미지입니다",
+   "how": "위쪽을 지붕 모양으로 잘라 집을 떠올리게 하고, 그 아래에 선물을 한데 모았습니다",
+   "gain": "글을 다 읽기 전에 집과 선물이 함께 보여 무슨 행사인지 알 수 있습니다"
+  },
+  "metrics": [],
+  "tags": [
+   "이미지 소재",
+   "부동산"
+  ],
+  "kinds": [
+   "image"
+  ],
+  "type": "이미지",
+  "contrib": "이미지 제작",
+  "mine": "이미지 제작"
+ },
+ {
+  "id": "im_newyear",
+  "grade": 2,
+  "group": "performance",
+  "title": "설날에 놓치면 아까운 당근특가템",
+  "subtitle": "이미지 소재 · 2026-01",
+  "year": 2026,
+  "period": "2026-01",
+  "role": "이미지 제작",
+  "tools": [
+   "Figma",
+   "Photoshop"
+  ],
+  "channels": [],
+  "formats": [
+   "4:5"
+  ],
+  "media": {
+   "images": [
+    {
+     "label": "4:5 — 세로 · 이미지",
+     "src": "assets/i/im_newyear-1.jpg",
+     "w": 1200,
+     "h": 1500
+    }
+   ],
+   "poster": "assets/poster/im_newyear.jpg"
+  },
+  "links": {
+   "live": null,
+   "github": null,
+   "artifact": null,
+   "embed": null
+  },
+  "copy": {
+   "one": "설 선물과 게임을 모아 특가로 살 수 있다고 알리는 이미지입니다",
+   "how": "물건 사진을 카드처럼 겹쳐 놓고, 노란 조각을 흩뿌려 명절 분위기를 냈습니다",
+   "gain": "물건과 「특가」가 함께 보여 무엇을 싸게 사는지 바로 알 수 있습니다"
+  },
+  "metrics": [],
+  "tags": [
+   "이미지 소재",
+   "중고거래",
+   "시즌"
+  ],
+  "kinds": [
+   "image"
+  ],
+  "type": "이미지",
+  "contrib": "이미지 제작",
+  "mine": "이미지 제작"
+ },
+ {
+  "id": "im_ibsum1",
+  "grade": 2,
+  "group": "performance",
+  "title": "전국의 인기템, 당근에선 반값",
+  "subtitle": "이미지 소재 · 2026-07",
+  "year": 2026,
+  "period": "2026-07",
+  "role": "이미지 제작",
+  "tools": [
+   "Figma",
+   "Photoshop"
+  ],
+  "channels": [],
+  "formats": [
+   "4:5"
+  ],
+  "media": {
+   "images": [
+    {
+     "label": "4:5 — 세로 · 이미지",
+     "src": "assets/i/im_ibsum1-1.jpg",
+     "w": 1200,
+     "h": 1500
+    }
+   ],
+   "poster": "assets/poster/im_ibsum1.jpg"
+  },
+  "links": {
+   "live": null,
+   "github": null,
+   "artifact": null,
+   "embed": null
+  },
+  "copy": {
+   "one": "에어컨, 선풍기, 튜브처럼 여름에 찾는 물건을 반값에 살 수 있다고 알리는 이미지입니다",
+   "how": "물건을 파란 바탕 위에 띄워 시원하게 보이게 하고, 「반값」이 들어간 줄만 노란색으로 썼습니다",
+   "gain": "색만 봐도 여름 광고인 줄 알고, 노란 글자에서 싸다는 것을 알게 됩니다"
+  },
+  "metrics": [],
+  "tags": [
+   "이미지 소재",
+   "바로구매",
+   "시즌"
+  ],
+  "kinds": [
+   "image"
+  ],
+  "type": "이미지",
+  "contrib": "이미지 제작",
+  "mine": "이미지 제작"
+ },
+ {
+  "id": "im_ibsum2",
+  "grade": 2,
+  "group": "performance",
+  "title": "전국에서 찾고 택배로 받아요",
+  "subtitle": "이미지 소재 · 2026-07",
+  "year": 2026,
+  "period": "2026-07",
+  "role": "이미지 제작",
+  "tools": [
+   "Figma",
+   "Photoshop"
+  ],
+  "channels": [],
+  "formats": [
+   "4:5"
+  ],
+  "media": {
+   "images": [
+    {
+     "label": "4:5 — 세로 · 이미지",
+     "src": "assets/i/im_ibsum2-1.jpg",
+     "w": 1200,
+     "h": 1500
+    }
+   ],
+   "poster": "assets/poster/im_ibsum2.jpg"
+  },
+  "links": {
+   "live": null,
+   "github": null,
+   "artifact": null,
+   "embed": null
+  },
+  "copy": {
+   "one": "현관에 도착한 상자 안에 여름 물건이 가득 담긴 이미지입니다",
+   "how": "물건만 늘어놓지 않고, 햇살이 드는 현관에 상자가 놓인 장면으로 보여 줬습니다",
+   "gain": "택배로 받는다는 말이 장면으로 보여 바로 이해됩니다"
+  },
+  "metrics": [],
+  "tags": [
+   "이미지 소재",
+   "바로구매",
+   "시즌"
+  ],
+  "kinds": [
+   "image"
+  ],
+  "type": "이미지",
+  "contrib": "이미지 제작",
+  "mine": "이미지 제작"
+ },
+ {
+  "id": "im_ib1",
+  "grade": 2,
+  "group": "performance",
+  "title": "동네를 넘어 전국 어디서나",
+  "subtitle": "이미지 소재 · 2026-07",
+  "year": 2026,
+  "period": "2026-07",
+  "role": "이미지 제작",
+  "tools": [
+   "Figma",
+   "Photoshop"
+  ],
+  "channels": [],
+  "formats": [
+   "4:5"
+  ],
+  "media": {
+   "images": [
+    {
+     "label": "4:5 — 세로 · 이미지",
+     "src": "assets/i/im_ib1-1.jpg",
+     "w": 1200,
+     "h": 1500
+    }
+   ],
+   "poster": "assets/poster/im_ib1.jpg"
+  },
+  "links": {
+   "live": null,
+   "github": null,
+   "artifact": null,
+   "embed": null
+  },
+  "copy": {
+   "one": "우리나라 지도 위에 위치 표시를 꽂아 전국에서 거래할 수 있다고 알리는 이미지입니다",
+   "how": "지도를 옆으로 눕혀 입체로 만들고, 곳곳에 당근 색 위치 표시를 세웠습니다",
+   "gain": "「전국」이라는 말을 지도로 보니 얼마나 넓어졌는지 바로 와닿습니다"
+  },
+  "metrics": [],
+  "tags": [
+   "이미지 소재",
+   "바로구매"
+  ],
+  "kinds": [
+   "image"
+  ],
+  "type": "이미지",
+  "contrib": "이미지 제작",
+  "mine": "이미지 제작"
+ },
+ {
+  "id": "im_ib2",
+  "grade": 2,
+  "group": "performance",
+  "title": "전국 어디서나 택배로 당근해요",
+  "subtitle": "이미지 소재 · 2026-07",
+  "year": 2026,
+  "period": "2026-07",
+  "role": "이미지 제작",
+  "tools": [
+   "Figma",
+   "Photoshop"
+  ],
+  "channels": [],
+  "formats": [
+   "4:5"
+  ],
+  "media": {
+   "images": [
+    {
+     "label": "4:5 — 세로 · 이미지",
+     "src": "assets/i/im_ib2-1.jpg",
+     "w": 1200,
+     "h": 1500
+    }
+   ],
+   "poster": "assets/poster/im_ib2.jpg"
+  },
+  "links": {
+   "live": null,
+   "github": null,
+   "artifact": null,
+   "embed": null
+  },
+  "copy": {
+   "one": "문 앞에 놓인 당근 상자로 택배 거래를 알리는 이미지입니다",
+   "how": "현관문 앞에 주황색 상자 하나만 크게 놓아 눈이 상자로 가게 했습니다",
+   "gain": "집 앞에서 받는다는 것이 한 장면으로 보입니다"
+  },
+  "metrics": [],
+  "tags": [
+   "이미지 소재",
+   "바로구매"
+  ],
+  "kinds": [
+   "image"
+  ],
+  "type": "이미지",
+  "contrib": "이미지 제작",
+  "mine": "이미지 제작"
+ },
+ {
+  "id": "im_jarang1",
+  "grade": 2,
+  "group": "performance",
+  "title": "우리 딸 첫 뜀박질 축하해",
+  "subtitle": "이미지 소재 · 2025-10",
+  "year": 2025,
+  "period": "2025-10",
+  "role": "이미지 제작",
+  "tools": [
+   "Figma",
+   "Photoshop"
+  ],
+  "channels": [],
+  "formats": [
+   "4:5"
+  ],
+  "media": {
+   "images": [
+    {
+     "label": "4:5 — 세로 · 이미지",
+     "src": "assets/i/im_jarang1-1.jpg",
+     "w": 1200,
+     "h": 1501
+    }
+   ],
+   "poster": "assets/poster/im_jarang1.jpg"
+  },
+  "links": {
+   "live": null,
+   "github": null,
+   "artifact": null,
+   "embed": null
+  },
+  "copy": {
+   "one": "이웃에게 자랑하고 싶은 순간을 올리는 「동네방네 자랑회」를 알리는 이미지입니다",
+   "how": "집에서 찍은 듯한 사진 한 장과, 부모가 쓴 듯한 짧은 문장만 넣었습니다",
+   "gain": "거창한 자랑이 아니어도 된다는 것을 보여 줘 나도 올려 볼 마음이 듭니다"
+  },
+  "metrics": [],
+  "tags": [
+   "이미지 소재",
+   "이벤트"
+  ],
+  "kinds": [
+   "image"
+  ],
+  "type": "이미지",
+  "contrib": "이미지 제작",
+  "mine": "이미지 제작"
+ },
+ {
+  "id": "im_jarang2",
+  "grade": 2,
+  "group": "performance",
+  "title": "우리 동네 고양이가 귀여워서",
+  "subtitle": "이미지 소재 · 2025-10",
+  "year": 2025,
+  "period": "2025-10",
+  "role": "이미지 제작",
+  "tools": [
+   "Figma",
+   "Photoshop"
+  ],
+  "channels": [],
+  "formats": [
+   "4:5"
+  ],
+  "media": {
+   "images": [
+    {
+     "label": "4:5 — 세로 · 이미지",
+     "src": "assets/i/im_jarang2-1.jpg",
+     "w": 1200,
+     "h": 1501
+    }
+   ],
+   "poster": "assets/poster/im_jarang2.jpg"
+  },
+  "links": {
+   "live": null,
+   "github": null,
+   "artifact": null,
+   "embed": null
+  },
+  "copy": {
+   "one": "동네 고양이를 자랑하는 글처럼 만든 「동네방네 자랑회」 이미지입니다",
+   "how": "고양이 코앞까지 다가간 사진을 골라 멈춰 보게 하고, 문장은 이웃이 쓴 말투로 적었습니다",
+   "gain": "사진에 먼저 웃고 나서 행사를 알게 됩니다"
+  },
+  "metrics": [],
+  "tags": [
+   "이미지 소재",
+   "이벤트"
+  ],
+  "kinds": [
+   "image"
+  ],
+  "type": "이미지",
+  "contrib": "이미지 제작",
+  "mine": "이미지 제작"
+ },
+ {
+  "id": "im_kkak1",
+  "grade": 2,
+  "group": "performance",
+  "title": "당근이 깎았당! 치킨",
+  "subtitle": "이미지 소재 · 2025-10",
+  "year": 2025,
+  "period": "2025-10",
+  "role": "이미지 제작",
+  "tools": [
+   "Figma",
+   "Photoshop"
+  ],
+  "channels": [],
+  "formats": [
+   "4:5"
+  ],
+  "media": {
+   "images": [
+    {
+     "label": "4:5 — 세로 · 이미지",
+     "src": "assets/i/im_kkak1-1.jpg",
+     "w": 1200,
+     "h": 1501
+    }
+   ],
+   "poster": "assets/poster/im_kkak1.jpg"
+  },
+  "links": {
+   "live": null,
+   "github": null,
+   "artifact": null,
+   "embed": null
+  },
+  "copy": {
+   "one": "치킨 할인 금액을 크게 보여 주는 이미지입니다",
+   "how": "할인 금액을 가장 크게 쓰고, 그 아래에 음식을 화면 밖으로 나올 만큼 크게 놓았습니다. 양옆 화살표는 값이 내려간다는 뜻입니다",
+   "gain": "얼마나 싸지는지 먼저 보이고, 무엇이 싸지는지 바로 이어서 보입니다"
+  },
+  "metrics": [],
+  "tags": [
+   "이미지 소재",
+   "프로모션"
+  ],
+  "kinds": [
+   "image"
+  ],
+  "type": "이미지",
+  "contrib": "이미지 제작",
+  "mine": "이미지 제작"
+ },
+ {
+  "id": "im_kkak2",
+  "grade": 2,
+  "group": "performance",
+  "title": "당근이 깎았당! 커피",
+  "subtitle": "이미지 소재 · 2025-10",
+  "year": 2025,
+  "period": "2025-10",
+  "role": "이미지 제작",
+  "tools": [
+   "Figma",
+   "Photoshop"
+  ],
+  "channels": [],
+  "formats": [
+   "4:5"
+  ],
+  "media": {
+   "images": [
+    {
+     "label": "4:5 — 세로 · 이미지",
+     "src": "assets/i/im_kkak2-1.jpg",
+     "w": 1200,
+     "h": 1501
+    }
+   ],
+   "poster": "assets/poster/im_kkak2.jpg"
+  },
+  "links": {
+   "live": null,
+   "github": null,
+   "artifact": null,
+   "embed": null
+  },
+  "copy": {
+   "one": "커피 할인 금액을 크게 보여 주는 이미지입니다",
+   "how": "할인 금액을 가장 크게 쓰고, 그 아래에 음식을 화면 밖으로 나올 만큼 크게 놓았습니다. 양옆 화살표는 값이 내려간다는 뜻입니다",
+   "gain": "얼마나 싸지는지 먼저 보이고, 무엇이 싸지는지 바로 이어서 보입니다"
+  },
+  "metrics": [],
+  "tags": [
+   "이미지 소재",
+   "프로모션"
+  ],
+  "kinds": [
+   "image"
+  ],
+  "type": "이미지",
+  "contrib": "이미지 제작",
+  "mine": "이미지 제작"
+ },
+ {
+  "id": "im_kkak3",
+  "grade": 2,
+  "group": "performance",
+  "title": "당근이 깎았당! 아이스크림",
+  "subtitle": "이미지 소재 · 2025-10",
+  "year": 2025,
+  "period": "2025-10",
+  "role": "이미지 제작",
+  "tools": [
+   "Figma",
+   "Photoshop"
+  ],
+  "channels": [],
+  "formats": [
+   "4:5"
+  ],
+  "media": {
+   "images": [
+    {
+     "label": "4:5 — 세로 · 이미지",
+     "src": "assets/i/im_kkak3-1.jpg",
+     "w": 1200,
+     "h": 1501
+    }
+   ],
+   "poster": "assets/poster/im_kkak3.jpg"
+  },
+  "links": {
+   "live": null,
+   "github": null,
+   "artifact": null,
+   "embed": null
+  },
+  "copy": {
+   "one": "아이스크림 할인 금액을 크게 보여 주는 이미지입니다",
+   "how": "할인 금액을 가장 크게 쓰고, 그 아래에 음식을 화면 밖으로 나올 만큼 크게 놓았습니다. 양옆 화살표는 값이 내려간다는 뜻입니다",
+   "gain": "얼마나 싸지는지 먼저 보이고, 무엇이 싸지는지 바로 이어서 보입니다"
+  },
+  "metrics": [],
+  "tags": [
+   "이미지 소재",
+   "프로모션"
+  ],
+  "kinds": [
+   "image"
+  ],
+  "type": "이미지",
+  "contrib": "이미지 제작",
+  "mine": "이미지 제작"
+ },
+ {
+  "id": "im_people1",
+  "grade": 2,
+  "group": "performance",
+  "title": "당근모임에서 동네 친구 만나요",
+  "subtitle": "이미지 소재 · 2025-08",
+  "year": 2025,
+  "period": "2025-08",
+  "role": "이미지 제작",
+  "tools": [
+   "Figma",
+   "Photoshop"
+  ],
+  "channels": [],
+  "formats": [
+   "4:5"
+  ],
+  "media": {
+   "images": [
+    {
+     "label": "4:5 — 세로 · 이미지",
+     "src": "assets/i/im_people1-1.jpg",
+     "w": 1200,
+     "h": 1500
+    }
+   ],
+   "poster": "assets/poster/im_people1.jpg"
+  },
+  "links": {
+   "live": null,
+   "github": null,
+   "artifact": null,
+   "embed": null
+  },
+  "copy": {
+   "one": "모임에서 만난 이웃들이 웃으며 이야기하는 장면으로 당근을 쓰는 사람의 하루를 보여 주는 이미지입니다",
+   "how": "사진 위쪽을 하얗게 흐려 글자 자리를 만들었습니다. 두 줄 가운데 당근과 이어지는 줄에만 주황색을 썼습니다",
+   "gain": "기능을 설명하지 않아도 어떤 때 쓰는 앱인지 떠오릅니다"
+  },
+  "metrics": [],
+  "tags": [
+   "이미지 소재",
+   "브랜드"
+  ],
+  "kinds": [
+   "image"
+  ],
+  "type": "이미지",
+  "contrib": "이미지 제작",
+  "mine": "이미지 제작"
+ },
+ {
+  "id": "im_people2",
+  "grade": 2,
+  "group": "performance",
+  "title": "제주살이 시작, 당근알바로 적응중",
+  "subtitle": "이미지 소재 · 2025-08",
+  "year": 2025,
+  "period": "2025-08",
+  "role": "이미지 제작",
+  "tools": [
+   "Figma",
+   "Photoshop"
+  ],
+  "channels": [],
+  "formats": [
+   "4:5"
+  ],
+  "media": {
+   "images": [
+    {
+     "label": "4:5 — 세로 · 이미지",
+     "src": "assets/i/im_people2-1.jpg",
+     "w": 1200,
+     "h": 1500
+    }
+   ],
+   "poster": "assets/poster/im_people2.jpg"
+  },
+  "links": {
+   "live": null,
+   "github": null,
+   "artifact": null,
+   "embed": null
+  },
+  "copy": {
+   "one": "제주 바다 앞에서 빨래를 너는 장면으로 당근을 쓰는 사람의 하루를 보여 주는 이미지입니다",
+   "how": "사진 위쪽을 하얗게 흐려 글자 자리를 만들었습니다. 두 줄 가운데 당근과 이어지는 줄에만 주황색을 썼습니다",
+   "gain": "기능을 설명하지 않아도 어떤 때 쓰는 앱인지 떠오릅니다"
+  },
+  "metrics": [],
+  "tags": [
+   "이미지 소재",
+   "브랜드"
+  ],
+  "kinds": [
+   "image"
+  ],
+  "type": "이미지",
+  "contrib": "이미지 제작",
+  "mine": "이미지 제작"
+ },
+ {
+  "id": "im_people3",
+  "grade": 2,
+  "group": "performance",
+  "title": "쌓여가는 아이들 물건 정리중",
+  "subtitle": "이미지 소재 · 2025-08",
+  "year": 2025,
+  "period": "2025-08",
+  "role": "이미지 제작",
+  "tools": [
+   "Figma",
+   "Photoshop"
+  ],
+  "channels": [],
+  "formats": [
+   "4:5"
+  ],
+  "media": {
+   "images": [
+    {
+     "label": "4:5 — 세로 · 이미지",
+     "src": "assets/i/im_people3-1.jpg",
+     "w": 1200,
+     "h": 1500
+    }
+   ],
+   "poster": "assets/poster/im_people3.jpg"
+  },
+  "links": {
+   "live": null,
+   "github": null,
+   "artifact": null,
+   "embed": null
+  },
+  "copy": {
+   "one": "아이 장난감을 상자에 정리하는 장면으로 당근을 쓰는 사람의 하루를 보여 주는 이미지입니다",
+   "how": "사진 위쪽을 하얗게 흐려 글자 자리를 만들었습니다. 두 줄 가운데 당근과 이어지는 줄에만 주황색을 썼습니다",
+   "gain": "기능을 설명하지 않아도 어떤 때 쓰는 앱인지 떠오릅니다"
+  },
+  "metrics": [],
+  "tags": [
+   "이미지 소재",
+   "브랜드"
+  ],
+  "kinds": [
+   "image"
+  ],
+  "type": "이미지",
+  "contrib": "이미지 제작",
+  "mine": "이미지 제작"
+ },
+ {
+  "id": "im_walk1",
+  "grade": 2,
+  "group": "performance",
+  "title": "걸으면 돈이 되는 동네걷기 1",
+  "subtitle": "이미지 소재 · 2025-10",
+  "year": 2025,
+  "period": "2025-10",
+  "role": "이미지 제작",
+  "tools": [
+   "Figma",
+   "Photoshop"
+  ],
+  "channels": [],
+  "formats": [
+   "4:5",
+   "3:4"
+  ],
+  "media": {
+   "images": [
+    {
+     "label": "4:5 — 세로 · 이미지",
+     "src": "assets/i/im_walk1-1.jpg",
+     "w": 1200,
+     "h": 1500
+    },
+    {
+     "label": "3:4 — 세로 · 이미지",
+     "src": "assets/i/sf_10000walk-1.png",
+     "w": 1200,
+     "h": 1600
+    }
+   ],
+   "poster": "assets/poster/im_walk1.jpg"
+  },
+  "links": {
+   "live": null,
+   "github": null,
+   "artifact": null,
+   "embed": null
+  },
+  "copy": {
+   "one": "장바구니를 들고 걸어가는 캐릭터로 동네걷기를 알리는 이미지입니다",
+   "how": "하늘색 바탕에 걷는 캐릭터를 크게 놓아 산책하는 기분을 냈습니다",
+   "gain": "운동보다 가벼운 산책처럼 보여 부담 없이 시작할 수 있습니다"
+  },
+  "metrics": [],
+  "tags": [
+   "이미지 소재",
+   "동네걷기"
+  ],
+  "kinds": [
+   "image"
+  ],
+  "type": "이미지",
+  "contrib": "이미지 제작",
+  "mine": "이미지 제작"
+ },
+ {
+  "id": "im_walk2",
+  "grade": 2,
+  "group": "performance",
+  "title": "걸으면 돈이 되는 동네걷기 2",
+  "subtitle": "이미지 소재 · 2025-10",
+  "year": 2025,
+  "period": "2025-10",
+  "role": "이미지 제작",
+  "tools": [
+   "Figma",
+   "Photoshop"
+  ],
+  "channels": [],
+  "formats": [
+   "4:5"
+  ],
+  "media": {
+   "images": [
+    {
+     "label": "4:5 — 세로 · 이미지",
+     "src": "assets/i/im_walk2-1.jpg",
+     "w": 1200,
+     "h": 1500
+    }
+   ],
+   "poster": "assets/poster/im_walk2.jpg"
+  },
+  "links": {
+   "live": null,
+   "github": null,
+   "artifact": null,
+   "embed": null
+  },
+  "copy": {
+   "one": "같은 문장에 실제 앱 화면을 넣어 걸음 수가 쌓이는 모습을 보여 주는 이미지입니다",
+   "how": "문장과 색은 첫 번째와 같게 두고, 캐릭터가 있던 자리에 걸음 수가 보이는 앱 화면을 넣었습니다",
+   "gain": "앱을 열면 무엇이 보이는지 미리 알 수 있습니다"
+  },
+  "metrics": [],
+  "tags": [
+   "이미지 소재",
+   "동네걷기"
+  ],
+  "kinds": [
+   "image"
+  ],
+  "type": "이미지",
+  "contrib": "이미지 제작",
+  "mine": "이미지 제작"
+ },
+ {
+  "id": "im_ahna",
+  "grade": 2,
+  "group": "performance",
+  "title": "아껴쓰고 나눠쓰고 바꿔쓰고 당근!",
+  "subtitle": "이미지 소재 · 2025-10",
+  "year": 2025,
+  "period": "2025-10",
+  "role": "이미지 제작",
+  "tools": [
+   "Figma",
+   "Photoshop"
+  ],
+  "channels": [],
+  "formats": [
+   "1:1"
+  ],
+  "media": {
+   "images": [
+    {
+     "label": "1:1 — 정방 · 이미지",
+     "src": "assets/i/im_ahna-1.jpg",
+     "w": 720,
+     "h": 720
+    }
+   ],
+   "poster": "assets/poster/im_ahna.jpg"
+  },
+  "links": {
+   "live": null,
+   "github": null,
+   "artifact": null,
+   "embed": null
+  },
+  "copy": {
+   "one": "네 줄의 첫 글자만 이으면 「아나바당」이 되는 이미지입니다",
+   "how": "글자를 화면 가득 채우고, 첫 글자만 하얗게 써서 세로로도 읽히게 했습니다",
+   "gain": "익숙한 말이라 한 번 보면 기억에 남습니다"
+  },
+  "metrics": [],
+  "tags": [
+   "이미지 소재",
+   "브랜드"
+  ],
+  "kinds": [
+   "image"
+  ],
+  "type": "이미지",
+  "contrib": "이미지 제작",
+  "mine": "이미지 제작"
+ },
+ {
+  "id": "im_summer",
+  "grade": 2,
+  "group": "performance",
+  "title": "가성비에 구하는 여름 인기템",
+  "subtitle": "이미지 소재 · 2025",
+  "year": 2025,
+  "period": "2025",
+  "role": "이미지 제작",
+  "tools": [
+   "Figma",
+   "Photoshop"
+  ],
+  "channels": [],
+  "formats": [
+   "4:5"
+  ],
+  "media": {
+   "images": [
+    {
+     "label": "4:5 — 세로 · 이미지",
+     "src": "assets/i/im_summer-1.jpg",
+     "w": 1200,
+     "h": 1500
+    }
+   ],
+   "poster": "assets/poster/im_summer.jpg"
+  },
+  "links": {
+   "live": null,
+   "github": null,
+   "artifact": null,
+   "embed": null
+  },
+  "copy": {
+   "one": "에어컨, 선풍기처럼 여름에 많이 찾는 물건 네 가지를 보여 주는 이미지입니다",
+   "how": "물건을 네 칸에 하나씩 넣고, 까만 칸과 하얀 칸을 번갈아 두어 물건이 또렷하게 보이게 했습니다",
+   "gain": "물건이 서로 섞이지 않아 짧게 봐도 무엇인지 알 수 있습니다"
+  },
+  "metrics": [],
+  "tags": [
+   "이미지 소재",
+   "중고거래",
+   "시즌"
+  ],
+  "kinds": [
+   "image"
+  ],
+  "type": "이미지",
+  "contrib": "이미지 제작",
+  "mine": "이미지 제작"
+ },
+ {
+  "id": "im_declutter",
+  "grade": 2,
+  "group": "performance",
+  "title": "안 쓰는 이삿짐, 당근으로 정리해요",
+  "subtitle": "이미지 소재 · 2025-10",
+  "year": 2025,
+  "period": "2025-10",
+  "role": "이미지 제작",
+  "tools": [
+   "Cinema 4D",
+   "Photoshop",
+   "Figma"
+  ],
+  "channels": [],
+  "formats": [
+   "3:4",
+   "1.91:1",
+   "1:1",
+   "360×540",
+   "320×250",
+   "480×320",
+   "320×100"
+  ],
+  "media": {
+   "images": [
+    {
+     "label": "3:4 — 세로 · 이미지",
+     "src": "assets/i/td_declutter-5.png",
+     "w": 768,
+     "h": 1024
+    },
+    {
+     "label": "3:4 — 세로 · 이미지",
+     "src": "assets/i/td_declutter-4.png",
+     "w": 720,
+     "h": 960
+    },
+    {
+     "label": "1.91:1 — 배너 · 이미지",
+     "src": "assets/i/td_declutter-1.png",
+     "w": 1200,
+     "h": 628
+    },
+    {
+     "label": "1:1 — 정방 · 이미지",
+     "src": "assets/i/td_declutter-2.png",
+     "w": 720,
+     "h": 720
+    },
+    {
+     "label": "360×540 — 배너 · 이미지",
+     "src": "assets/i/td_declutter-3.png",
+     "w": 320,
+     "h": 480
+    },
+    {
+     "label": "320×250 — 배너 · 이미지",
+     "src": "assets/i/td_declutter-6.png",
+     "w": 300,
+     "h": 250
+    },
+    {
+     "label": "480×320 — 배너 · 이미지",
+     "src": "assets/i/td_declutter-7.png",
+     "w": 480,
+     "h": 320
+    },
+    {
+     "label": "320×100 — 배너 · 이미지",
+     "src": "assets/i/td_declutter-8.png",
+     "w": 320,
+     "h": 100
+    }
+   ],
+   "poster": "assets/poster/im_declutter.jpg"
+  },
+  "links": {
+   "live": null,
+   "github": null,
+   "artifact": null,
+   "embed": null
+  },
+  "copy": {
+   "one": "짐 더미 사이에 앉아 고민하는 3D 캐릭터로 이사 정리를 알리는 이미지입니다",
+   "how": "영상에 쓴 3D 캐릭터와 이삿짐을 다시 배치해 한 장으로 담았습니다. 같은 장면을 여러 크기의 광고 자리에 맞췄습니다",
+   "gain": "영상을 본 사람은 다시 알아보고, 처음 보는 사람도 이삿짐 이야기인 줄 바로 압니다"
+  },
+  "metrics": [],
+  "tags": [
+   "이미지 소재",
+   "이사"
+  ],
+  "kinds": [
+   "image"
+  ],
+  "type": "이미지",
+  "contrib": "이미지 제작",
+  "mine": "이미지 제작"
+ },
+ {
+  "id": "im_bogumjob",
+  "grade": 2,
+  "group": "performance",
+  "title": "설날 알바는 당근에서",
+  "subtitle": "이미지 소재 · 2026-01",
+  "year": 2026,
+  "period": "2026-01",
+  "role": "이미지 제작",
+  "tools": [
+   "Figma",
+   "Photoshop"
+  ],
+  "channels": [],
+  "formats": [
+   "3:4",
+   "9:16",
+   "320×480",
+   "1:1"
+  ],
+  "media": {
+   "images": [
+    {
+     "label": "3:4 — 세로 · 이미지",
+     "src": "assets/i/td_nintendo-1.jpg",
+     "w": 1200,
+     "h": 1600
+    },
+    {
+     "label": "9:16 — 세로 · 이미지",
+     "src": "assets/i/td_nintendo-2.png",
+     "w": 720,
+     "h": 1280
+    },
+    {
+     "label": "3:4 — 세로 · 이미지",
+     "src": "assets/i/td_nintendo-3.png",
+     "w": 768,
+     "h": 1024
+    },
+    {
+     "label": "3:4 — 세로 · 이미지",
+     "src": "assets/i/td_nintendo-4.png",
+     "w": 720,
+     "h": 960
+    },
+    {
+     "label": "320×480 — 배너 · 이미지",
+     "src": "assets/i/td_nintendo-5.png",
+     "w": 320,
+     "h": 480
+    },
+    {
+     "label": "1:1 — 정방 · 이미지",
+     "src": "assets/i/td_nintendo-6.png",
+     "w": 720,
+     "h": 720
+    }
+   ],
+   "poster": "assets/poster/im_bogumjob.jpg"
+  },
+  "links": {
+   "live": null,
+   "github": null,
+   "artifact": null,
+   "embed": null
+  },
+  "copy": {
+   "one": "광고 모델 사진으로 설날에 할 수 있는 단기 알바를 알리는 이미지입니다",
+   "how": "모델 뒤에 주황색 동그라미를 두어 눈이 얼굴로 가게 하고, 문장은 두 줄로 줄였습니다",
+   "gain": "얼굴을 먼저 보고 문장을 읽게 되어 짧은 시간에도 내용이 전해집니다"
+  },
+  "metrics": [],
+  "tags": [
+   "이미지 소재",
+   "알바",
+   "시즌"
+  ],
+  "kinds": [
+   "image"
+  ],
+  "type": "이미지",
+  "contrib": "이미지 제작",
+  "mine": "이미지 제작"
  }
 ]

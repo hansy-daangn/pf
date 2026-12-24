@@ -1,10 +1,19 @@
 {
  "billboard": [
   "td_review2605",
+  "mg_bizreview",
   "td_declutter",
   "bakery-vlog",
+  "ai_closet2",
+  "local-runners-teaser",
   "biz-interview",
-  "local-runners-teaser"
+  "mg_keyword_spring"
+ ],
+ "skills": [
+  "3d",
+  "ai",
+  "live",
+  "motion"
  ],
  "rep": [
   "td_declutter",
@@ -44,7 +53,7 @@
    "id": "r-image"
   }
  ],
- "_help": "billboard=홈 첫 화면 대표 작업 순서. decks=캠페인 묶음(순서대로 · 모두 같은 겹친 카드 · cards: w 작품, v 영상 번호, t 이름, at 표지로 쓸 초, x 잘라 보일 때 가로 자리 %). 묶음에 ar·zm 을 주면 가로 영상을 세로 카드로 잘라 보여 줌(zm: 아래 자막을 가릴 만큼 키움). 한 캠페인에 3편 이상일 때만 묶음(찐당근만 2편). make=AI 영상 만드는 과정(장면마다 3D 구도 → 사진 → 영상). more=아래 「다른 작업」 종류별 목록(위 묶음에 나온 작품은 되풀이하지 않음). list=작업·도구 탭 썸네일 순서, 구역 이름은 words.json 의 글 이름표(d.<묶음>.t 또는 k.<종류>). 종류는 작품마다 하나(works.json kinds)뿐이고 이름은 words.json 의 k.* 에서만 정함. rep·rows 는 편집 화면(/edit/)에서만 씀",
+ "_help": "billboard=홈 첫 화면 대표 작업. skills=주요 역량 순서(works.json 의 kinds 로 자동으로 나뉨, 역량마다 첫 가로 영상이 크게 보임, motion 은 디자인 「역량 수」 2번에서만 보임). decks=캠페인 묶음(순서대로 · 모두 같은 겹친 카드 · cards: w 작품, v 영상 번호, t 이름, at 표지로 쓸 초, x 잘라 보일 때 가로 자리 %). 묶음에 ar·zm 을 주면 가로 영상을 세로 카드로 잘라 보여 줌(zm: 아래 자막을 가릴 만큼 키움). 한 캠페인에 3편 이상일 때만 묶음(찐당근만 2편). make=AI 영상 만드는 과정(장면마다 3D 구도 → 사진 → 영상). more=아래 「다른 작업」 종류별 목록(위 묶음에 나온 작품은 되풀이하지 않음). tabs=작업·도구 탭 썸네일 순서, 구역 이름은 words.json 의 글 이름표(d.<묶음>.t 또는 k.<종류>). 종류는 작품마다 하나(works.json kinds)뿐이고 이름은 words.json 의 k.* 에서만 정함. rep·rows 는 편집 화면(/edit/)에서만 씀",
  "decks": [
   {
    "id": "jjin",
@@ -121,7 +130,7 @@
     },
     {
      "w": "cr_instantbuy",
-     "v": 1,
+     "v": 0,
      "t": "바로구매",
      "at": 1.8
     },
@@ -138,49 +147,6 @@
      "at": 2.0
     }
    ]
-  },
-  {
-   "id": "10y",
-   "cards": [
-    {
-     "w": "cr_10y",
-     "t": "드럼",
-     "at": 28,
-     "x": 42
-    },
-    {
-     "w": "cr_10y_move",
-     "t": "이사 정리",
-     "at": 10.5,
-     "x": 44
-    },
-    {
-     "w": "cr_10y_kid",
-     "t": "아이 준비물",
-     "at": 28,
-     "x": 20
-    },
-    {
-     "w": "cr_10y_jeju",
-     "t": "제주 알바",
-     "at": 5.5,
-     "x": 18
-    },
-    {
-     "w": "cr_10y_jeju2",
-     "t": "제주 알바 짧은 버전",
-     "at": 10,
-     "x": 50
-    },
-    {
-     "w": "cr_10y_moim",
-     "t": "동네 모임",
-     "at": 14,
-     "x": 50
-    }
-   ],
-   "ar": 0.8,
-   "zm": 1.22
   },
   {
    "id": "nayeon",
@@ -284,18 +250,14 @@
    "3d",
    [
     "td_raffle_v",
-    "td_mapwalk",
-    "top3_subliminal"
+    "td_mapwalk"
    ]
   ],
   [
    "ai",
    [
-    "sf_bizjul",
     "local-runners-boosting",
-    "ai_closet1",
-    "ai_closet2",
-    "fusion_paper"
+    "sf_bizjul"
    ]
   ],
   [
@@ -306,7 +268,7 @@
     "mg_simbatdan",
     "sf_10000walk",
     "td_nintendo",
-    "top3_eyetrace"
+    "mg_rent1"
    ]
   ],
   [
@@ -314,40 +276,74 @@
    [
     "sf_bug",
     "sf_walk_real",
-    "sf_walk_photo",
-    "mg_rent3",
-    "fusion_datagarden"
+    "sf_walk_photo"
+   ]
+  ],
+  [
+   "own",
+   [
+    "top3_subliminal",
+    "top3_eyetrace",
+    "top3_metaphor",
+    "fusion_elijah",
+    "fusion_datagarden",
+    "fusion_paper"
    ]
   ],
   [
    "image",
    [
-    "mg_laptop",
-    "cr_keyword_images",
+    "im_go1",
+    "im_kkak1",
     "ai_closet_img1",
+    "im_ib2",
+    "im_declutter",
+    "mg_laptop",
+    "im_ibsum2",
+    "im_raffle",
+    "im_ahna",
+    "cr_keyword_images",
+    "im_aisell1",
+    "im_walk1",
+    "im_rent",
+    "im_newyear",
     "mg_jobs_img1",
-    "sf_walk_img",
-    "mg_group_community"
+    "im_people2",
+    "im_go2",
+    "im_kkak2",
+    "ai_closet_img2",
+    "im_ib1",
+    "im_jarang2",
+    "mg_laptop2",
+    "im_ibsum1",
+    "td_pickup_mar",
+    "im_summer",
+    "cr_keyword_img2",
+    "im_aisell2",
+    "im_walk2",
+    "im_people1",
+    "mg_laptop3",
+    "mg_jobs_img2",
+    "im_people3",
+    "mg_group_community",
+    "im_kkak3",
+    "im_aisell3",
+    "im_jarang1",
+    "mg_laptop4",
+    "im_bogumjob"
    ]
   ]
  ],
- "list": {
+ "tabs": {
   "works": [
    [
     "d.jjin",
     [
      "td_review2605",
      "mg_bizreview",
-     "jj_review",
-     "jj_regular",
-     "jj_owner",
-     "jj_ad",
-     "jj_tease",
+     "mg_ars",
      "jj_open",
-     "jj_short1",
-     "jj_short2",
-     "jj_short3",
-     "mg_ars"
+     "jj_tease"
     ]
    ],
    [
@@ -361,8 +357,7 @@
     [
      "td_declutter",
      "td_raffle_v",
-     "td_mapwalk",
-     "top3_subliminal"
+     "td_mapwalk"
     ]
    ],
    [
@@ -370,11 +365,10 @@
     [
      "bakery-vlog",
      "local-runners-teaser",
-     "sf_bizjul",
-     "local-runners-boosting",
-     "ai_closet1",
      "ai_closet2",
-     "fusion_paper"
+     "local-runners-boosting",
+     "sf_bizjul",
+     "ai_closet1"
     ]
    ],
    [
@@ -382,24 +376,10 @@
     [
      "mg_keyword_spring",
      "mg_keyword_chuseok",
-     "mg_keyword_chuseok2",
      "kw_newyear",
      "cr_instantbuy",
      "kw_fall",
-     "kw_fall15",
-     "kw_fall_job",
      "kw_summer"
-    ]
-   ],
-   [
-    "d.10y",
-    [
-     "cr_10y",
-     "cr_10y_move",
-     "cr_10y_kid",
-     "cr_10y_jeju",
-     "cr_10y_jeju2",
-     "cr_10y_moim"
     ]
    ],
    [
@@ -431,15 +411,14 @@
      "mg_rent1",
      "mg_rent2",
      "mg_jobs_spring",
+     "kw_fall_job",
      "mo_bogum4",
      "sf_com1",
      "sf_com2",
      "sf_com3",
      "sf_com4",
      "sf_com5",
-     "sf_com6",
-     "top3_eyetrace",
-     "top3_metaphor"
+     "sf_com6"
     ]
    ],
    [
@@ -447,28 +426,61 @@
     [
      "sf_bug",
      "sf_walk_real",
-     "sf_walk_photo",
-     "mg_rent3",
-     "fusion_datagarden"
+     "sf_walk_photo"
+    ]
+   ],
+   [
+    "k.own",
+    [
+     "top3_subliminal",
+     "top3_eyetrace",
+     "top3_metaphor",
+     "fusion_elijah",
+     "fusion_datagarden",
+     "fusion_paper"
     ]
    ],
    [
     "k.image",
     [
-     "mg_laptop",
-     "mg_laptop2",
-     "mg_laptop3",
-     "mg_laptop4",
-     "cr_keyword_images",
-     "cr_keyword_img2",
+     "im_go1",
+     "im_kkak1",
      "ai_closet_img1",
-     "ai_closet_img2",
+     "im_ib2",
+     "im_declutter",
+     "mg_laptop",
+     "im_ibsum2",
+     "im_raffle",
+     "im_ahna",
+     "cr_keyword_images",
+     "im_aisell1",
+     "im_walk1",
+     "im_rent",
+     "im_newyear",
      "mg_jobs_img1",
-     "mg_jobs_img2",
-     "sf_walk_img",
+     "im_people2",
+     "im_go2",
+     "im_kkak2",
+     "ai_closet_img2",
+     "im_ib1",
+     "im_jarang2",
+     "mg_laptop2",
+     "im_ibsum1",
      "td_pickup_mar",
-     "mg_rent_img",
-     "mg_group_community"
+     "im_summer",
+     "cr_keyword_img2",
+     "im_aisell2",
+     "im_walk2",
+     "im_people1",
+     "mg_laptop3",
+     "mg_jobs_img2",
+     "im_people3",
+     "mg_group_community",
+     "im_kkak3",
+     "im_aisell3",
+     "im_jarang1",
+     "mg_laptop4",
+     "im_bogumjob"
     ]
    ]
   ],

@@ -1,12 +1,12 @@
 /* 작업·도구 탭 — 들어오면 전부가 썸네일로 보이고, 올린 것만 또렷해지며 그 자리에서 재생된다.
    작업: 누르면 상영관(site.js Theater). 도구: 누르면 시연 화면 → 「직접 써 보기」로 진짜 도구.
-   자료·상영관·소리는 site.js(window.PF)의 것을 그대로 쓴다. 순서는 data/home.json 의 list, 글은 data/words.json */
+   자료·상영관·소리는 site.js(window.PF)의 것을 그대로 쓴다. 순서는 data/home.json 의 tabs, 글은 data/words.json */
 (() => {
 'use strict';
 const PF = window.PF, G = document.getElementById('gal'); if (!PF || !G) return;
 const TOOL = G.dataset.mode === 'tool', { url, esc, ico } = PF, calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const $ = (s, r = G) => r.querySelector(s), $$ = (s, r = G) => [...r.querySelectorAll(s)], mk = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
-const X = PF.S.X, BY = PF.BY, CH = PF.S.H.list || {}, dm = k => +(document.body.dataset[k] || 1), cl = (v, a, b) => v < a ? a : v > b ? b : v;
+const X = PF.S.X, BY = PF.BY, CH = PF.S.H.tabs || {}, dm = k => +(document.body.dataset[k] || 1), cl = (v, a, b) => v < a ? a : v > b ? b : v;
 const SEC = c => c.startsWith('d.') ? c + '.t' : c, CAMP = c => c.startsWith('d.');   // 구역 이름은 홈과 같은 글(words.json)을 씀
 const dot = x => /[다요죠]$/.test(x || '') ? x + '.' : x || '', split = w => { const [a, ...b] = String(w.title).split(' — '); return [a, b.join(' — ')]; };
 
@@ -23,11 +23,11 @@ chaps.forEach(([ch, ids], ci) => ids.filter(i => BY[i]).forEach(id => {
   const E = PF.epsOf(w), C = CAMP(ch), one = (k, ep, o) => cells.push({ ...base, k, ek: k, t: C ? ep || a : a, ep: C ? '' : ep, ft: a, fe: ep, ...o });
   if (E) { E.forEach(e => one(e.k, epT(id, e.k, e.t), { img: e.v.thumb || (st[e.k] || {}).src || m.poster, c: (st[e.k] || {}).c, v: e.v.sd || e.v.hd, at: e.v.thumb ? 0 : (st[e.k] || {}).at || 0, ar: (e.v.w || 9) / (e.v.h || 16) })); return; }
   const k = C && st[DK[id]] ? DK[id] : 0, s = st[k] || {}, v = vs[k];
-  one(k, b, { img: s.src || m.poster || m.shot, c: s.c, v: v && (v.sd || v.hd), at: s.at || 0, ar: s.ar || 16 / 9 });
+  one(k, b, { img: s.src || m.poster || m.shot, c: s.c, v: v && (v.sd || v.hd), at: s.at || 0, ar: !v && m.youtube ? 16 / 9 : s.ar || 16 / 9 });
 }));
 
 /* ---------- 틀 ---------- */
-const FLT = TOOL ? [] : [['', () => 1], ...['3d', 'ai', 'motion', 'live', 'image'].map(k => [k, w => w.kinds.includes(k)])], fk = k => k ? `k.${k}` : 'g.all';
+const FLT = TOOL ? [] : [['', () => 1], ...['3d', 'ai', 'motion', 'live', 'image'].map(k => [k, w => w.kinds.includes(k)]), ['own', w => w.group === 'personal']], fk = k => k ? `k.${k}` : 'g.all';
 const parse = () => { const o = { kind: '', q: '', made: '' }; location.hash.slice(1).split('&').filter(Boolean).forEach(p => { const i = p.indexOf('='), k = i < 0 ? 'kind' : p.slice(0, i); let v = i < 0 ? p : p.slice(i + 1); try { v = decodeURIComponent(v); } catch (e) { } if (k === 'tool' || k === 'ch') o.q = v; else if (k in o) o[k] = v; }); return o; }, H = parse();   // #tool=·#ch=(상영관·이력서의 툴·매체 값)는 찾기 칸으로
 let kind = FLT.some(f => f[0] === H.kind) ? H.kind : '', made = BY[H.made] ? H.made : '';
 G.innerHTML = `<div class="wrap"><header class="gh">${TOOL ? PF.tt('h1', 'g.tool') : PF.tt('h1', 'g.work')}${TOOL ? PF.tt('p', 'g.toolp') : `<div class="gf" role="group" aria-label="분류">${FLT.map(f => `<button type="button" data-f="${f[0]}"><span data-t="${fk(f[0])}">${esc(PF.t(fk(f[0])))}</span><small></small></button>`).join('')}</div><input type="search" placeholder="작품 이름이나 툴로 찾기" aria-label="작품 찾기" autocomplete="off" spellcheck="false">`}</header><div class="gw"></div><p class="gn" hidden>찾는 작품이 없습니다. <button type="button">전체 보기</button></p></div>`;
@@ -35,7 +35,7 @@ const gw = $('.gw'), qi = $('input');
 let last = -1, box = null; const secs = [], half = l => l.length < 5 && l.reduce((s, c) => s + c.ar, 0) < 2.4;
 cells.forEach((c, i) => {
   if (c.ci !== last) { last = c.ci; const s = mk('section', 'gs'); if (c.ch) s.append(mk('h2', '', esc(PF.t(SEC(c.ch)) || '더 보기'))); if (c.ch) s.firstChild.dataset.t = SEC(c.ch); box = mk('div', 'gr'); s.append(box); secs.push([s, cells.filter(x => x.ci === c.ci)]); }
-  const e = c.e = mk('a', 'gc', `<span class="gi"${c.c ? ` style="background:${c.c}"` : ''}><img src="${esc(url(c.img))}" alt="" ${i > 14 ? 'fetchpriority="low"' : ''} decoding="async" draggable="false">${!TOOL && !c.v && (BY[c.id].media || {}).youtube ? `<i class="yt">${ico('play', 'sm')}</i>` : ''}</span><span class="gt"><b>${esc(c.t)}</b>${TOOL ? `<small>${esc(BY[c.id].copy.one)}</small>` : PF.subT(c.w, c.ep)}</span>`); c.box = box;
+  const e = c.e = mk('a', 'gc', `<span class="gi"${c.c ? ` style="background:${c.c}"` : ''}><img src="${esc(url(c.img))}" alt="" ${i > 14 ? 'fetchpriority="low"' : ''} decoding="async" draggable="false"></span><span class="gt"><b>${esc(c.t)}</b>${TOOL ? `<small>${esc(BY[c.id].copy.one)}</small>` : PF.subT(c.w, c.ep)}</span>`); c.box = box;
   e.href = TOOL ? `#${c.id}` : `index.html?w=${encodeURIComponent(c.id)}${c.k ? `&v=${c.k}` : ''}`; e.dataset.i = i; e.setAttribute('aria-label', TOOL ? c.t : [c.ft, c.fe].filter(Boolean).join(', ')); box.append(e);
 });
 /* 세로 작품 서너 편뿐인 구역 둘이 이어지면 반 폭씩 나란히(오른쪽이 비지 않게) */
@@ -68,9 +68,9 @@ const sift = write => {
 
 /* ---------- 올리면 그 칸만 또렷 + 재생 ---------- */
 let on = null, tIn = 0, tOut = 0;
-const kill = c => { if (!c || !c.vd) return; const v = c.vd; c.vd = null; v.classList.remove('on'); setTimeout(() => { v.pause(); v.removeAttribute('src'); v.load(); v.remove(); }, 160); };
-const over = c => { clearTimeout(tOut); if (c === on) return; kill(on); if (on) on.e.classList.remove('on'); on = c; c.e.classList.add('on'); G.classList.add('foc'); clearTimeout(tIn); if (calm || !PF.auto() || !c.v) return;
-  tIn = setTimeout(() => { if (on !== c || document.querySelector('.theater.on')) return; const v = c.vd = document.createElement('video'); v.muted = v.loop = v.playsInline = true; v.disablePictureInPicture = true; v.setAttribute('aria-hidden', 'true'); v.src = url(c.v); if (c.at) v.currentTime = c.at; c.e.firstChild.append(v); v.addEventListener('playing', () => { if (c.vd === v) v.classList.add('on'); }, { once: true }); v.play().catch(() => { }); }, 90); };
+const ytOf = c => !c.v && ((c.w.media || {}).youtube || ''), kill = c => { if (!c) return; if (c.yt) { c.yt(); c.yt = null; } if (!c.vd) return; const v = c.vd; c.vd = null; v.classList.remove('on'); setTimeout(() => { v.pause(); v.removeAttribute('src'); v.load(); v.remove(); }, 160); };
+const over = c => { clearTimeout(tOut); if (c === on) return; kill(on); if (on) on.e.classList.remove('on'); on = c; c.e.classList.add('on'); G.classList.add('foc'); clearTimeout(tIn); if (calm || !PF.auto() || !(c.v || ytOf(c))) return;
+  tIn = setTimeout(() => { if (on !== c || document.querySelector('.theater.on')) return; if (!c.v) { c.yt = PF.ytBox(c.e.firstChild, ytOf(c)); return; } const v = c.vd = document.createElement('video'); v.muted = v.loop = v.playsInline = true; v.disablePictureInPicture = true; v.setAttribute('aria-hidden', 'true'); v.src = url(c.v); if (c.at) v.currentTime = c.at; c.e.firstChild.append(v); v.addEventListener('playing', () => { if (c.vd === v) v.classList.add('on'); }, { once: true }); v.play().catch(() => { }); }, 90); };
 const out = () => { clearTimeout(tIn); clearTimeout(tOut); tOut = setTimeout(() => { kill(on); if (on) on.e.classList.remove('on'); on = null; G.classList.remove('foc'); }, 110); };
 gw.addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; const a = e.target.closest('.gc'); a ? over(cells[+a.dataset.i]) : out(); });
 gw.addEventListener('pointerleave', out);
